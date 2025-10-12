@@ -1,0 +1,2493 @@
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 1
+
+
+   1              		.file	"ConsumerProducer_CPP_API_test.cpp"
+   2              		.option nopic
+   3              		.option norelax
+   4              		.attribute arch, "rv64i2p0_m2p0_a2p0"
+   5              		.attribute unaligned_access, 0
+   6              		.attribute stack_align, 16
+   7              		.text
+   8              	.Ltext0:
+   9              		.section	.text._ZN8ConsumerD2Ev,"axG",@progbits,_ZN8ConsumerD5Ev,comdat
+  10              		.align	2
+  11              		.weak	_ZN8ConsumerD2Ev
+  13              	_ZN8ConsumerD2Ev:
+  14              	.LFB16:
+  15              		.file 1 "src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp"
+   1:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** #include "../../h/syscall_cpp.hpp"
+   2:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+   3:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** #include "buffer_CPP_API.hpp"
+   4:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** #include "printing.hpp"
+   5:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+   6:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+   7:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** static Semaphore *waitForAll;
+   8:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+   9:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** struct thread_data {
+  10:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     int id;
+  11:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     BufferCPP *buffer;
+  12:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     Semaphore *sem;
+  13:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** };
+  14:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+  15:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** static volatile int threadEnd = 0;
+  16:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+  17:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** class ProducerKeyborad : public Thread {
+  18:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     thread_data *td;
+  19:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** public:
+  20:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     ProducerKeyborad(thread_data *_td) : Thread(), td(_td) {}
+  21:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+  22:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     void run() override {
+  23:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         int key;
+  24:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         int i = 0;
+  25:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         while ((key = getc()) != 0x1b) {
+  26:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             td->buffer->put(key);
+  27:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             i++;
+  28:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         }
+  29:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+  30:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         threadEnd = 1;
+  31:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         td->buffer->put('!');
+  32:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+  33:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         td->sem->signal();
+  34:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     }
+  35:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** };
+  36:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+  37:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** class Producer : public Thread {
+  38:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     thread_data *td;
+  39:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** public:
+  40:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     Producer(thread_data *_td) : Thread(), td(_td) {}
+  41:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+  42:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     void run() override {
+  43:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         int i = 0;
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 2
+
+
+  44:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         while (!threadEnd) {
+  45:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             td->buffer->put(td->id + '0');
+  46:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             i++;
+  47:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             Thread::sleep((i + td->id) % 5);
+  48:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         }
+  49:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+  50:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         td->sem->signal();
+  51:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     }
+  52:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** };
+  53:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+  54:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** class Consumer : public Thread {
+  16              		.loc 1 54 7
+  17              		.cfi_startproc
+  18              	.LVL0:
+  19 0000 130101FF 		addi	sp,sp,-16
+  20              		.cfi_def_cfa_offset 16
+  21 0004 23341100 		sd	ra,8(sp)
+  22 0008 23308100 		sd	s0,0(sp)
+  23              		.cfi_offset 1, -8
+  24              		.cfi_offset 8, -16
+  25 000c 13040101 		addi	s0,sp,16
+  26              		.cfi_def_cfa 8, 0
+  27              	.LBB23:
+  28              		.loc 1 54 7 is_stmt 0
+  29 0010 97070000 		lla	a5,_ZTV8Consumer+16
+  29      93870700 
+  30 0018 2330F500 		sd	a5,0(a0)
+  31 001c 97000000 		call	_ZN6ThreadD2Ev
+  31      E7800000 
+  32              	.LVL1:
+  33              	.LBE23:
+  34 0024 83308100 		ld	ra,8(sp)
+  35              		.cfi_restore 1
+  36 0028 03340100 		ld	s0,0(sp)
+  37              		.cfi_restore 8
+  38              		.cfi_def_cfa 2, 16
+  39 002c 13010101 		addi	sp,sp,16
+  40              		.cfi_def_cfa_offset 0
+  41 0030 67800000 		jr	ra
+  42              		.cfi_endproc
+  43              	.LFE16:
+  45              		.weak	_ZN8ConsumerD1Ev
+  46              		.set	_ZN8ConsumerD1Ev,_ZN8ConsumerD2Ev
+  47              		.section	.text._ZN8ConsumerD0Ev,"axG",@progbits,_ZN8ConsumerD5Ev,comdat
+  48              		.align	2
+  49              		.weak	_ZN8ConsumerD0Ev
+  51              	_ZN8ConsumerD0Ev:
+  52              	.LFB18:
+  53              		.loc 1 54 7 is_stmt 1
+  54              		.cfi_startproc
+  55              	.LVL2:
+  56 0000 130101FE 		addi	sp,sp,-32
+  57              		.cfi_def_cfa_offset 32
+  58 0004 233C1100 		sd	ra,24(sp)
+  59 0008 23388100 		sd	s0,16(sp)
+  60 000c 23349100 		sd	s1,8(sp)
+  61              		.cfi_offset 1, -8
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 3
+
+
+  62              		.cfi_offset 8, -16
+  63              		.cfi_offset 9, -24
+  64 0010 13040102 		addi	s0,sp,32
+  65              		.cfi_def_cfa 8, 0
+  66 0014 93040500 		mv	s1,a0
+  67              	.LVL3:
+  68              	.LBB24:
+  69              	.LBB25:
+  70              		.loc 1 54 7 is_stmt 0
+  71 0018 97070000 		lla	a5,_ZTV8Consumer+16
+  71      93870700 
+  72 0020 2330F500 		sd	a5,0(a0)
+  73 0024 97000000 		call	_ZN6ThreadD2Ev
+  73      E7800000 
+  74              	.LVL4:
+  75              	.LBE25:
+  76              	.LBE24:
+  77 002c 13850400 		mv	a0,s1
+  78 0030 97000000 		call	_ZdlPv
+  78      E7800000 
+  79              	.LVL5:
+  80 0038 83308101 		ld	ra,24(sp)
+  81              		.cfi_restore 1
+  82 003c 03340101 		ld	s0,16(sp)
+  83              		.cfi_restore 8
+  84              		.cfi_def_cfa 2, 32
+  85 0040 83348100 		ld	s1,8(sp)
+  86              		.cfi_restore 9
+  87              	.LVL6:
+  88 0044 13010102 		addi	sp,sp,32
+  89              		.cfi_def_cfa_offset 0
+  90 0048 67800000 		jr	ra
+  91              		.cfi_endproc
+  92              	.LFE18:
+  94              		.section	.text._ZN16ProducerKeyboradD2Ev,"axG",@progbits,_ZN16ProducerKeyboradD5Ev,comdat
+  95              		.align	2
+  96              		.weak	_ZN16ProducerKeyboradD2Ev
+  98              	_ZN16ProducerKeyboradD2Ev:
+  99              	.LFB24:
+  17:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     thread_data *td;
+ 100              		.loc 1 17 7 is_stmt 1
+ 101              		.cfi_startproc
+ 102              	.LVL7:
+ 103 0000 130101FF 		addi	sp,sp,-16
+ 104              		.cfi_def_cfa_offset 16
+ 105 0004 23341100 		sd	ra,8(sp)
+ 106 0008 23308100 		sd	s0,0(sp)
+ 107              		.cfi_offset 1, -8
+ 108              		.cfi_offset 8, -16
+ 109 000c 13040101 		addi	s0,sp,16
+ 110              		.cfi_def_cfa 8, 0
+ 111              	.LBB26:
+  17:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     thread_data *td;
+ 112              		.loc 1 17 7 is_stmt 0
+ 113 0010 97070000 		lla	a5,_ZTV16ProducerKeyborad+16
+ 113      93870700 
+ 114 0018 2330F500 		sd	a5,0(a0)
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 4
+
+
+ 115 001c 97000000 		call	_ZN6ThreadD2Ev
+ 115      E7800000 
+ 116              	.LVL8:
+ 117              	.LBE26:
+ 118 0024 83308100 		ld	ra,8(sp)
+ 119              		.cfi_restore 1
+ 120 0028 03340100 		ld	s0,0(sp)
+ 121              		.cfi_restore 8
+ 122              		.cfi_def_cfa 2, 16
+ 123 002c 13010101 		addi	sp,sp,16
+ 124              		.cfi_def_cfa_offset 0
+ 125 0030 67800000 		jr	ra
+ 126              		.cfi_endproc
+ 127              	.LFE24:
+ 129              		.weak	_ZN16ProducerKeyboradD1Ev
+ 130              		.set	_ZN16ProducerKeyboradD1Ev,_ZN16ProducerKeyboradD2Ev
+ 131              		.section	.text._ZN16ProducerKeyboradD0Ev,"axG",@progbits,_ZN16ProducerKeyboradD5Ev,comdat
+ 132              		.align	2
+ 133              		.weak	_ZN16ProducerKeyboradD0Ev
+ 135              	_ZN16ProducerKeyboradD0Ev:
+ 136              	.LFB26:
+  17:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     thread_data *td;
+ 137              		.loc 1 17 7 is_stmt 1
+ 138              		.cfi_startproc
+ 139              	.LVL9:
+ 140 0000 130101FE 		addi	sp,sp,-32
+ 141              		.cfi_def_cfa_offset 32
+ 142 0004 233C1100 		sd	ra,24(sp)
+ 143 0008 23388100 		sd	s0,16(sp)
+ 144 000c 23349100 		sd	s1,8(sp)
+ 145              		.cfi_offset 1, -8
+ 146              		.cfi_offset 8, -16
+ 147              		.cfi_offset 9, -24
+ 148 0010 13040102 		addi	s0,sp,32
+ 149              		.cfi_def_cfa 8, 0
+ 150 0014 93040500 		mv	s1,a0
+ 151              	.LVL10:
+ 152              	.LBB27:
+ 153              	.LBB28:
+  17:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     thread_data *td;
+ 154              		.loc 1 17 7 is_stmt 0
+ 155 0018 97070000 		lla	a5,_ZTV16ProducerKeyborad+16
+ 155      93870700 
+ 156 0020 2330F500 		sd	a5,0(a0)
+ 157 0024 97000000 		call	_ZN6ThreadD2Ev
+ 157      E7800000 
+ 158              	.LVL11:
+ 159              	.LBE28:
+ 160              	.LBE27:
+ 161 002c 13850400 		mv	a0,s1
+ 162 0030 97000000 		call	_ZdlPv
+ 162      E7800000 
+ 163              	.LVL12:
+ 164 0038 83308101 		ld	ra,24(sp)
+ 165              		.cfi_restore 1
+ 166 003c 03340101 		ld	s0,16(sp)
+ 167              		.cfi_restore 8
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 5
+
+
+ 168              		.cfi_def_cfa 2, 32
+ 169 0040 83348100 		ld	s1,8(sp)
+ 170              		.cfi_restore 9
+ 171              	.LVL13:
+ 172 0044 13010102 		addi	sp,sp,32
+ 173              		.cfi_def_cfa_offset 0
+ 174 0048 67800000 		jr	ra
+ 175              		.cfi_endproc
+ 176              	.LFE26:
+ 178              		.section	.text._ZN8ProducerD2Ev,"axG",@progbits,_ZN8ProducerD5Ev,comdat
+ 179              		.align	2
+ 180              		.weak	_ZN8ProducerD2Ev
+ 182              	_ZN8ProducerD2Ev:
+ 183              	.LFB20:
+  37:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     thread_data *td;
+ 184              		.loc 1 37 7 is_stmt 1
+ 185              		.cfi_startproc
+ 186              	.LVL14:
+ 187 0000 130101FF 		addi	sp,sp,-16
+ 188              		.cfi_def_cfa_offset 16
+ 189 0004 23341100 		sd	ra,8(sp)
+ 190 0008 23308100 		sd	s0,0(sp)
+ 191              		.cfi_offset 1, -8
+ 192              		.cfi_offset 8, -16
+ 193 000c 13040101 		addi	s0,sp,16
+ 194              		.cfi_def_cfa 8, 0
+ 195              	.LBB29:
+  37:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     thread_data *td;
+ 196              		.loc 1 37 7 is_stmt 0
+ 197 0010 97070000 		lla	a5,_ZTV8Producer+16
+ 197      93870700 
+ 198 0018 2330F500 		sd	a5,0(a0)
+ 199 001c 97000000 		call	_ZN6ThreadD2Ev
+ 199      E7800000 
+ 200              	.LVL15:
+ 201              	.LBE29:
+ 202 0024 83308100 		ld	ra,8(sp)
+ 203              		.cfi_restore 1
+ 204 0028 03340100 		ld	s0,0(sp)
+ 205              		.cfi_restore 8
+ 206              		.cfi_def_cfa 2, 16
+ 207 002c 13010101 		addi	sp,sp,16
+ 208              		.cfi_def_cfa_offset 0
+ 209 0030 67800000 		jr	ra
+ 210              		.cfi_endproc
+ 211              	.LFE20:
+ 213              		.weak	_ZN8ProducerD1Ev
+ 214              		.set	_ZN8ProducerD1Ev,_ZN8ProducerD2Ev
+ 215              		.section	.text._ZN8ProducerD0Ev,"axG",@progbits,_ZN8ProducerD5Ev,comdat
+ 216              		.align	2
+ 217              		.weak	_ZN8ProducerD0Ev
+ 219              	_ZN8ProducerD0Ev:
+ 220              	.LFB22:
+  37:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     thread_data *td;
+ 221              		.loc 1 37 7 is_stmt 1
+ 222              		.cfi_startproc
+ 223              	.LVL16:
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 6
+
+
+ 224 0000 130101FE 		addi	sp,sp,-32
+ 225              		.cfi_def_cfa_offset 32
+ 226 0004 233C1100 		sd	ra,24(sp)
+ 227 0008 23388100 		sd	s0,16(sp)
+ 228 000c 23349100 		sd	s1,8(sp)
+ 229              		.cfi_offset 1, -8
+ 230              		.cfi_offset 8, -16
+ 231              		.cfi_offset 9, -24
+ 232 0010 13040102 		addi	s0,sp,32
+ 233              		.cfi_def_cfa 8, 0
+ 234 0014 93040500 		mv	s1,a0
+ 235              	.LVL17:
+ 236              	.LBB30:
+ 237              	.LBB31:
+  37:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     thread_data *td;
+ 238              		.loc 1 37 7 is_stmt 0
+ 239 0018 97070000 		lla	a5,_ZTV8Producer+16
+ 239      93870700 
+ 240 0020 2330F500 		sd	a5,0(a0)
+ 241 0024 97000000 		call	_ZN6ThreadD2Ev
+ 241      E7800000 
+ 242              	.LVL18:
+ 243              	.LBE31:
+ 244              	.LBE30:
+ 245 002c 13850400 		mv	a0,s1
+ 246 0030 97000000 		call	_ZdlPv
+ 246      E7800000 
+ 247              	.LVL19:
+ 248 0038 83308101 		ld	ra,24(sp)
+ 249              		.cfi_restore 1
+ 250 003c 03340101 		ld	s0,16(sp)
+ 251              		.cfi_restore 8
+ 252              		.cfi_def_cfa 2, 32
+ 253 0040 83348100 		ld	s1,8(sp)
+ 254              		.cfi_restore 9
+ 255              	.LVL20:
+ 256 0044 13010102 		addi	sp,sp,32
+ 257              		.cfi_def_cfa_offset 0
+ 258 0048 67800000 		jr	ra
+ 259              		.cfi_endproc
+ 260              	.LFE22:
+ 262              		.section	.text._ZN8Consumer3runEv,"axG",@progbits,_ZN8Consumer3runEv,comdat
+ 263              		.align	2
+ 264              		.weak	_ZN8Consumer3runEv
+ 266              	_ZN8Consumer3runEv:
+ 267              	.LFB13:
+  55:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     thread_data *td;
+  56:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** public:
+  57:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     Consumer(thread_data *_td) : Thread(), td(_td) {}
+  58:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+  59:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     void run() override {
+ 268              		.loc 1 59 10 is_stmt 1
+ 269              		.cfi_startproc
+ 270              	.LVL21:
+ 271 0000 130101FD 		addi	sp,sp,-48
+ 272              		.cfi_def_cfa_offset 48
+ 273 0004 23341102 		sd	ra,40(sp)
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 7
+
+
+ 274 0008 23308102 		sd	s0,32(sp)
+ 275 000c 233C9100 		sd	s1,24(sp)
+ 276 0010 23382101 		sd	s2,16(sp)
+ 277 0014 23343101 		sd	s3,8(sp)
+ 278              		.cfi_offset 1, -8
+ 279              		.cfi_offset 8, -16
+ 280              		.cfi_offset 9, -24
+ 281              		.cfi_offset 18, -32
+ 282              		.cfi_offset 19, -40
+ 283 0018 13040103 		addi	s0,sp,48
+ 284              		.cfi_def_cfa 8, 0
+ 285 001c 13090500 		mv	s2,a0
+  60:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         int i = 0;
+ 286              		.loc 1 60 9
+ 287              	.LVL22:
+ 288              		.loc 1 60 13 is_stmt 0
+ 289 0020 93090000 		li	s3,0
+ 290              	.LVL23:
+ 291              	.L14:
+  61:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         while (!threadEnd) {
+ 292              		.loc 1 61 9 is_stmt 1
+ 293              		.loc 1 61 16
+ 294 0024 97070000 		lw	a5,_ZL9threadEnd
+ 294      83A70700 
+ 295 002c 63900706 		bne	a5,zero,.L15
+ 296              	.LBB32:
+  62:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             int key = td->buffer->get();
+ 297              		.loc 1 62 13
+ 298              		.loc 1 62 23 is_stmt 0
+ 299 0030 83370902 		ld	a5,32(s2)
+ 300              		.loc 1 62 38
+ 301 0034 03B58700 		ld	a0,8(a5)
+ 302 0038 97000000 		call	_ZN9BufferCPP3getEv
+ 302      E7800000 
+ 303              	.LVL24:
+  63:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             i++;
+ 304              		.loc 1 63 13 is_stmt 1
+ 305              		.loc 1 63 14 is_stmt 0
+ 306 0040 9B841900 		addiw	s1,s3,1
+ 307 0044 9B890400 		sext.w	s3,s1
+ 308              	.LVL25:
+  64:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+  65:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             Console::putc(key);
+ 309              		.loc 1 65 13 is_stmt 1
+ 310              		.loc 1 65 26 is_stmt 0
+ 311 0048 1375F50F 		andi	a0,a0,0xff
+ 312              	.LVL26:
+ 313 004c 97000000 		call	_ZN7Console4putcEc
+ 313      E7800000 
+ 314              	.LVL27:
+  66:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+  67:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             if (i % 80 == 0) {
+ 315              		.loc 1 67 13 is_stmt 1
+ 316              		.loc 1 67 19 is_stmt 0
+ 317 0054 93070005 		li	a5,80
+ 318 0058 BBE4F402 		remw	s1,s1,a5
+ 319              	.LVL28:
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 8
+
+
+ 320              		.loc 1 67 13
+ 321 005c E39404FC 		bne	s1,zero,.L14
+  68:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****                 Console::putc('\n');
+ 322              		.loc 1 68 17 is_stmt 1
+ 323              		.loc 1 68 30 is_stmt 0
+ 324 0060 1305A000 		li	a0,10
+ 325 0064 97000000 		call	_ZN7Console4putcEc
+ 325      E7800000 
+ 326              	.LVL29:
+ 327 006c 6FF09FFB 		j	.L14
+ 328              	.L19:
+ 329              	.LBE32:
+ 330              	.LBB33:
+  69:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             }
+  70:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         }
+  71:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+  72:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         while (td->buffer->getCnt() > 0) {
+  73:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             int key = td->buffer->get();
+ 331              		.loc 1 73 13 is_stmt 1
+ 332              		.loc 1 73 23 is_stmt 0
+ 333 0070 83370902 		ld	a5,32(s2)
+ 334              		.loc 1 73 38
+ 335 0074 03B58700 		ld	a0,8(a5)
+ 336 0078 97000000 		call	_ZN9BufferCPP3getEv
+ 336      E7800000 
+ 337              	.LVL30:
+  74:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             Console::putc(key);
+ 338              		.loc 1 74 13 is_stmt 1
+ 339              		.loc 1 74 26 is_stmt 0
+ 340 0080 1375F50F 		andi	a0,a0,0xff
+ 341              	.LVL31:
+ 342 0084 97000000 		call	_ZN7Console4putcEc
+ 342      E7800000 
+ 343              	.LVL32:
+ 344              	.L15:
+ 345              	.LBE33:
+  72:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             int key = td->buffer->get();
+ 346              		.loc 1 72 9 is_stmt 1
+  72:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             int key = td->buffer->get();
+ 347              		.loc 1 72 37
+  72:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             int key = td->buffer->get();
+ 348              		.loc 1 72 16 is_stmt 0
+ 349 008c 83370902 		ld	a5,32(s2)
+  72:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             int key = td->buffer->get();
+ 350              		.loc 1 72 34
+ 351 0090 03B58700 		ld	a0,8(a5)
+ 352 0094 97000000 		call	_ZN9BufferCPP6getCntEv
+ 352      E7800000 
+ 353              	.LVL33:
+  72:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             int key = td->buffer->get();
+ 354              		.loc 1 72 37
+ 355 009c E34AA0FC 		bgt	a0,zero,.L19
+  75:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         }
+  76:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+  77:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         td->sem->signal();
+ 356              		.loc 1 77 9 is_stmt 1
+ 357 00a0 83370902 		ld	a5,32(s2)
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 9
+
+
+ 358              		.loc 1 77 24 is_stmt 0
+ 359 00a4 03B50701 		ld	a0,16(a5)
+ 360 00a8 97000000 		call	_ZN9Semaphore6signalEv
+ 360      E7800000 
+ 361              	.LVL34:
+  78:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     }
+ 362              		.loc 1 78 5
+ 363 00b0 83308102 		ld	ra,40(sp)
+ 364              		.cfi_restore 1
+ 365 00b4 03340102 		ld	s0,32(sp)
+ 366              		.cfi_restore 8
+ 367              		.cfi_def_cfa 2, 48
+ 368 00b8 83348101 		ld	s1,24(sp)
+ 369              		.cfi_restore 9
+ 370 00bc 03390101 		ld	s2,16(sp)
+ 371              		.cfi_restore 18
+ 372              	.LVL35:
+ 373 00c0 83398100 		ld	s3,8(sp)
+ 374              		.cfi_restore 19
+ 375              	.LVL36:
+ 376 00c4 13010103 		addi	sp,sp,48
+ 377              		.cfi_def_cfa_offset 0
+ 378 00c8 67800000 		jr	ra
+ 379              		.cfi_endproc
+ 380              	.LFE13:
+ 382              		.section	.text._ZN16ProducerKeyborad3runEv,"axG",@progbits,_ZN16ProducerKeyborad3runEv,comdat
+ 383              		.align	2
+ 384              		.weak	_ZN16ProducerKeyborad3runEv
+ 386              	_ZN16ProducerKeyborad3runEv:
+ 387              	.LFB5:
+  22:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         int key;
+ 388              		.loc 1 22 10 is_stmt 1
+ 389              		.cfi_startproc
+ 390              	.LVL37:
+ 391 0000 130101FE 		addi	sp,sp,-32
+ 392              		.cfi_def_cfa_offset 32
+ 393 0004 233C1100 		sd	ra,24(sp)
+ 394 0008 23388100 		sd	s0,16(sp)
+ 395 000c 23349100 		sd	s1,8(sp)
+ 396              		.cfi_offset 1, -8
+ 397              		.cfi_offset 8, -16
+ 398              		.cfi_offset 9, -24
+ 399 0010 13040102 		addi	s0,sp,32
+ 400              		.cfi_def_cfa 8, 0
+ 401 0014 93040500 		mv	s1,a0
+  23:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         int i = 0;
+ 402              		.loc 1 23 9
+  24:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         while ((key = getc()) != 0x1b) {
+ 403              		.loc 1 24 9
+ 404              	.LVL38:
+ 405 0018 6F004001 		j	.L22
+ 406              	.LVL39:
+ 407              	.L24:
+  26:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             i++;
+ 408              		.loc 1 26 13
+ 409 001c 83B70402 		ld	a5,32(s1)
+  26:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             i++;
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 10
+
+
+ 410              		.loc 1 26 28 is_stmt 0
+ 411 0020 03B58700 		ld	a0,8(a5)
+ 412 0024 97000000 		call	_ZN9BufferCPP3putEi
+ 412      E7800000 
+ 413              	.LVL40:
+  27:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         }
+ 414              		.loc 1 27 13 is_stmt 1
+ 415              	.L22:
+  25:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             td->buffer->put(key);
+ 416              		.loc 1 25 9
+  25:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             td->buffer->put(key);
+ 417              		.loc 1 25 31
+  25:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             td->buffer->put(key);
+ 418              		.loc 1 25 27 is_stmt 0
+ 419 002c 97000000 		call	_Z4getcv
+ 419      E7800000 
+ 420              	.LVL41:
+  25:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             td->buffer->put(key);
+ 421              		.loc 1 25 21
+ 422 0034 9B050500 		sext.w	a1,a0
+ 423              	.LVL42:
+  25:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             td->buffer->put(key);
+ 424              		.loc 1 25 31
+ 425 0038 9307B001 		li	a5,27
+ 426 003c E390F5FE 		bne	a1,a5,.L24
+  30:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         td->buffer->put('!');
+ 427              		.loc 1 30 9 is_stmt 1
+  30:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         td->buffer->put('!');
+ 428              		.loc 1 30 19 is_stmt 0
+ 429 0040 93071000 		li	a5,1
+ 430 0044 17070000 		sw	a5,_ZL9threadEnd,a4
+ 430      2320F700 
+  31:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 431              		.loc 1 31 9 is_stmt 1
+ 432 004c 83B70402 		ld	a5,32(s1)
+  31:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 433              		.loc 1 31 24 is_stmt 0
+ 434 0050 93051002 		li	a1,33
+ 435              	.LVL43:
+ 436 0054 03B58700 		ld	a0,8(a5)
+ 437              	.LVL44:
+ 438 0058 97000000 		call	_ZN9BufferCPP3putEi
+ 438      E7800000 
+ 439              	.LVL45:
+  33:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     }
+ 440              		.loc 1 33 9 is_stmt 1
+ 441 0060 83B70402 		ld	a5,32(s1)
+  33:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     }
+ 442              		.loc 1 33 24 is_stmt 0
+ 443 0064 03B50701 		ld	a0,16(a5)
+ 444 0068 97000000 		call	_ZN9Semaphore6signalEv
+ 444      E7800000 
+ 445              	.LVL46:
+  34:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** };
+ 446              		.loc 1 34 5
+ 447 0070 83308101 		ld	ra,24(sp)
+ 448              		.cfi_restore 1
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 11
+
+
+ 449 0074 03340101 		ld	s0,16(sp)
+ 450              		.cfi_restore 8
+ 451              		.cfi_def_cfa 2, 32
+ 452 0078 83348100 		ld	s1,8(sp)
+ 453              		.cfi_restore 9
+ 454              	.LVL47:
+ 455 007c 13010102 		addi	sp,sp,32
+ 456              		.cfi_def_cfa_offset 0
+ 457 0080 67800000 		jr	ra
+ 458              		.cfi_endproc
+ 459              	.LFE5:
+ 461              		.section	.text._ZN8Producer3runEv,"axG",@progbits,_ZN8Producer3runEv,comdat
+ 462              		.align	2
+ 463              		.weak	_ZN8Producer3runEv
+ 465              	_ZN8Producer3runEv:
+ 466              	.LFB9:
+  42:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         int i = 0;
+ 467              		.loc 1 42 10 is_stmt 1
+ 468              		.cfi_startproc
+ 469              	.LVL48:
+ 470 0000 130101FE 		addi	sp,sp,-32
+ 471              		.cfi_def_cfa_offset 32
+ 472 0004 233C1100 		sd	ra,24(sp)
+ 473 0008 23388100 		sd	s0,16(sp)
+ 474 000c 23349100 		sd	s1,8(sp)
+ 475 0010 23302101 		sd	s2,0(sp)
+ 476              		.cfi_offset 1, -8
+ 477              		.cfi_offset 8, -16
+ 478              		.cfi_offset 9, -24
+ 479              		.cfi_offset 18, -32
+ 480 0014 13040102 		addi	s0,sp,32
+ 481              		.cfi_def_cfa 8, 0
+ 482 0018 93040500 		mv	s1,a0
+  43:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         while (!threadEnd) {
+ 483              		.loc 1 43 9
+ 484              	.LVL49:
+  43:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         while (!threadEnd) {
+ 485              		.loc 1 43 13 is_stmt 0
+ 486 001c 13090000 		li	s2,0
+ 487 0020 6F000004 		j	.L27
+ 488              	.LVL50:
+ 489              	.L29:
+  45:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             i++;
+ 490              		.loc 1 45 13 is_stmt 1
+ 491 0024 83B70402 		ld	a5,32(s1)
+  45:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             i++;
+ 492              		.loc 1 45 33 is_stmt 0
+ 493 0028 83A50700 		lw	a1,0(a5)
+  45:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             i++;
+ 494              		.loc 1 45 28
+ 495 002c 9B850503 		addiw	a1,a1,48
+ 496 0030 03B58700 		ld	a0,8(a5)
+ 497 0034 97000000 		call	_ZN9BufferCPP3putEi
+ 497      E7800000 
+ 498              	.LVL51:
+  46:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             Thread::sleep((i + td->id) % 5);
+ 499              		.loc 1 46 13 is_stmt 1
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 12
+
+
+  46:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             Thread::sleep((i + td->id) % 5);
+ 500              		.loc 1 46 14 is_stmt 0
+ 501 003c 1B071900 		addiw	a4,s2,1
+ 502 0040 1B090700 		sext.w	s2,a4
+ 503              	.LVL52:
+  47:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         }
+ 504              		.loc 1 47 13 is_stmt 1
+  47:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         }
+ 505              		.loc 1 47 32 is_stmt 0
+ 506 0044 83B70402 		ld	a5,32(s1)
+  47:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         }
+ 507              		.loc 1 47 36
+ 508 0048 83A70700 		lw	a5,0(a5)
+  47:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         }
+ 509              		.loc 1 47 30
+ 510 004c BB87E700 		addw	a5,a5,a4
+  47:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         }
+ 511              		.loc 1 47 26
+ 512 0050 13055000 		li	a0,5
+ 513 0054 3BE5A702 		remw	a0,a5,a0
+ 514 0058 97000000 		call	_ZN6Thread5sleepEm
+ 514      E7800000 
+ 515              	.LVL53:
+ 516              	.L27:
+  44:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             td->buffer->put(td->id + '0');
+ 517              		.loc 1 44 9 is_stmt 1
+  44:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****             td->buffer->put(td->id + '0');
+ 518              		.loc 1 44 16
+ 519 0060 97070000 		lw	a5,_ZL9threadEnd
+ 519      83A70700 
+ 520 0068 E38E07FA 		beq	a5,zero,.L29
+  50:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     }
+ 521              		.loc 1 50 9
+ 522 006c 83B70402 		ld	a5,32(s1)
+  50:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     }
+ 523              		.loc 1 50 24 is_stmt 0
+ 524 0070 03B50701 		ld	a0,16(a5)
+ 525 0074 97000000 		call	_ZN9Semaphore6signalEv
+ 525      E7800000 
+ 526              	.LVL54:
+  51:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** };
+ 527              		.loc 1 51 5
+ 528 007c 83308101 		ld	ra,24(sp)
+ 529              		.cfi_restore 1
+ 530 0080 03340101 		ld	s0,16(sp)
+ 531              		.cfi_restore 8
+ 532              		.cfi_def_cfa 2, 32
+ 533 0084 83348100 		ld	s1,8(sp)
+ 534              		.cfi_restore 9
+ 535              	.LVL55:
+ 536 0088 03390100 		ld	s2,0(sp)
+ 537              		.cfi_restore 18
+ 538              	.LVL56:
+ 539 008c 13010102 		addi	sp,sp,32
+ 540              		.cfi_def_cfa_offset 0
+ 541 0090 67800000 		jr	ra
+ 542              		.cfi_endproc
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 13
+
+
+ 543              	.LFE9:
+ 545              		.section	.rodata.str1.8,"aMS",@progbits,1
+ 546              		.align	3
+ 547              	.LC0:
+ 548 0000 556E6573 		.string	"Unesite broj proizvodjaca?\n"
+ 548      69746520 
+ 548      62726F6A 
+ 548      2070726F 
+ 548      697A766F 
+ 549 001c 00000000 		.align	3
+ 550              	.LC1:
+ 551 0020 556E6573 		.string	"Unesite velicinu bafera?\n"
+ 551      69746520 
+ 551      76656C69 
+ 551      63696E75 
+ 551      20626166 
+ 552 003a 00000000 		.align	3
+ 552      0000
+ 553              	.LC2:
+ 554 0040 42726F6A 		.string	"Broj proizvodjaca "
+ 554      2070726F 
+ 554      697A766F 
+ 554      646A6163 
+ 554      612000
+ 555 0053 00000000 		.align	3
+ 555      00
+ 556              	.LC3:
+ 557 0058 20692076 		.string	" i velicina bafera "
+ 557      656C6963 
+ 557      696E6120 
+ 557      62616665 
+ 557      72612000 
+ 558 006c 00000000 		.align	3
+ 559              	.LC4:
+ 560 0070 2E0A00   		.string	".\n"
+ 561 0073 00000000 		.align	3
+ 561      00
+ 562              	.LC5:
+ 563 0078 42726F6A 		.string	"Broj proizvodjaca ne sme biti manji od velicine bafera!\n"
+ 563      2070726F 
+ 563      697A766F 
+ 563      646A6163 
+ 563      61206E65 
+ 564 00b1 00000000 		.align	3
+ 564      000000
+ 565              	.LC6:
+ 566 00b8 42726F6A 		.string	"Broj proizvodjaca mora biti veci od nula!\n"
+ 566      2070726F 
+ 566      697A766F 
+ 566      646A6163 
+ 566      61206D6F 
+ 567              		.text
+ 568              		.align	2
+ 569              		.globl	_Z20testConsumerProducerv
+ 571              	_Z20testConsumerProducerv:
+ 572              	.LFB14:
+  79:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** };
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 14
+
+
+  80:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+  81:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** void testConsumerProducer() {
+ 573              		.loc 1 81 29 is_stmt 1
+ 574              		.cfi_startproc
+ 575              		.cfi_personality 0x9b,DW.ref.__gxx_personality_v0
+ 576              		.cfi_lsda 0x1b,.LLSDA14
+ 577 0000 130101F8 		addi	sp,sp,-128
+ 578              		.cfi_def_cfa_offset 128
+ 579 0004 233C1106 		sd	ra,120(sp)
+ 580 0008 23388106 		sd	s0,112(sp)
+ 581 000c 23349106 		sd	s1,104(sp)
+ 582 0010 23302107 		sd	s2,96(sp)
+ 583 0014 233C3105 		sd	s3,88(sp)
+ 584 0018 23384105 		sd	s4,80(sp)
+ 585 001c 23345105 		sd	s5,72(sp)
+ 586 0020 23306105 		sd	s6,64(sp)
+ 587 0024 233C7103 		sd	s7,56(sp)
+ 588 0028 23388103 		sd	s8,48(sp)
+ 589 002c 23349103 		sd	s9,40(sp)
+ 590              		.cfi_offset 1, -8
+ 591              		.cfi_offset 8, -16
+ 592              		.cfi_offset 9, -24
+ 593              		.cfi_offset 18, -32
+ 594              		.cfi_offset 19, -40
+ 595              		.cfi_offset 20, -48
+ 596              		.cfi_offset 21, -56
+ 597              		.cfi_offset 22, -64
+ 598              		.cfi_offset 23, -72
+ 599              		.cfi_offset 24, -80
+ 600              		.cfi_offset 25, -88
+ 601 0030 13040108 		addi	s0,sp,128
+ 602              		.cfi_def_cfa 8, 0
+  82:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     char input[30];
+  83:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     int n, threadNum;
+  84:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+  85:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     printString("Unesite broj proizvodjaca?\n");
+  86:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     getString(input, 30);
+  87:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     threadNum = stringToInt(input);
+  88:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+  89:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     printString("Unesite velicinu bafera?\n");
+  90:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     getString(input, 30);
+  91:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     n = stringToInt(input);
+  92:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+  93:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     printString("Broj proizvodjaca ");
+  94:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     printInt(threadNum);
+  95:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     printString(" i velicina bafera ");
+  96:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     printInt(n);
+  97:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     printString(".\n");
+  98:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+  99:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     if (threadNum > n) {
+ 100:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         printString("Broj proizvodjaca ne sme biti manji od velicine bafera!\n");
+ 101:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         return;
+ 102:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     } else if (threadNum < 1) {
+ 103:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         printString("Broj proizvodjaca mora biti veci od nula!\n");
+ 104:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         return;
+ 105:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     }
+ 106:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 15
+
+
+ 107:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     BufferCPP *buffer = new BufferCPP(n);
+ 108:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 109:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     waitForAll = new Semaphore(0);
+ 110:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     Thread *producers[threadNum];
+ 111:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     thread_data threadData[threadNum + 1];
+ 112:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 113:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     threadData[threadNum].id = threadNum;
+ 114:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     threadData[threadNum].buffer = buffer;
+ 115:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     threadData[threadNum].sem = waitForAll;
+ 116:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     Thread *consumer = new Consumer(&threadData[threadNum]);
+ 117:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     consumer->start();
+ 118:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 119:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     threadData[0].id = 0;
+ 120:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     threadData[0].buffer = buffer;
+ 121:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     threadData[0].sem = waitForAll;
+ 122:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     producers[0] = new ProducerKeyborad(&threadData[0]);
+ 123:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     producers[0]->start();
+ 124:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 125:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     for (int i = 1; i < threadNum; i++) {
+ 126:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         threadData[i].id = i;
+ 127:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         threadData[i].buffer = buffer;
+ 128:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         threadData[i].sem = waitForAll;
+ 129:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 130:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         producers[i] = new Producer(&threadData[i]);
+ 131:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         producers[i]->start();
+ 132:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 133:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     }
+ 134:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 135:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     Thread::dispatch();
+ 136:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 137:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     for (int i = 0; i <= threadNum; i++) {
+ 138:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         waitForAll->wait();
+ 139:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     }
+ 140:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 141:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     delete waitForAll;
+ 142:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     for (int i = 0; i < threadNum; i++) {
+ 143:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         delete producers[i];
+ 144:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     }
+ 145:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     delete consumer;
+ 146:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     delete buffer;
+ 603              		.loc 1 146 18 is_stmt 0
+ 604 0034 130C0100 		mv	s8,sp
+  82:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     char input[30];
+ 605              		.loc 1 82 5 is_stmt 1
+  83:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 606              		.loc 1 83 5
+  85:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     getString(input, 30);
+ 607              		.loc 1 85 5
+  85:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     getString(input, 30);
+ 608              		.loc 1 85 16 is_stmt 0
+ 609 0038 17050000 		lla	a0,.LC0
+ 609      13050500 
+ 610              	.LEHB0:
+ 611 0040 97000000 		call	_Z11printStringPKc
+ 611      E7800000 
+ 612              	.LVL57:
+  86:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     threadNum = stringToInt(input);
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 16
+
+
+ 613              		.loc 1 86 5 is_stmt 1
+  86:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     threadNum = stringToInt(input);
+ 614              		.loc 1 86 14 is_stmt 0
+ 615 0048 9305E001 		li	a1,30
+ 616 004c 130504F8 		addi	a0,s0,-128
+ 617 0050 97000000 		call	_Z9getStringPci
+ 617      E7800000 
+ 618              	.LVL58:
+  87:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 619              		.loc 1 87 5 is_stmt 1
+  87:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 620              		.loc 1 87 28 is_stmt 0
+ 621 0058 130504F8 		addi	a0,s0,-128
+ 622 005c 97000000 		call	_Z11stringToIntPKc
+ 622      E7800000 
+ 623              	.LVL59:
+ 624 0064 93090500 		mv	s3,a0
+ 625              	.LVL60:
+  89:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     getString(input, 30);
+ 626              		.loc 1 89 5 is_stmt 1
+  89:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     getString(input, 30);
+ 627              		.loc 1 89 16 is_stmt 0
+ 628 0068 17050000 		lla	a0,.LC1
+ 628      13050500 
+ 629 0070 97000000 		call	_Z11printStringPKc
+ 629      E7800000 
+ 630              	.LVL61:
+  90:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     n = stringToInt(input);
+ 631              		.loc 1 90 5 is_stmt 1
+  90:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     n = stringToInt(input);
+ 632              		.loc 1 90 14 is_stmt 0
+ 633 0078 9305E001 		li	a1,30
+ 634 007c 130504F8 		addi	a0,s0,-128
+ 635 0080 97000000 		call	_Z9getStringPci
+ 635      E7800000 
+ 636              	.LVL62:
+  91:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 637              		.loc 1 91 5 is_stmt 1
+  91:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 638              		.loc 1 91 20 is_stmt 0
+ 639 0088 130504F8 		addi	a0,s0,-128
+ 640 008c 97000000 		call	_Z11stringToIntPKc
+ 640      E7800000 
+ 641              	.LVL63:
+ 642 0094 93040500 		mv	s1,a0
+ 643              	.LVL64:
+  93:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     printInt(threadNum);
+ 644              		.loc 1 93 5 is_stmt 1
+  93:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     printInt(threadNum);
+ 645              		.loc 1 93 16 is_stmt 0
+ 646 0098 17050000 		lla	a0,.LC2
+ 646      13050500 
+ 647 00a0 97000000 		call	_Z11printStringPKc
+ 647      E7800000 
+ 648              	.LVL65:
+  94:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     printString(" i velicina bafera ");
+ 649              		.loc 1 94 5 is_stmt 1
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 17
+
+
+  94:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     printString(" i velicina bafera ");
+ 650              		.loc 1 94 13 is_stmt 0
+ 651 00a8 13060000 		li	a2,0
+ 652 00ac 9305A000 		li	a1,10
+ 653 00b0 13850900 		mv	a0,s3
+ 654 00b4 97000000 		call	_Z8printIntiii
+ 654      E7800000 
+ 655              	.LVL66:
+  95:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     printInt(n);
+ 656              		.loc 1 95 5 is_stmt 1
+  95:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     printInt(n);
+ 657              		.loc 1 95 16 is_stmt 0
+ 658 00bc 17050000 		lla	a0,.LC3
+ 658      13050500 
+ 659 00c4 97000000 		call	_Z11printStringPKc
+ 659      E7800000 
+ 660              	.LVL67:
+  96:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     printString(".\n");
+ 661              		.loc 1 96 5 is_stmt 1
+  96:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     printString(".\n");
+ 662              		.loc 1 96 13 is_stmt 0
+ 663 00cc 13060000 		li	a2,0
+ 664 00d0 9305A000 		li	a1,10
+ 665 00d4 13850400 		mv	a0,s1
+ 666 00d8 97000000 		call	_Z8printIntiii
+ 666      E7800000 
+ 667              	.LVL68:
+  97:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 668              		.loc 1 97 5 is_stmt 1
+  97:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 669              		.loc 1 97 16 is_stmt 0
+ 670 00e0 17050000 		lla	a0,.LC4
+ 670      13050500 
+ 671 00e8 97000000 		call	_Z11printStringPKc
+ 671      E7800000 
+ 672              	.LVL69:
+  99:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         printString("Broj proizvodjaca ne sme biti manji od velicine bafera!\n");
+ 673              		.loc 1 99 5 is_stmt 1
+ 674 00f0 63C43403 		bgt	s3,s1,.L56
+ 102:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         printString("Broj proizvodjaca mora biti veci od nula!\n");
+ 675              		.loc 1 102 12
+ 676 00f4 635C3003 		ble	s3,zero,.L57
+ 107:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 677              		.loc 1 107 5
+ 107:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 678              		.loc 1 107 40 is_stmt 0
+ 679 00f8 13058003 		li	a0,56
+ 680 00fc 97000000 		call	_Znwm
+ 680      E7800000 
+ 681              	.LVL70:
+ 682              	.LEHE0:
+ 683 0104 930A0500 		mv	s5,a0
+ 684 0108 93850400 		mv	a1,s1
+ 685              	.LEHB1:
+ 686 010c 97000000 		call	_ZN9BufferCPPC1Ei
+ 686      E7800000 
+ 687              	.LVL71:
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 18
+
+
+ 688              	.LEHE1:
+ 689 0114 6F000003 		j	.L58
+ 690              	.L56:
+ 100:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         return;
+ 691              		.loc 1 100 9 is_stmt 1
+ 100:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         return;
+ 692              		.loc 1 100 20 is_stmt 0
+ 693 0118 17050000 		lla	a0,.LC5
+ 693      13050500 
+ 694              	.LEHB2:
+ 695 0120 97000000 		call	_Z11printStringPKc
+ 695      E7800000 
+ 696              	.LVL72:
+ 101:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     } else if (threadNum < 1) {
+ 697              		.loc 1 101 9 is_stmt 1
+ 698 0128 6F004001 		j	.L32
+ 699              	.L57:
+ 103:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         return;
+ 700              		.loc 1 103 9
+ 103:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         return;
+ 701              		.loc 1 103 20 is_stmt 0
+ 702 012c 17050000 		lla	a0,.LC6
+ 702      13050500 
+ 703 0134 97000000 		call	_Z11printStringPKc
+ 703      E7800000 
+ 704              	.LVL73:
+ 104:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     }
+ 705              		.loc 1 104 9 is_stmt 1
+ 706              	.L32:
+ 707 013c 13010C00 		mv	sp,s8
+ 708 0140 6F004021 		j	.L30
+ 709              	.L58:
+ 710              	.LVL74:
+ 109:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     Thread *producers[threadNum];
+ 711              		.loc 1 109 5 discriminator 3
+ 109:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     Thread *producers[threadNum];
+ 712              		.loc 1 109 33 is_stmt 0 discriminator 3
+ 713 0144 13050001 		li	a0,16
+ 714 0148 97000000 		call	_Znwm
+ 714      E7800000 
+ 715              	.LVL75:
+ 716              	.LEHE2:
+ 717 0150 13090500 		mv	s2,a0
+ 718 0154 93050000 		li	a1,0
+ 719              	.LEHB3:
+ 720 0158 97000000 		call	_ZN9SemaphoreC1Ei
+ 720      E7800000 
+ 721              	.LVL76:
+ 722              	.LEHE3:
+ 109:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     Thread *producers[threadNum];
+ 723              		.loc 1 109 16 discriminator 3
+ 724 0160 97070000 		sd	s2,_ZL10waitForAll,a5
+ 724      23B02701 
+ 110:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     thread_data threadData[threadNum + 1];
+ 725              		.loc 1 110 5 is_stmt 1 discriminator 3
+ 726              	.LVL77:
+ 110:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     thread_data threadData[threadNum + 1];
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 19
+
+
+ 727              		.loc 1 110 13 is_stmt 0 discriminator 3
+ 728 0168 93973900 		slli	a5,s3,3
+ 729 016c 9387F700 		addi	a5,a5,15
+ 730 0170 93F707FF 		andi	a5,a5,-16
+ 731 0174 3301F140 		sub	sp,sp,a5
+ 732 0178 130A0100 		mv	s4,sp
+ 733              	.LVL78:
+ 111:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 734              		.loc 1 111 5 is_stmt 1 discriminator 3
+ 111:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 735              		.loc 1 111 38 is_stmt 0 discriminator 3
+ 736 017c 1B871900 		addiw	a4,s3,1
+ 737              	.LVL79:
+ 111:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 738              		.loc 1 111 17 discriminator 3
+ 739 0180 93171700 		slli	a5,a4,1
+ 740 0184 B387E700 		add	a5,a5,a4
+ 741 0188 93973700 		slli	a5,a5,3
+ 742 018c 9387F700 		addi	a5,a5,15
+ 743 0190 93F707FF 		andi	a5,a5,-16
+ 744 0194 3301F140 		sub	sp,sp,a5
+ 745              	.LVL80:
+ 746 0198 130B0100 		mv	s6,sp
+ 747              	.LVL81:
+ 113:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     threadData[threadNum].buffer = buffer;
+ 748              		.loc 1 113 5 is_stmt 1 discriminator 3
+ 113:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     threadData[threadNum].buffer = buffer;
+ 749              		.loc 1 113 30 is_stmt 0 discriminator 3
+ 750 019c 93941900 		slli	s1,s3,1
+ 751              	.LVL82:
+ 752 01a0 B3843401 		add	s1,s1,s3
+ 753 01a4 93943400 		slli	s1,s1,3
+ 754 01a8 B3049B00 		add	s1,s6,s1
+ 755 01ac 23A03401 		sw	s3,0(s1)
+ 114:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     threadData[threadNum].sem = waitForAll;
+ 756              		.loc 1 114 5 is_stmt 1 discriminator 3
+ 114:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     threadData[threadNum].sem = waitForAll;
+ 757              		.loc 1 114 34 is_stmt 0 discriminator 3
+ 758 01b0 23B45401 		sd	s5,8(s1)
+ 115:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     Thread *consumer = new Consumer(&threadData[threadNum]);
+ 759              		.loc 1 115 5 is_stmt 1 discriminator 3
+ 115:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     Thread *consumer = new Consumer(&threadData[threadNum]);
+ 760              		.loc 1 115 31 is_stmt 0 discriminator 3
+ 761 01b4 23B82401 		sd	s2,16(s1)
+ 116:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     consumer->start();
+ 762              		.loc 1 116 5 is_stmt 1 discriminator 3
+ 116:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     consumer->start();
+ 763              		.loc 1 116 59 is_stmt 0 discriminator 3
+ 764 01b8 13058002 		li	a0,40
+ 765              	.LEHB4:
+ 766 01bc 97000000 		call	_Znwm
+ 766      E7800000 
+ 767              	.LVL83:
+ 768              	.LEHE4:
+ 769 01c4 930B0500 		mv	s7,a0
+ 770              	.LVL84:
+ 771              	.LEHB5:
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 20
+
+
+ 772              	.LBB34:
+ 773              	.LBB35:
+  57:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 774              		.loc 1 57 50 discriminator 3
+ 775 01c8 97000000 		call	_ZN6ThreadC2Ev
+ 775      E7800000 
+ 776              	.LVL85:
+ 777              	.LEHE5:
+  57:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 778              		.loc 1 57 50
+ 779 01d0 97070000 		lla	a5,_ZTV8Consumer+16
+ 779      93870700 
+ 780 01d8 23B0FB00 		sd	a5,0(s7)
+ 781 01dc 23B09B02 		sd	s1,32(s7)
+ 782              	.LVL86:
+ 783              	.LBE35:
+ 784              	.LBE34:
+ 117:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 785              		.loc 1 117 5 is_stmt 1
+ 117:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 786              		.loc 1 117 20 is_stmt 0
+ 787 01e0 13850B00 		mv	a0,s7
+ 788              	.LEHB6:
+ 789 01e4 97000000 		call	_ZN6Thread5startEv
+ 789      E7800000 
+ 790              	.LVL87:
+ 119:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     threadData[0].buffer = buffer;
+ 791              		.loc 1 119 5 is_stmt 1
+ 119:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     threadData[0].buffer = buffer;
+ 792              		.loc 1 119 22 is_stmt 0
+ 793 01ec 23200B00 		sw	zero,0(s6)
+ 120:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     threadData[0].sem = waitForAll;
+ 794              		.loc 1 120 5 is_stmt 1
+ 120:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     threadData[0].sem = waitForAll;
+ 795              		.loc 1 120 26 is_stmt 0
+ 796 01f0 23345B01 		sd	s5,8(s6)
+ 121:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     producers[0] = new ProducerKeyborad(&threadData[0]);
+ 797              		.loc 1 121 5 is_stmt 1
+ 121:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     producers[0] = new ProducerKeyborad(&threadData[0]);
+ 798              		.loc 1 121 23 is_stmt 0
+ 799 01f4 97070000 		ld	a5,_ZL10waitForAll
+ 799      83B70700 
+ 800 01fc 2338FB00 		sd	a5,16(s6)
+ 122:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     producers[0]->start();
+ 801              		.loc 1 122 5 is_stmt 1
+ 122:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     producers[0]->start();
+ 802              		.loc 1 122 55 is_stmt 0
+ 803 0200 13058002 		li	a0,40
+ 804 0204 97000000 		call	_Znwm
+ 804      E7800000 
+ 805              	.LVL88:
+ 806              	.LEHE6:
+ 807 020c 93040500 		mv	s1,a0
+ 808              	.LVL89:
+ 809              	.LEHB7:
+ 810              	.LBB36:
+ 811              	.LBB37:
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 21
+
+
+  20:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 812              		.loc 1 20 58
+ 813 0210 97000000 		call	_ZN6ThreadC2Ev
+ 813      E7800000 
+ 814              	.LVL90:
+ 815              	.LEHE7:
+ 816 0218 97070000 		lla	a5,_ZTV16ProducerKeyborad+16
+ 816      93870700 
+ 817 0220 23B0F400 		sd	a5,0(s1)
+ 818 0224 23B06403 		sd	s6,32(s1)
+ 819              	.LVL91:
+ 820              	.LBE37:
+ 821              	.LBE36:
+ 122:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     producers[0]->start();
+ 822              		.loc 1 122 18
+ 823 0228 23309A00 		sd	s1,0(s4)
+ 123:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 824              		.loc 1 123 5 is_stmt 1
+ 123:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 825              		.loc 1 123 24 is_stmt 0
+ 826 022c 13850400 		mv	a0,s1
+ 827              	.LEHB8:
+ 828 0230 97000000 		call	_ZN6Thread5startEv
+ 828      E7800000 
+ 829              	.LVL92:
+ 830              	.LBB38:
+ 125:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         threadData[i].id = i;
+ 831              		.loc 1 125 14
+ 832 0238 13091000 		li	s2,1
+ 833 023c 6F000003 		j	.L35
+ 834              	.LVL93:
+ 835              	.L59:
+ 836              	.LBB39:
+ 837              	.LBB40:
+  40:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 838              		.loc 1 40 50
+ 839 0240 97070000 		lla	a5,_ZTV8Producer+16
+ 839      93870700 
+ 840 0248 23B0FC00 		sd	a5,0(s9)
+ 841 024c 23B09C02 		sd	s1,32(s9)
+ 842              	.LVL94:
+ 843              	.LBE40:
+ 844              	.LBE39:
+ 130:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         producers[i]->start();
+ 845              		.loc 1 130 22
+ 846 0250 93173900 		slli	a5,s2,3
+ 847 0254 B307FA00 		add	a5,s4,a5
+ 848 0258 23B09701 		sd	s9,0(a5)
+ 131:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 849              		.loc 1 131 9 is_stmt 1
+ 131:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 850              		.loc 1 131 28 is_stmt 0
+ 851 025c 13850C00 		mv	a0,s9
+ 852 0260 97000000 		call	_ZN6Thread5startEv
+ 852      E7800000 
+ 853              	.LVL95:
+ 125:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         threadData[i].id = i;
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 22
+
+
+ 854              		.loc 1 125 5 is_stmt 1
+ 855 0268 1B091900 		addiw	s2,s2,1
+ 856              	.LVL96:
+ 857              	.L35:
+ 125:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         threadData[i].id = i;
+ 858              		.loc 1 125 23 discriminator 1
+ 859 026c 63523905 		bge	s2,s3,.L34
+ 126:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         threadData[i].buffer = buffer;
+ 860              		.loc 1 126 9
+ 126:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         threadData[i].buffer = buffer;
+ 861              		.loc 1 126 26 is_stmt 0
+ 862 0270 93141900 		slli	s1,s2,1
+ 863 0274 B3842401 		add	s1,s1,s2
+ 864 0278 93943400 		slli	s1,s1,3
+ 865 027c B3049B00 		add	s1,s6,s1
+ 866 0280 23A02401 		sw	s2,0(s1)
+ 127:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         threadData[i].sem = waitForAll;
+ 867              		.loc 1 127 9 is_stmt 1
+ 127:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         threadData[i].sem = waitForAll;
+ 868              		.loc 1 127 30 is_stmt 0
+ 869 0284 23B45401 		sd	s5,8(s1)
+ 128:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 870              		.loc 1 128 9 is_stmt 1
+ 128:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 871              		.loc 1 128 27 is_stmt 0
+ 872 0288 97070000 		ld	a5,_ZL10waitForAll
+ 872      83B70700 
+ 873 0290 23B8F400 		sd	a5,16(s1)
+ 130:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         producers[i]->start();
+ 874              		.loc 1 130 9 is_stmt 1
+ 130:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         producers[i]->start();
+ 875              		.loc 1 130 51 is_stmt 0
+ 876 0294 13058002 		li	a0,40
+ 877 0298 97000000 		call	_Znwm
+ 877      E7800000 
+ 878              	.LVL97:
+ 879              	.LEHE8:
+ 880 02a0 930C0500 		mv	s9,a0
+ 881              	.LVL98:
+ 882              	.LEHB9:
+ 883              	.LBB42:
+ 884              	.LBB41:
+  40:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 885              		.loc 1 40 50
+ 886 02a4 97000000 		call	_ZN6ThreadC2Ev
+ 886      E7800000 
+ 887              	.LVL99:
+ 888              	.LEHE9:
+ 889 02ac 6FF05FF9 		j	.L59
+ 890              	.LVL100:
+ 891              	.L34:
+ 892              	.LBE41:
+ 893              	.LBE42:
+ 894              	.LBE38:
+ 135:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 895              		.loc 1 135 5 is_stmt 1
+ 896              	.LEHB10:
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 23
+
+
+ 135:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 897              		.loc 1 135 21 is_stmt 0
+ 898 02b0 97000000 		call	_ZN6Thread8dispatchEv
+ 898      E7800000 
+ 899              	.LVL101:
+ 900              	.LBB43:
+ 137:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         waitForAll->wait();
+ 901              		.loc 1 137 14
+ 902 02b8 93040000 		li	s1,0
+ 903 02bc 6F008001 		j	.L37
+ 904              	.LVL102:
+ 905              	.L60:
+ 138:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     }
+ 906              		.loc 1 138 9 is_stmt 1
+ 138:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     }
+ 907              		.loc 1 138 25 is_stmt 0
+ 908 02c0 17050000 		ld	a0,_ZL10waitForAll
+ 908      03350500 
+ 909 02c8 97000000 		call	_ZN9Semaphore4waitEv
+ 909      E7800000 
+ 910              	.LVL103:
+ 137:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         waitForAll->wait();
+ 911              		.loc 1 137 5 is_stmt 1
+ 912 02d0 9B841400 		addiw	s1,s1,1
+ 913              	.LVL104:
+ 914              	.L37:
+ 137:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         waitForAll->wait();
+ 915              		.loc 1 137 23 discriminator 1
+ 916 02d4 E3D699FE 		ble	s1,s3,.L60
+ 917              	.LBE43:
+ 141:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     for (int i = 0; i < threadNum; i++) {
+ 918              		.loc 1 141 5
+ 141:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     for (int i = 0; i < threadNum; i++) {
+ 919              		.loc 1 141 12 is_stmt 0
+ 920 02d8 17050000 		ld	a0,_ZL10waitForAll
+ 920      03350500 
+ 141:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     for (int i = 0; i < threadNum; i++) {
+ 921              		.loc 1 141 5
+ 922 02e0 63080500 		beq	a0,zero,.L38
+ 141:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     for (int i = 0; i < threadNum; i++) {
+ 923              		.loc 1 141 12 discriminator 1
+ 924 02e4 83370500 		ld	a5,0(a0)
+ 925 02e8 83B78700 		ld	a5,8(a5)
+ 926 02ec E7800700 		jalr	a5
+ 927              	.LVL105:
+ 928              	.L38:
+ 929              	.LBB44:
+ 137:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         waitForAll->wait();
+ 930              		.loc 1 137 14 discriminator 1
+ 931 02f0 93040000 		li	s1,0
+ 932              	.LVL106:
+ 933 02f4 6F008000 		j	.L41
+ 934              	.LVL107:
+ 935              	.L40:
+ 936              	.LBE44:
+ 937              	.LBB45:
+ 142:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         delete producers[i];
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 24
+
+
+ 938              		.loc 1 142 5 is_stmt 1 discriminator 2
+ 939 02f8 9B841400 		addiw	s1,s1,1
+ 940              	.LVL108:
+ 941              	.L41:
+ 142:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         delete producers[i];
+ 942              		.loc 1 142 23 discriminator 1
+ 943 02fc 63D23403 		bge	s1,s3,.L39
+ 143:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     }
+ 944              		.loc 1 143 9
+ 143:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     }
+ 945              		.loc 1 143 27 is_stmt 0
+ 946 0300 93973400 		slli	a5,s1,3
+ 947 0304 B307FA00 		add	a5,s4,a5
+ 948 0308 03B50700 		ld	a0,0(a5)
+ 143:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     }
+ 949              		.loc 1 143 9
+ 950 030c E30605FE 		beq	a0,zero,.L40
+ 143:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     }
+ 951              		.loc 1 143 27 discriminator 1
+ 952 0310 83370500 		ld	a5,0(a0)
+ 953 0314 83B70701 		ld	a5,16(a5)
+ 954 0318 E7800700 		jalr	a5
+ 955              	.LVL109:
+ 956 031c 6FF0DFFD 		j	.L40
+ 957              	.L39:
+ 958              	.LBE45:
+ 145:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     delete buffer;
+ 959              		.loc 1 145 5 is_stmt 1
+ 960 0320 638A0B00 		beq	s7,zero,.L42
+ 145:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     delete buffer;
+ 961              		.loc 1 145 12 is_stmt 0 discriminator 1
+ 962 0324 83B70B00 		ld	a5,0(s7)
+ 963 0328 83B70701 		ld	a5,16(a5)
+ 964 032c 13850B00 		mv	a0,s7
+ 965 0330 E7800700 		jalr	a5
+ 966              	.LVL110:
+ 967              	.L42:
+ 968              		.loc 1 146 5 is_stmt 1
+ 969 0334 638E0A00 		beq	s5,zero,.L43
+ 970              		.loc 1 146 12 is_stmt 0 discriminator 1
+ 971 0338 13850A00 		mv	a0,s5
+ 972 033c 97000000 		call	_ZN9BufferCPPD1Ev
+ 972      E7800000 
+ 973              	.LVL111:
+ 974 0344 13850A00 		mv	a0,s5
+ 975 0348 97000000 		call	_ZdlPv
+ 975      E7800000 
+ 976              	.LVL112:
+ 977              	.L43:
+ 978 0350 13010C00 		mv	sp,s8
+ 979              	.LVL113:
+ 980              	.L30:
+ 147:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** }
+ 981              		.loc 1 147 1
+ 982 0354 130104F8 		addi	sp,s0,-128
+ 983              		.cfi_remember_state
+ 984              		.cfi_def_cfa 2, 128
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 25
+
+
+ 985 0358 83308107 		ld	ra,120(sp)
+ 986              		.cfi_restore 1
+ 987 035c 03340107 		ld	s0,112(sp)
+ 988              		.cfi_restore 8
+ 989 0360 83348106 		ld	s1,104(sp)
+ 990              		.cfi_restore 9
+ 991 0364 03390106 		ld	s2,96(sp)
+ 992              		.cfi_restore 18
+ 993 0368 83398105 		ld	s3,88(sp)
+ 994              		.cfi_restore 19
+ 995              	.LVL114:
+ 996 036c 033A0105 		ld	s4,80(sp)
+ 997              		.cfi_restore 20
+ 998 0370 833A8104 		ld	s5,72(sp)
+ 999              		.cfi_restore 21
+ 1000 0374 033B0104 		ld	s6,64(sp)
+ 1001              		.cfi_restore 22
+ 1002 0378 833B8103 		ld	s7,56(sp)
+ 1003              		.cfi_restore 23
+ 1004 037c 033C0103 		ld	s8,48(sp)
+ 1005              		.cfi_restore 24
+ 1006 0380 833C8102 		ld	s9,40(sp)
+ 1007              		.cfi_restore 25
+ 1008 0384 13010108 		addi	sp,sp,128
+ 1009              		.cfi_def_cfa_offset 0
+ 1010 0388 67800000 		jr	ra
+ 1011              	.LVL115:
+ 1012              	.L50:
+ 1013              		.cfi_restore_state
+ 107:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp **** 
+ 1014              		.loc 1 107 40
+ 1015 038c 93040500 		mv	s1,a0
+ 1016              	.LVL116:
+ 1017 0390 13850A00 		mv	a0,s5
+ 1018 0394 97000000 		call	_ZdlPv
+ 1018      E7800000 
+ 1019              	.LVL117:
+ 1020 039c 13850400 		mv	a0,s1
+ 1021 03a0 97000000 		call	_Unwind_Resume
+ 1021      E7800000 
+ 1022              	.LVL118:
+ 1023              	.L51:
+ 109:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     Thread *producers[threadNum];
+ 1024              		.loc 1 109 33
+ 1025 03a8 93040500 		mv	s1,a0
+ 1026              	.LVL119:
+ 1027 03ac 13050900 		mv	a0,s2
+ 1028 03b0 97000000 		call	_ZdlPv
+ 1028      E7800000 
+ 1029              	.LVL120:
+ 1030 03b8 13850400 		mv	a0,s1
+ 1031 03bc 97000000 		call	_Unwind_Resume
+ 1031      E7800000 
+ 1032              	.LVL121:
+ 1033              	.L52:
+ 116:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     consumer->start();
+ 1034              		.loc 1 116 59
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 26
+
+
+ 1035 03c4 93040500 		mv	s1,a0
+ 1036              	.LVL122:
+ 1037 03c8 13850B00 		mv	a0,s7
+ 1038 03cc 97000000 		call	_ZdlPv
+ 1038      E7800000 
+ 1039              	.LVL123:
+ 1040 03d4 13850400 		mv	a0,s1
+ 1041 03d8 97000000 		call	_Unwind_Resume
+ 1041      E7800000 
+ 1042              	.LVL124:
+ 1043              	.L53:
+ 122:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****     producers[0]->start();
+ 1044              		.loc 1 122 55
+ 1045 03e0 13090500 		mv	s2,a0
+ 1046 03e4 13850400 		mv	a0,s1
+ 1047 03e8 97000000 		call	_ZdlPv
+ 1047      E7800000 
+ 1048              	.LVL125:
+ 1049 03f0 13050900 		mv	a0,s2
+ 1050 03f4 97000000 		call	_Unwind_Resume
+ 1050      E7800000 
+ 1051              	.LVL126:
+ 1052              	.L54:
+ 1053              	.LBB46:
+ 130:src/javniTestovi_2024_1_1/ConsumerProducer_CPP_API_test.cpp ****         producers[i]->start();
+ 1054              		.loc 1 130 51
+ 1055 03fc 93040500 		mv	s1,a0
+ 1056              	.LVL127:
+ 1057 0400 13850C00 		mv	a0,s9
+ 1058 0404 97000000 		call	_ZdlPv
+ 1058      E7800000 
+ 1059              	.LVL128:
+ 1060 040c 13850400 		mv	a0,s1
+ 1061 0410 97000000 		call	_Unwind_Resume
+ 1061      E7800000 
+ 1062              	.LVL129:
+ 1063              	.LEHE10:
+ 1064              	.LBE46:
+ 1065              		.cfi_endproc
+ 1066              	.LFE14:
+ 1067              		.globl	__gxx_personality_v0
+ 1068              		.section	.gcc_except_table,"aw",@progbits
+ 1069              	.LLSDA14:
+ 1070 0000 FF       		.byte	0xff
+ 1071 0001 FF       		.byte	0xff
+ 1072 0002 03       		.byte	0x3
+ 1073 0003 8F01     		.byte	0x8f,0x1
+ 1074 0005 00000000 		.4byte	.LEHB0-.LFB14
+ 1075 0009 00000000 		.4byte	.LEHE0-.LEHB0
+ 1076 000d 00000000 		.4byte	0
+ 1077 0011 00       		.byte	0
+ 1078 0012 00000000 		.4byte	.LEHB1-.LFB14
+ 1079 0016 00000000 		.4byte	.LEHE1-.LEHB1
+ 1080 001a 00000000 		.4byte	.L50-.LFB14
+ 1081 001e 00       		.byte	0
+ 1082 001f 00000000 		.4byte	.LEHB2-.LFB14
+ 1083 0023 00000000 		.4byte	.LEHE2-.LEHB2
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 27
+
+
+ 1084 0027 00000000 		.4byte	0
+ 1085 002b 00       		.byte	0
+ 1086 002c 00000000 		.4byte	.LEHB3-.LFB14
+ 1087 0030 00000000 		.4byte	.LEHE3-.LEHB3
+ 1088 0034 00000000 		.4byte	.L51-.LFB14
+ 1089 0038 00       		.byte	0
+ 1090 0039 00000000 		.4byte	.LEHB4-.LFB14
+ 1091 003d 00000000 		.4byte	.LEHE4-.LEHB4
+ 1092 0041 00000000 		.4byte	0
+ 1093 0045 00       		.byte	0
+ 1094 0046 00000000 		.4byte	.LEHB5-.LFB14
+ 1095 004a 00000000 		.4byte	.LEHE5-.LEHB5
+ 1096 004e 00000000 		.4byte	.L52-.LFB14
+ 1097 0052 00       		.byte	0
+ 1098 0053 00000000 		.4byte	.LEHB6-.LFB14
+ 1099 0057 00000000 		.4byte	.LEHE6-.LEHB6
+ 1100 005b 00000000 		.4byte	0
+ 1101 005f 00       		.byte	0
+ 1102 0060 00000000 		.4byte	.LEHB7-.LFB14
+ 1103 0064 00000000 		.4byte	.LEHE7-.LEHB7
+ 1104 0068 00000000 		.4byte	.L53-.LFB14
+ 1105 006c 00       		.byte	0
+ 1106 006d 00000000 		.4byte	.LEHB8-.LFB14
+ 1107 0071 00000000 		.4byte	.LEHE8-.LEHB8
+ 1108 0075 00000000 		.4byte	0
+ 1109 0079 00       		.byte	0
+ 1110 007a 00000000 		.4byte	.LEHB9-.LFB14
+ 1111 007e 00000000 		.4byte	.LEHE9-.LEHB9
+ 1112 0082 00000000 		.4byte	.L54-.LFB14
+ 1113 0086 00       		.byte	0
+ 1114 0087 00000000 		.4byte	.LEHB10-.LFB14
+ 1115 008b 00000000 		.4byte	.LEHE10-.LEHB10
+ 1116 008f 00000000 		.4byte	0
+ 1117 0093 00       		.byte	0
+ 1118              		.text
+ 1120              		.weak	_ZTV16ProducerKeyborad
+ 1121              		.section	.rodata._ZTV16ProducerKeyborad,"aG",@progbits,_ZTV16ProducerKeyborad,comdat
+ 1122              		.align	3
+ 1125              	_ZTV16ProducerKeyborad:
+ 1126 0000 00000000 		.dword	0
+ 1126      00000000 
+ 1127 0008 00000000 		.dword	0
+ 1127      00000000 
+ 1128 0010 00000000 		.dword	_ZN16ProducerKeyborad3runEv
+ 1128      00000000 
+ 1129 0018 00000000 		.dword	_ZN16ProducerKeyboradD1Ev
+ 1129      00000000 
+ 1130 0020 00000000 		.dword	_ZN16ProducerKeyboradD0Ev
+ 1130      00000000 
+ 1131              		.weak	_ZTV8Producer
+ 1132              		.section	.rodata._ZTV8Producer,"aG",@progbits,_ZTV8Producer,comdat
+ 1133              		.align	3
+ 1136              	_ZTV8Producer:
+ 1137 0000 00000000 		.dword	0
+ 1137      00000000 
+ 1138 0008 00000000 		.dword	0
+ 1138      00000000 
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 28
+
+
+ 1139 0010 00000000 		.dword	_ZN8Producer3runEv
+ 1139      00000000 
+ 1140 0018 00000000 		.dword	_ZN8ProducerD1Ev
+ 1140      00000000 
+ 1141 0020 00000000 		.dword	_ZN8ProducerD0Ev
+ 1141      00000000 
+ 1142              		.weak	_ZTV8Consumer
+ 1143              		.section	.rodata._ZTV8Consumer,"aG",@progbits,_ZTV8Consumer,comdat
+ 1144              		.align	3
+ 1147              	_ZTV8Consumer:
+ 1148 0000 00000000 		.dword	0
+ 1148      00000000 
+ 1149 0008 00000000 		.dword	0
+ 1149      00000000 
+ 1150 0010 00000000 		.dword	_ZN8Consumer3runEv
+ 1150      00000000 
+ 1151 0018 00000000 		.dword	_ZN8ConsumerD1Ev
+ 1151      00000000 
+ 1152 0020 00000000 		.dword	_ZN8ConsumerD0Ev
+ 1152      00000000 
+ 1153              		.section	.sbss,"aw",@nobits
+ 1154              		.align	3
+ 1157              	_ZL9threadEnd:
+ 1158 0000 00000000 		.zero	4
+ 1159 0004 00000000 		.zero	4
+ 1162              	_ZL10waitForAll:
+ 1163 0008 00000000 		.zero	8
+ 1163      00000000 
+ 1164              		.text
+ 1165              	.Letext0:
+ 1166              		.file 2 "src/javniTestovi_2024_1_1/../../h/../lib/hw.h"
+ 1167              		.file 3 "src/javniTestovi_2024_1_1/../../h/syscall_cpp.hpp"
+ 1168              		.file 4 "src/javniTestovi_2024_1_1/buffer_CPP_API.hpp"
+ 1169              		.file 5 "src/javniTestovi_2024_1_1/../../h/syscall_c.hpp"
+ 1170              		.file 6 "src/javniTestovi_2024_1_1/printing.hpp"
+ 4696              		.align	3
+ 4699              	DW.ref.__gxx_personality_v0:
+ 4700 0000 00000000 		.dword	__gxx_personality_v0
+ 4700      00000000 
+ 4701              		.ident	"GCC: (GNU) 10.1.0"
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 29
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 ConsumerProducer_CPP_API_test.cpp
+C:\msys64\tmp\ccSZ8Oca.s:13     .text._ZN8ConsumerD2Ev:0000000000000000 _ZN8ConsumerD2Ev
+C:\msys64\tmp\ccSZ8Oca.s:17     .text._ZN8ConsumerD2Ev:0000000000000000 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:19     .text._ZN8ConsumerD2Ev:0000000000000000 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:20     .text._ZN8ConsumerD2Ev:0000000000000004 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:23     .text._ZN8ConsumerD2Ev:000000000000000c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:24     .text._ZN8ConsumerD2Ev:000000000000000c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:26     .text._ZN8ConsumerD2Ev:0000000000000010 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:1147   .rodata._ZTV8Consumer:0000000000000000 _ZTV8Consumer
+C:\msys64\tmp\ccSZ8Oca.s:29     .text._ZN8ConsumerD2Ev:0000000000000010 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:35     .text._ZN8ConsumerD2Ev:0000000000000028 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:37     .text._ZN8ConsumerD2Ev:000000000000002c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:38     .text._ZN8ConsumerD2Ev:000000000000002c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:40     .text._ZN8ConsumerD2Ev:0000000000000030 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:42     .text._ZN8ConsumerD2Ev:0000000000000034 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:13     .text._ZN8ConsumerD2Ev:0000000000000000 _ZN8ConsumerD1Ev
+C:\msys64\tmp\ccSZ8Oca.s:51     .text._ZN8ConsumerD0Ev:0000000000000000 _ZN8ConsumerD0Ev
+C:\msys64\tmp\ccSZ8Oca.s:54     .text._ZN8ConsumerD0Ev:0000000000000000 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:56     .text._ZN8ConsumerD0Ev:0000000000000000 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:57     .text._ZN8ConsumerD0Ev:0000000000000004 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:61     .text._ZN8ConsumerD0Ev:0000000000000010 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:62     .text._ZN8ConsumerD0Ev:0000000000000010 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:63     .text._ZN8ConsumerD0Ev:0000000000000010 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:65     .text._ZN8ConsumerD0Ev:0000000000000014 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:71     .text._ZN8ConsumerD0Ev:0000000000000018 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:81     .text._ZN8ConsumerD0Ev:000000000000003c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:83     .text._ZN8ConsumerD0Ev:0000000000000040 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:84     .text._ZN8ConsumerD0Ev:0000000000000040 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:86     .text._ZN8ConsumerD0Ev:0000000000000044 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:89     .text._ZN8ConsumerD0Ev:0000000000000048 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:91     .text._ZN8ConsumerD0Ev:000000000000004c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:98     .text._ZN16ProducerKeyboradD2Ev:0000000000000000 _ZN16ProducerKeyboradD2Ev
+C:\msys64\tmp\ccSZ8Oca.s:101    .text._ZN16ProducerKeyboradD2Ev:0000000000000000 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:103    .text._ZN16ProducerKeyboradD2Ev:0000000000000000 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:104    .text._ZN16ProducerKeyboradD2Ev:0000000000000004 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:107    .text._ZN16ProducerKeyboradD2Ev:000000000000000c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:108    .text._ZN16ProducerKeyboradD2Ev:000000000000000c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:110    .text._ZN16ProducerKeyboradD2Ev:0000000000000010 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:1125   .rodata._ZTV16ProducerKeyborad:0000000000000000 _ZTV16ProducerKeyborad
+C:\msys64\tmp\ccSZ8Oca.s:113    .text._ZN16ProducerKeyboradD2Ev:0000000000000010 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:119    .text._ZN16ProducerKeyboradD2Ev:0000000000000028 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:121    .text._ZN16ProducerKeyboradD2Ev:000000000000002c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:122    .text._ZN16ProducerKeyboradD2Ev:000000000000002c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:124    .text._ZN16ProducerKeyboradD2Ev:0000000000000030 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:126    .text._ZN16ProducerKeyboradD2Ev:0000000000000034 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:98     .text._ZN16ProducerKeyboradD2Ev:0000000000000000 _ZN16ProducerKeyboradD1Ev
+C:\msys64\tmp\ccSZ8Oca.s:135    .text._ZN16ProducerKeyboradD0Ev:0000000000000000 _ZN16ProducerKeyboradD0Ev
+C:\msys64\tmp\ccSZ8Oca.s:138    .text._ZN16ProducerKeyboradD0Ev:0000000000000000 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:140    .text._ZN16ProducerKeyboradD0Ev:0000000000000000 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:141    .text._ZN16ProducerKeyboradD0Ev:0000000000000004 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:145    .text._ZN16ProducerKeyboradD0Ev:0000000000000010 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:146    .text._ZN16ProducerKeyboradD0Ev:0000000000000010 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:147    .text._ZN16ProducerKeyboradD0Ev:0000000000000010 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:149    .text._ZN16ProducerKeyboradD0Ev:0000000000000014 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:155    .text._ZN16ProducerKeyboradD0Ev:0000000000000018 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:165    .text._ZN16ProducerKeyboradD0Ev:000000000000003c .L0 
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 30
+
+
+C:\msys64\tmp\ccSZ8Oca.s:167    .text._ZN16ProducerKeyboradD0Ev:0000000000000040 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:168    .text._ZN16ProducerKeyboradD0Ev:0000000000000040 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:170    .text._ZN16ProducerKeyboradD0Ev:0000000000000044 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:173    .text._ZN16ProducerKeyboradD0Ev:0000000000000048 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:175    .text._ZN16ProducerKeyboradD0Ev:000000000000004c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:182    .text._ZN8ProducerD2Ev:0000000000000000 _ZN8ProducerD2Ev
+C:\msys64\tmp\ccSZ8Oca.s:185    .text._ZN8ProducerD2Ev:0000000000000000 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:187    .text._ZN8ProducerD2Ev:0000000000000000 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:188    .text._ZN8ProducerD2Ev:0000000000000004 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:191    .text._ZN8ProducerD2Ev:000000000000000c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:192    .text._ZN8ProducerD2Ev:000000000000000c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:194    .text._ZN8ProducerD2Ev:0000000000000010 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:1136   .rodata._ZTV8Producer:0000000000000000 _ZTV8Producer
+C:\msys64\tmp\ccSZ8Oca.s:197    .text._ZN8ProducerD2Ev:0000000000000010 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:203    .text._ZN8ProducerD2Ev:0000000000000028 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:205    .text._ZN8ProducerD2Ev:000000000000002c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:206    .text._ZN8ProducerD2Ev:000000000000002c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:208    .text._ZN8ProducerD2Ev:0000000000000030 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:210    .text._ZN8ProducerD2Ev:0000000000000034 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:182    .text._ZN8ProducerD2Ev:0000000000000000 _ZN8ProducerD1Ev
+C:\msys64\tmp\ccSZ8Oca.s:219    .text._ZN8ProducerD0Ev:0000000000000000 _ZN8ProducerD0Ev
+C:\msys64\tmp\ccSZ8Oca.s:222    .text._ZN8ProducerD0Ev:0000000000000000 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:224    .text._ZN8ProducerD0Ev:0000000000000000 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:225    .text._ZN8ProducerD0Ev:0000000000000004 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:229    .text._ZN8ProducerD0Ev:0000000000000010 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:230    .text._ZN8ProducerD0Ev:0000000000000010 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:231    .text._ZN8ProducerD0Ev:0000000000000010 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:233    .text._ZN8ProducerD0Ev:0000000000000014 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:239    .text._ZN8ProducerD0Ev:0000000000000018 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:249    .text._ZN8ProducerD0Ev:000000000000003c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:251    .text._ZN8ProducerD0Ev:0000000000000040 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:252    .text._ZN8ProducerD0Ev:0000000000000040 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:254    .text._ZN8ProducerD0Ev:0000000000000044 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:257    .text._ZN8ProducerD0Ev:0000000000000048 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:259    .text._ZN8ProducerD0Ev:000000000000004c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:266    .text._ZN8Consumer3runEv:0000000000000000 _ZN8Consumer3runEv
+C:\msys64\tmp\ccSZ8Oca.s:269    .text._ZN8Consumer3runEv:0000000000000000 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:271    .text._ZN8Consumer3runEv:0000000000000000 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:272    .text._ZN8Consumer3runEv:0000000000000004 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:278    .text._ZN8Consumer3runEv:0000000000000018 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:279    .text._ZN8Consumer3runEv:0000000000000018 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:280    .text._ZN8Consumer3runEv:0000000000000018 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:281    .text._ZN8Consumer3runEv:0000000000000018 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:282    .text._ZN8Consumer3runEv:0000000000000018 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:284    .text._ZN8Consumer3runEv:000000000000001c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:288    .text._ZN8Consumer3runEv:0000000000000020 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:289    .text._ZN8Consumer3runEv:0000000000000020 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:293    .text._ZN8Consumer3runEv:0000000000000024 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:1157   .sbss:0000000000000000 _ZL9threadEnd
+C:\msys64\tmp\ccSZ8Oca.s:294    .text._ZN8Consumer3runEv:0000000000000024 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:298    .text._ZN8Consumer3runEv:0000000000000030 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:299    .text._ZN8Consumer3runEv:0000000000000030 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:301    .text._ZN8Consumer3runEv:0000000000000034 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:305    .text._ZN8Consumer3runEv:0000000000000040 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:306    .text._ZN8Consumer3runEv:0000000000000040 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:310    .text._ZN8Consumer3runEv:0000000000000048 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:311    .text._ZN8Consumer3runEv:0000000000000048 .L0 
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 31
+
+
+C:\msys64\tmp\ccSZ8Oca.s:316    .text._ZN8Consumer3runEv:0000000000000054 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:317    .text._ZN8Consumer3runEv:0000000000000054 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:321    .text._ZN8Consumer3runEv:000000000000005c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:323    .text._ZN8Consumer3runEv:0000000000000060 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:324    .text._ZN8Consumer3runEv:0000000000000060 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:332    .text._ZN8Consumer3runEv:0000000000000070 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:333    .text._ZN8Consumer3runEv:0000000000000070 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:335    .text._ZN8Consumer3runEv:0000000000000074 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:339    .text._ZN8Consumer3runEv:0000000000000080 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:340    .text._ZN8Consumer3runEv:0000000000000080 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:347    .text._ZN8Consumer3runEv:000000000000008c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:348    .text._ZN8Consumer3runEv:000000000000008c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:349    .text._ZN8Consumer3runEv:000000000000008c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:351    .text._ZN8Consumer3runEv:0000000000000090 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:355    .text._ZN8Consumer3runEv:000000000000009c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:357    .text._ZN8Consumer3runEv:00000000000000a0 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:359    .text._ZN8Consumer3runEv:00000000000000a4 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:363    .text._ZN8Consumer3runEv:00000000000000b0 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:364    .text._ZN8Consumer3runEv:00000000000000b4 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:366    .text._ZN8Consumer3runEv:00000000000000b8 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:367    .text._ZN8Consumer3runEv:00000000000000b8 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:369    .text._ZN8Consumer3runEv:00000000000000bc .L0 
+C:\msys64\tmp\ccSZ8Oca.s:371    .text._ZN8Consumer3runEv:00000000000000c0 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:374    .text._ZN8Consumer3runEv:00000000000000c4 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:377    .text._ZN8Consumer3runEv:00000000000000c8 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:379    .text._ZN8Consumer3runEv:00000000000000cc .L0 
+C:\msys64\tmp\ccSZ8Oca.s:386    .text._ZN16ProducerKeyborad3runEv:0000000000000000 _ZN16ProducerKeyborad3runEv
+C:\msys64\tmp\ccSZ8Oca.s:389    .text._ZN16ProducerKeyborad3runEv:0000000000000000 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:391    .text._ZN16ProducerKeyborad3runEv:0000000000000000 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:392    .text._ZN16ProducerKeyborad3runEv:0000000000000004 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:396    .text._ZN16ProducerKeyborad3runEv:0000000000000010 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:397    .text._ZN16ProducerKeyborad3runEv:0000000000000010 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:398    .text._ZN16ProducerKeyborad3runEv:0000000000000010 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:400    .text._ZN16ProducerKeyborad3runEv:0000000000000014 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:403    .text._ZN16ProducerKeyborad3runEv:0000000000000018 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:405    .text._ZN16ProducerKeyborad3runEv:0000000000000018 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:409    .text._ZN16ProducerKeyborad3runEv:000000000000001c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:411    .text._ZN16ProducerKeyborad3runEv:0000000000000020 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:416    .text._ZN16ProducerKeyborad3runEv:000000000000002c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:417    .text._ZN16ProducerKeyborad3runEv:000000000000002c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:418    .text._ZN16ProducerKeyborad3runEv:000000000000002c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:419    .text._ZN16ProducerKeyborad3runEv:000000000000002c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:422    .text._ZN16ProducerKeyborad3runEv:0000000000000034 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:425    .text._ZN16ProducerKeyborad3runEv:0000000000000038 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:428    .text._ZN16ProducerKeyborad3runEv:0000000000000040 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:429    .text._ZN16ProducerKeyborad3runEv:0000000000000040 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:432    .text._ZN16ProducerKeyborad3runEv:000000000000004c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:434    .text._ZN16ProducerKeyborad3runEv:0000000000000050 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:441    .text._ZN16ProducerKeyborad3runEv:0000000000000060 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:443    .text._ZN16ProducerKeyborad3runEv:0000000000000064 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:447    .text._ZN16ProducerKeyborad3runEv:0000000000000070 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:448    .text._ZN16ProducerKeyborad3runEv:0000000000000074 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:450    .text._ZN16ProducerKeyborad3runEv:0000000000000078 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:451    .text._ZN16ProducerKeyborad3runEv:0000000000000078 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:453    .text._ZN16ProducerKeyborad3runEv:000000000000007c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:456    .text._ZN16ProducerKeyborad3runEv:0000000000000080 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:458    .text._ZN16ProducerKeyborad3runEv:0000000000000084 .L0 
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 32
+
+
+C:\msys64\tmp\ccSZ8Oca.s:465    .text._ZN8Producer3runEv:0000000000000000 _ZN8Producer3runEv
+C:\msys64\tmp\ccSZ8Oca.s:468    .text._ZN8Producer3runEv:0000000000000000 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:470    .text._ZN8Producer3runEv:0000000000000000 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:471    .text._ZN8Producer3runEv:0000000000000004 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:476    .text._ZN8Producer3runEv:0000000000000014 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:477    .text._ZN8Producer3runEv:0000000000000014 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:478    .text._ZN8Producer3runEv:0000000000000014 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:479    .text._ZN8Producer3runEv:0000000000000014 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:481    .text._ZN8Producer3runEv:0000000000000018 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:485    .text._ZN8Producer3runEv:000000000000001c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:486    .text._ZN8Producer3runEv:000000000000001c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:491    .text._ZN8Producer3runEv:0000000000000024 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:493    .text._ZN8Producer3runEv:0000000000000028 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:495    .text._ZN8Producer3runEv:000000000000002c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:500    .text._ZN8Producer3runEv:000000000000003c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:501    .text._ZN8Producer3runEv:000000000000003c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:505    .text._ZN8Producer3runEv:0000000000000044 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:506    .text._ZN8Producer3runEv:0000000000000044 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:508    .text._ZN8Producer3runEv:0000000000000048 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:510    .text._ZN8Producer3runEv:000000000000004c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:512    .text._ZN8Producer3runEv:0000000000000050 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:518    .text._ZN8Producer3runEv:0000000000000060 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:519    .text._ZN8Producer3runEv:0000000000000060 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:522    .text._ZN8Producer3runEv:000000000000006c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:524    .text._ZN8Producer3runEv:0000000000000070 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:528    .text._ZN8Producer3runEv:000000000000007c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:529    .text._ZN8Producer3runEv:0000000000000080 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:531    .text._ZN8Producer3runEv:0000000000000084 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:532    .text._ZN8Producer3runEv:0000000000000084 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:534    .text._ZN8Producer3runEv:0000000000000088 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:537    .text._ZN8Producer3runEv:000000000000008c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:540    .text._ZN8Producer3runEv:0000000000000090 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:542    .text._ZN8Producer3runEv:0000000000000094 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:571    .text:0000000000000000 _Z20testConsumerProducerv
+C:\msys64\tmp\ccSZ8Oca.s:574    .text:0000000000000000 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:4699   .sdata.DW.ref.__gxx_personality_v0:0000000000000000 DW.ref.__gxx_personality_v0
+C:\msys64\tmp\ccSZ8Oca.s:577    .text:0000000000000000 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:578    .text:0000000000000004 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:590    .text:0000000000000030 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:591    .text:0000000000000030 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:592    .text:0000000000000030 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:593    .text:0000000000000030 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:594    .text:0000000000000030 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:595    .text:0000000000000030 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:596    .text:0000000000000030 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:597    .text:0000000000000030 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:598    .text:0000000000000030 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:599    .text:0000000000000030 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:600    .text:0000000000000030 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:602    .text:0000000000000034 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:604    .text:0000000000000034 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:606    .text:0000000000000038 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:607    .text:0000000000000038 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:608    .text:0000000000000038 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:609    .text:0000000000000038 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:614    .text:0000000000000048 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:615    .text:0000000000000048 .L0 
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 33
+
+
+C:\msys64\tmp\ccSZ8Oca.s:620    .text:0000000000000058 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:621    .text:0000000000000058 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:627    .text:0000000000000068 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:628    .text:0000000000000068 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:632    .text:0000000000000078 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:633    .text:0000000000000078 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:638    .text:0000000000000088 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:639    .text:0000000000000088 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:645    .text:0000000000000098 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:646    .text:0000000000000098 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:650    .text:00000000000000a8 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:651    .text:00000000000000a8 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:657    .text:00000000000000bc .L0 
+C:\msys64\tmp\ccSZ8Oca.s:658    .text:00000000000000bc .L0 
+C:\msys64\tmp\ccSZ8Oca.s:662    .text:00000000000000cc .L0 
+C:\msys64\tmp\ccSZ8Oca.s:663    .text:00000000000000cc .L0 
+C:\msys64\tmp\ccSZ8Oca.s:669    .text:00000000000000e0 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:670    .text:00000000000000e0 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:674    .text:00000000000000f0 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:676    .text:00000000000000f4 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:678    .text:00000000000000f8 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:679    .text:00000000000000f8 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:692    .text:0000000000000118 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:693    .text:0000000000000118 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:698    .text:0000000000000128 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:701    .text:000000000000012c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:702    .text:000000000000012c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:707    .text:000000000000013c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:712    .text:0000000000000144 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:713    .text:0000000000000144 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:1162   .sbss:0000000000000008 _ZL10waitForAll
+C:\msys64\tmp\ccSZ8Oca.s:724    .text:0000000000000160 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:727    .text:0000000000000168 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:728    .text:0000000000000168 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:735    .text:000000000000017c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:736    .text:000000000000017c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:739    .text:0000000000000180 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:749    .text:000000000000019c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:750    .text:000000000000019c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:757    .text:00000000000001b0 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:758    .text:00000000000001b0 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:760    .text:00000000000001b4 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:761    .text:00000000000001b4 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:763    .text:00000000000001b8 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:764    .text:00000000000001b8 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:775    .text:00000000000001c8 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:779    .text:00000000000001d0 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:786    .text:00000000000001e0 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:787    .text:00000000000001e0 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:792    .text:00000000000001ec .L0 
+C:\msys64\tmp\ccSZ8Oca.s:793    .text:00000000000001ec .L0 
+C:\msys64\tmp\ccSZ8Oca.s:795    .text:00000000000001f0 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:796    .text:00000000000001f0 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:798    .text:00000000000001f4 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:799    .text:00000000000001f4 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:802    .text:0000000000000200 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:803    .text:0000000000000200 .L0 
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 34
+
+
+C:\msys64\tmp\ccSZ8Oca.s:813    .text:0000000000000210 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:823    .text:0000000000000228 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:825    .text:000000000000022c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:826    .text:000000000000022c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:832    .text:0000000000000238 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:839    .text:0000000000000240 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:846    .text:0000000000000250 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:850    .text:000000000000025c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:851    .text:000000000000025c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:855    .text:0000000000000268 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:859    .text:000000000000026c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:861    .text:0000000000000270 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:862    .text:0000000000000270 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:868    .text:0000000000000284 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:869    .text:0000000000000284 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:871    .text:0000000000000288 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:872    .text:0000000000000288 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:875    .text:0000000000000294 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:876    .text:0000000000000294 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:886    .text:00000000000002a4 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:897    .text:00000000000002b0 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:898    .text:00000000000002b0 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:902    .text:00000000000002b8 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:907    .text:00000000000002c0 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:908    .text:00000000000002c0 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:912    .text:00000000000002d0 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:916    .text:00000000000002d4 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:919    .text:00000000000002d8 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:920    .text:00000000000002d8 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:922    .text:00000000000002e0 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:924    .text:00000000000002e4 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:931    .text:00000000000002f0 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:939    .text:00000000000002f8 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:943    .text:00000000000002fc .L0 
+C:\msys64\tmp\ccSZ8Oca.s:945    .text:0000000000000300 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:946    .text:0000000000000300 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:950    .text:000000000000030c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:952    .text:0000000000000310 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:960    .text:0000000000000320 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:962    .text:0000000000000324 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:969    .text:0000000000000334 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:971    .text:0000000000000338 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:982    .text:0000000000000354 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:983    .text:0000000000000358 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:984    .text:0000000000000358 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:986    .text:000000000000035c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:988    .text:0000000000000360 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:990    .text:0000000000000364 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:992    .text:0000000000000368 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:994    .text:000000000000036c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:997    .text:0000000000000370 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:999    .text:0000000000000374 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:1001   .text:0000000000000378 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:1003   .text:000000000000037c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:1005   .text:0000000000000380 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:1007   .text:0000000000000384 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:1009   .text:0000000000000388 .L0 
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 35
+
+
+C:\msys64\tmp\ccSZ8Oca.s:1013   .text:000000000000038c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:1015   .text:000000000000038c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:1025   .text:00000000000003a8 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:1035   .text:00000000000003c4 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:1045   .text:00000000000003e0 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:1055   .text:00000000000003fc .L0 
+C:\msys64\tmp\ccSZ8Oca.s:1065   .text:0000000000000418 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:47     .text._ZN8ConsumerD2Ev:0000000000000034 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:94     .text._ZN8ConsumerD0Ev:000000000000004c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:131    .text._ZN16ProducerKeyboradD2Ev:0000000000000034 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:178    .text._ZN16ProducerKeyboradD0Ev:000000000000004c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:215    .text._ZN8ProducerD2Ev:0000000000000034 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:262    .text._ZN8ProducerD0Ev:000000000000004c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:382    .text._ZN8Consumer3runEv:00000000000000cc .L0 
+C:\msys64\tmp\ccSZ8Oca.s:461    .text._ZN16ProducerKeyborad3runEv:0000000000000084 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:545    .text._ZN8Producer3runEv:0000000000000094 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:1171   .text:0000000000000418 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:547    .rodata.str1.8:0000000000000000 .LC0
+C:\msys64\tmp\ccSZ8Oca.s:609    .text:0000000000000038 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:550    .rodata.str1.8:0000000000000020 .LC1
+C:\msys64\tmp\ccSZ8Oca.s:628    .text:0000000000000068 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:553    .rodata.str1.8:0000000000000040 .LC2
+C:\msys64\tmp\ccSZ8Oca.s:646    .text:0000000000000098 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:556    .rodata.str1.8:0000000000000058 .LC3
+C:\msys64\tmp\ccSZ8Oca.s:658    .text:00000000000000bc .L0 
+C:\msys64\tmp\ccSZ8Oca.s:559    .rodata.str1.8:0000000000000070 .LC4
+C:\msys64\tmp\ccSZ8Oca.s:670    .text:00000000000000e0 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:562    .rodata.str1.8:0000000000000078 .LC5
+C:\msys64\tmp\ccSZ8Oca.s:693    .text:0000000000000118 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:565    .rodata.str1.8:00000000000000b8 .LC6
+C:\msys64\tmp\ccSZ8Oca.s:702    .text:000000000000012c .L0 
+C:\msys64\tmp\ccSZ8Oca.s:724    .text:0000000000000160 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:779    .text:00000000000001d0 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:799    .text:00000000000001f4 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:816    .text:0000000000000218 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:839    .text:0000000000000240 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:872    .text:0000000000000288 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:908    .text:00000000000002c0 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:920    .text:00000000000002d8 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:690    .text:0000000000000118 .L56
+C:\msys64\tmp\ccSZ8Oca.s:699    .text:000000000000012c .L57
+C:\msys64\tmp\ccSZ8Oca.s:709    .text:0000000000000144 .L58
+C:\msys64\tmp\ccSZ8Oca.s:706    .text:000000000000013c .L32
+C:\msys64\tmp\ccSZ8Oca.s:980    .text:0000000000000354 .L30
+C:\msys64\tmp\ccSZ8Oca.s:857    .text:000000000000026c .L35
+C:\msys64\tmp\ccSZ8Oca.s:891    .text:00000000000002b0 .L34
+C:\msys64\tmp\ccSZ8Oca.s:835    .text:0000000000000240 .L59
+C:\msys64\tmp\ccSZ8Oca.s:914    .text:00000000000002d4 .L37
+C:\msys64\tmp\ccSZ8Oca.s:905    .text:00000000000002c0 .L60
+C:\msys64\tmp\ccSZ8Oca.s:928    .text:00000000000002f0 .L38
+C:\msys64\tmp\ccSZ8Oca.s:941    .text:00000000000002fc .L41
+C:\msys64\tmp\ccSZ8Oca.s:957    .text:0000000000000320 .L39
+C:\msys64\tmp\ccSZ8Oca.s:935    .text:00000000000002f8 .L40
+C:\msys64\tmp\ccSZ8Oca.s:967    .text:0000000000000334 .L42
+C:\msys64\tmp\ccSZ8Oca.s:977    .text:0000000000000350 .L43
+C:\msys64\tmp\ccSZ8Oca.s:29     .text._ZN8ConsumerD2Ev:0000000000000010 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:71     .text._ZN8ConsumerD0Ev:0000000000000018 .L0 
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 36
+
+
+C:\msys64\tmp\ccSZ8Oca.s:113    .text._ZN16ProducerKeyboradD2Ev:0000000000000010 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:155    .text._ZN16ProducerKeyboradD0Ev:0000000000000018 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:197    .text._ZN8ProducerD2Ev:0000000000000010 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:239    .text._ZN8ProducerD0Ev:0000000000000018 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:294    .text._ZN8Consumer3runEv:0000000000000024 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:344    .text._ZN8Consumer3runEv:000000000000008c .L15
+C:\msys64\tmp\ccSZ8Oca.s:291    .text._ZN8Consumer3runEv:0000000000000024 .L14
+C:\msys64\tmp\ccSZ8Oca.s:328    .text._ZN8Consumer3runEv:0000000000000070 .L19
+C:\msys64\tmp\ccSZ8Oca.s:430    .text._ZN16ProducerKeyborad3runEv:0000000000000044 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:415    .text._ZN16ProducerKeyborad3runEv:000000000000002c .L22
+C:\msys64\tmp\ccSZ8Oca.s:407    .text._ZN16ProducerKeyborad3runEv:000000000000001c .L24
+C:\msys64\tmp\ccSZ8Oca.s:519    .text._ZN8Producer3runEv:0000000000000060 .L0 
+C:\msys64\tmp\ccSZ8Oca.s:516    .text._ZN8Producer3runEv:0000000000000060 .L27
+C:\msys64\tmp\ccSZ8Oca.s:489    .text._ZN8Producer3runEv:0000000000000024 .L29
+C:\msys64\tmp\ccSZ8Oca.s:610    .text:0000000000000040 .LEHB0
+C:\msys64\tmp\ccSZ8Oca.s:572    .text:0000000000000000 .LFB14
+C:\msys64\tmp\ccSZ8Oca.s:682    .text:0000000000000104 .LEHE0
+C:\msys64\tmp\ccSZ8Oca.s:685    .text:000000000000010c .LEHB1
+C:\msys64\tmp\ccSZ8Oca.s:688    .text:0000000000000114 .LEHE1
+C:\msys64\tmp\ccSZ8Oca.s:1012   .text:000000000000038c .L50
+C:\msys64\tmp\ccSZ8Oca.s:694    .text:0000000000000120 .LEHB2
+C:\msys64\tmp\ccSZ8Oca.s:716    .text:0000000000000150 .LEHE2
+C:\msys64\tmp\ccSZ8Oca.s:719    .text:0000000000000158 .LEHB3
+C:\msys64\tmp\ccSZ8Oca.s:722    .text:0000000000000160 .LEHE3
+C:\msys64\tmp\ccSZ8Oca.s:1023   .text:00000000000003a8 .L51
+C:\msys64\tmp\ccSZ8Oca.s:765    .text:00000000000001bc .LEHB4
+C:\msys64\tmp\ccSZ8Oca.s:768    .text:00000000000001c4 .LEHE4
+C:\msys64\tmp\ccSZ8Oca.s:771    .text:00000000000001c8 .LEHB5
+C:\msys64\tmp\ccSZ8Oca.s:777    .text:00000000000001d0 .LEHE5
+C:\msys64\tmp\ccSZ8Oca.s:1033   .text:00000000000003c4 .L52
+C:\msys64\tmp\ccSZ8Oca.s:788    .text:00000000000001e4 .LEHB6
+C:\msys64\tmp\ccSZ8Oca.s:806    .text:000000000000020c .LEHE6
+C:\msys64\tmp\ccSZ8Oca.s:809    .text:0000000000000210 .LEHB7
+C:\msys64\tmp\ccSZ8Oca.s:815    .text:0000000000000218 .LEHE7
+C:\msys64\tmp\ccSZ8Oca.s:1043   .text:00000000000003e0 .L53
+C:\msys64\tmp\ccSZ8Oca.s:827    .text:0000000000000230 .LEHB8
+C:\msys64\tmp\ccSZ8Oca.s:879    .text:00000000000002a0 .LEHE8
+C:\msys64\tmp\ccSZ8Oca.s:882    .text:00000000000002a4 .LEHB9
+C:\msys64\tmp\ccSZ8Oca.s:888    .text:00000000000002ac .LEHE9
+C:\msys64\tmp\ccSZ8Oca.s:1052   .text:00000000000003fc .L54
+C:\msys64\tmp\ccSZ8Oca.s:896    .text:00000000000002b0 .LEHB10
+C:\msys64\tmp\ccSZ8Oca.s:1063   .text:0000000000000418 .LEHE10
+C:\msys64\tmp\ccSZ8Oca.s:2970   .debug_abbrev:0000000000000000 .Ldebug_abbrev0
+C:\msys64\tmp\ccSZ8Oca.s:4519   .debug_str:00000000000000e8 .LASF96
+C:\msys64\tmp\ccSZ8Oca.s:4565   .debug_str:0000000000000368 .LASF97
+C:\msys64\tmp\ccSZ8Oca.s:4543   .debug_str:000000000000028f .LASF98
+C:\msys64\tmp\ccSZ8Oca.s:4439   .debug_ranges:0000000000000000 .Ldebug_ranges0
+C:\msys64\tmp\ccSZ8Oca.s:4481   .debug_line:0000000000000000 .Ldebug_line0
+C:\msys64\tmp\ccSZ8Oca.s:4607   .debug_str:00000000000004df .LASF0
+C:\msys64\tmp\ccSZ8Oca.s:4627   .debug_str:000000000000055d .LASF1
+C:\msys64\tmp\ccSZ8Oca.s:4593   .debug_str:0000000000000453 .LASF2
+C:\msys64\tmp\ccSZ8Oca.s:4573   .debug_str:00000000000003d2 .LASF4
+C:\msys64\tmp\ccSZ8Oca.s:4659   .debug_str:0000000000000668 .LASF3
+C:\msys64\tmp\ccSZ8Oca.s:4501   .debug_str:0000000000000063 .LASF5
+C:\msys64\tmp\ccSZ8Oca.s:4633   .debug_str:000000000000059f .LASF6
+C:\msys64\tmp\ccSZ8Oca.s:4605   .debug_str:00000000000004cc .LASF7
+C:\msys64\tmp\ccSZ8Oca.s:4639   .debug_str:00000000000005be .LASF8
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 37
+
+
+C:\msys64\tmp\ccSZ8Oca.s:4517   .debug_str:00000000000000dc .LASF9
+C:\msys64\tmp\ccSZ8Oca.s:4655   .debug_str:0000000000000634 .LASF10
+C:\msys64\tmp\ccSZ8Oca.s:4525   .debug_str:00000000000001f7 .LASF11
+C:\msys64\tmp\ccSZ8Oca.s:4567   .debug_str:00000000000003a4 .LASF13
+C:\msys64\tmp\ccSZ8Oca.s:4485   .debug_str:000000000000000a .LASF95
+C:\msys64\tmp\ccSZ8Oca.s:4511   .debug_str:00000000000000a6 .LASF99
+C:\msys64\tmp\ccSZ8Oca.s:4597   .debug_str:000000000000047f .LASF33
+C:\msys64\tmp\ccSZ8Oca.s:4629   .debug_str:0000000000000570 .LASF100
+C:\msys64\tmp\ccSZ8Oca.s:4635   .debug_str:00000000000005b2 .LASF12
+C:\msys64\tmp\ccSZ8Oca.s:4651   .debug_str:0000000000000623 .LASF14
+C:\msys64\tmp\ccSZ8Oca.s:4653   .debug_str:000000000000062d .LASF15
+C:\msys64\tmp\ccSZ8Oca.s:4531   .debug_str:000000000000023a .LASF16
+C:\msys64\tmp\ccSZ8Oca.s:4591   .debug_str:000000000000044e .LASF17
+C:\msys64\tmp\ccSZ8Oca.s:4541   .debug_str:0000000000000280 .LASF18
+C:\msys64\tmp\ccSZ8Oca.s:4559   .debug_str:0000000000000337 .LASF19
+C:\msys64\tmp\ccSZ8Oca.s:4587   .debug_str:0000000000000433 .LASF20
+C:\msys64\tmp\ccSZ8Oca.s:4613   .debug_str:000000000000050f .LASF21
+C:\msys64\tmp\ccSZ8Oca.s:4615   .debug_str:0000000000000519 .LASF23
+C:\msys64\tmp\ccSZ8Oca.s:4581   .debug_str:0000000000000411 .LASF22
+C:\msys64\tmp\ccSZ8Oca.s:4675   .debug_str:00000000000006e5 .LASF24
+C:\msys64\tmp\ccSZ8Oca.s:4561   .debug_str:0000000000000345 .LASF101
+C:\msys64\tmp\ccSZ8Oca.s:4503   .debug_str:000000000000006a .LASF102
+C:\msys64\tmp\ccSZ8Oca.s:4497   .debug_str:0000000000000045 .LASF25
+C:\msys64\tmp\ccSZ8Oca.s:4499   .debug_str:000000000000004c .LASF26
+C:\msys64\tmp\ccSZ8Oca.s:4483   .debug_str:0000000000000000 .LASF38
+C:\msys64\tmp\ccSZ8Oca.s:4647   .debug_str:00000000000005f7 .LASF27
+C:\msys64\tmp\ccSZ8Oca.s:4547   .debug_str:00000000000002d7 .LASF29
+C:\msys64\tmp\ccSZ8Oca.s:4649   .debug_str:000000000000060c .LASF28
+C:\msys64\tmp\ccSZ8Oca.s:4637   .debug_str:00000000000005b7 .LASF30
+C:\msys64\tmp\ccSZ8Oca.s:4549   .debug_str:00000000000002dc .LASF31
+C:\msys64\tmp\ccSZ8Oca.s:4555   .debug_str:0000000000000318 .LASF103
+C:\msys64\tmp\ccSZ8Oca.s:4575   .debug_str:00000000000003d9 .LASF32
+C:\msys64\tmp\ccSZ8Oca.s:4507   .debug_str:0000000000000094 .LASF34
+C:\msys64\tmp\ccSZ8Oca.s:4553   .debug_str:0000000000000305 .LASF35
+C:\msys64\tmp\ccSZ8Oca.s:4577   .debug_str:00000000000003e3 .LASF36
+C:\msys64\tmp\ccSZ8Oca.s:4551   .debug_str:00000000000002e7 .LASF37
+C:\msys64\tmp\ccSZ8Oca.s:4671   .debug_str:00000000000006ba .LASF50
+C:\msys64\tmp\ccSZ8Oca.s:4617   .debug_str:000000000000052b .LASF52
+C:\msys64\tmp\ccSZ8Oca.s:4527   .debug_str:000000000000020d .LASF54
+C:\msys64\tmp\ccSZ8Oca.s:4669   .debug_str:00000000000006b3 .LASF39
+C:\msys64\tmp\ccSZ8Oca.s:4681   .debug_str:0000000000000717 .LASF40
+C:\msys64\tmp\ccSZ8Oca.s:4625   .debug_str:0000000000000557 .LASF41
+C:\msys64\tmp\ccSZ8Oca.s:4505   .debug_str:000000000000007e .LASF42
+C:\msys64\tmp\ccSZ8Oca.s:4611   .debug_str:0000000000000506 .LASF43
+C:\msys64\tmp\ccSZ8Oca.s:4557   .debug_str:0000000000000324 .LASF44
+C:\msys64\tmp\ccSZ8Oca.s:4619   .debug_str:0000000000000535 .LASF45
+C:\msys64\tmp\ccSZ8Oca.s:4623   .debug_str:000000000000054e .LASF46
+C:\msys64\tmp\ccSZ8Oca.s:4667   .debug_str:00000000000006a0 .LASF47
+C:\msys64\tmp\ccSZ8Oca.s:4641   .debug_str:00000000000005cd .LASF48
+C:\msys64\tmp\ccSZ8Oca.s:4595   .debug_str:0000000000000461 .LASF49
+C:\msys64\tmp\ccSZ8Oca.s:4677   .debug_str:00000000000006f7 .LASF51
+C:\msys64\tmp\ccSZ8Oca.s:4493   .debug_str:0000000000000032 .LASF53
+C:\msys64\tmp\ccSZ8Oca.s:4665   .debug_str:000000000000068f .LASF55
+C:\msys64\tmp\ccSZ8Oca.s:4589   .debug_str:000000000000043d .LASF56
+C:\msys64\tmp\ccSZ8Oca.s:4529   .debug_str:000000000000021e .LASF57
+C:\msys64\tmp\ccSZ8Oca.s:4535   .debug_str:0000000000000249 .LASF58
+C:\msys64\tmp\ccSZ8Oca.s:4523   .debug_str:00000000000001d0 .LASF59
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 38
+
+
+C:\msys64\tmp\ccSZ8Oca.s:4631   .debug_str:0000000000000583 .LASF60
+C:\msys64\tmp\ccSZ8Oca.s:4601   .debug_str:00000000000004ab .LASF61
+C:\msys64\tmp\ccSZ8Oca.s:4513   .debug_str:00000000000000b9 .LASF62
+C:\msys64\tmp\ccSZ8Oca.s:4645   .debug_str:00000000000005f2 .LASF63
+C:\msys64\tmp\ccSZ8Oca.s:4661   .debug_str:000000000000067a .LASF64
+C:\msys64\tmp\ccSZ8Oca.s:4609   .debug_str:00000000000004ec .LASF65
+C:\msys64\tmp\ccSZ8Oca.s:136    .text._ZN16ProducerKeyboradD0Ev:0000000000000000 .LFB26
+C:\msys64\tmp\ccSZ8Oca.s:176    .text._ZN16ProducerKeyboradD0Ev:000000000000004c .LFE26
+C:\msys64\tmp\ccSZ8Oca.s:3868   .debug_loc:0000000000000000 .LLST4
+C:\msys64\tmp\ccSZ8Oca.s:152    .text._ZN16ProducerKeyboradD0Ev:0000000000000018 .LBB27
+C:\msys64\tmp\ccSZ8Oca.s:160    .text._ZN16ProducerKeyboradD0Ev:000000000000002c .LBE27
+C:\msys64\tmp\ccSZ8Oca.s:3886   .debug_loc:000000000000004c .LLST5
+C:\msys64\tmp\ccSZ8Oca.s:158    .text._ZN16ProducerKeyboradD0Ev:000000000000002c .LVL11
+C:\msys64\tmp\ccSZ8Oca.s:163    .text._ZN16ProducerKeyboradD0Ev:0000000000000038 .LVL12
+C:\msys64\tmp\ccSZ8Oca.s:4571   .debug_str:00000000000003b8 .LASF66
+C:\msys64\tmp\ccSZ8Oca.s:99     .text._ZN16ProducerKeyboradD2Ev:0000000000000000 .LFB24
+C:\msys64\tmp\ccSZ8Oca.s:127    .text._ZN16ProducerKeyboradD2Ev:0000000000000034 .LFE24
+C:\msys64\tmp\ccSZ8Oca.s:3897   .debug_loc:0000000000000082 .LLST3
+C:\msys64\tmp\ccSZ8Oca.s:116    .text._ZN16ProducerKeyboradD2Ev:0000000000000024 .LVL8
+C:\msys64\tmp\ccSZ8Oca.s:4545   .debug_str:00000000000002c6 .LASF67
+C:\msys64\tmp\ccSZ8Oca.s:220    .text._ZN8ProducerD0Ev:0000000000000000 .LFB22
+C:\msys64\tmp\ccSZ8Oca.s:260    .text._ZN8ProducerD0Ev:000000000000004c .LFE22
+C:\msys64\tmp\ccSZ8Oca.s:3911   .debug_loc:00000000000000bb .LLST7
+C:\msys64\tmp\ccSZ8Oca.s:236    .text._ZN8ProducerD0Ev:0000000000000018 .LBB30
+C:\msys64\tmp\ccSZ8Oca.s:244    .text._ZN8ProducerD0Ev:000000000000002c .LBE30
+C:\msys64\tmp\ccSZ8Oca.s:3929   .debug_loc:0000000000000107 .LLST8
+C:\msys64\tmp\ccSZ8Oca.s:242    .text._ZN8ProducerD0Ev:000000000000002c .LVL18
+C:\msys64\tmp\ccSZ8Oca.s:247    .text._ZN8ProducerD0Ev:0000000000000038 .LVL19
+C:\msys64\tmp\ccSZ8Oca.s:4487   .debug_str:000000000000000f .LASF68
+C:\msys64\tmp\ccSZ8Oca.s:183    .text._ZN8ProducerD2Ev:0000000000000000 .LFB20
+C:\msys64\tmp\ccSZ8Oca.s:211    .text._ZN8ProducerD2Ev:0000000000000034 .LFE20
+C:\msys64\tmp\ccSZ8Oca.s:3940   .debug_loc:000000000000013d .LLST6
+C:\msys64\tmp\ccSZ8Oca.s:200    .text._ZN8ProducerD2Ev:0000000000000024 .LVL15
+C:\msys64\tmp\ccSZ8Oca.s:4643   .debug_str:00000000000005e1 .LASF69
+C:\msys64\tmp\ccSZ8Oca.s:52     .text._ZN8ConsumerD0Ev:0000000000000000 .LFB18
+C:\msys64\tmp\ccSZ8Oca.s:92     .text._ZN8ConsumerD0Ev:000000000000004c .LFE18
+C:\msys64\tmp\ccSZ8Oca.s:3954   .debug_loc:0000000000000176 .LLST1
+C:\msys64\tmp\ccSZ8Oca.s:68     .text._ZN8ConsumerD0Ev:0000000000000018 .LBB24
+C:\msys64\tmp\ccSZ8Oca.s:76     .text._ZN8ConsumerD0Ev:000000000000002c .LBE24
+C:\msys64\tmp\ccSZ8Oca.s:3972   .debug_loc:00000000000001c2 .LLST2
+C:\msys64\tmp\ccSZ8Oca.s:74     .text._ZN8ConsumerD0Ev:000000000000002c .LVL4
+C:\msys64\tmp\ccSZ8Oca.s:79     .text._ZN8ConsumerD0Ev:0000000000000038 .LVL5
+C:\msys64\tmp\ccSZ8Oca.s:4583   .debug_str:000000000000041c .LASF70
+C:\msys64\tmp\ccSZ8Oca.s:14     .text._ZN8ConsumerD2Ev:0000000000000000 .LFB16
+C:\msys64\tmp\ccSZ8Oca.s:43     .text._ZN8ConsumerD2Ev:0000000000000034 .LFE16
+C:\msys64\tmp\ccSZ8Oca.s:3983   .debug_loc:00000000000001f8 .LLST0
+C:\msys64\tmp\ccSZ8Oca.s:32     .text._ZN8ConsumerD2Ev:0000000000000024 .LVL1
+C:\msys64\tmp\ccSZ8Oca.s:4521   .debug_str:00000000000001bb .LASF71
+C:\msys64\tmp\ccSZ8Oca.s:4579   .debug_str:00000000000003f7 .LASF104
+C:\msys64\tmp\ccSZ8Oca.s:1066   .text:0000000000000418 .LFE14
+C:\msys64\tmp\ccSZ8Oca.s:4491   .debug_str:000000000000002c .LASF72
+C:\msys64\tmp\ccSZ8Oca.s:3997   .debug_loc:0000000000000231 .LLST22
+C:\msys64\tmp\ccSZ8Oca.s:4539   .debug_str:0000000000000276 .LASF73
+C:\msys64\tmp\ccSZ8Oca.s:4012   .debug_loc:000000000000027a .LLST23
+C:\msys64\tmp\ccSZ8Oca.s:4023   .debug_loc:00000000000002b0 .LLST24
+C:\msys64\tmp\ccSZ8Oca.s:4683   .debug_str:000000000000072a .LASF74
+C:\msys64\tmp\ccSZ8Oca.s:4034   .debug_loc:00000000000002e6 .LLST25
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 39
+
+
+C:\msys64\tmp\ccSZ8Oca.s:4663   .debug_str:0000000000000684 .LASF75
+C:\msys64\tmp\ccSZ8Oca.s:4052   .debug_loc:0000000000000332 .LLST26
+C:\msys64\tmp\ccSZ8Oca.s:4509   .debug_str:000000000000009d .LASF76
+C:\msys64\tmp\ccSZ8Oca.s:4065   .debug_loc:000000000000036a .LLST27
+C:\msys64\tmp\ccSZ8Oca.s:4076   .debug_loc:00000000000003a0 .LLST32
+C:\msys64\tmp\ccSZ8Oca.s:836    .text:0000000000000240 .LBB39
+C:\msys64\tmp\ccSZ8Oca.s:4087   .debug_loc:00000000000003d6 .LLST33
+C:\msys64\tmp\ccSZ8Oca.s:4118   .debug_loc:000000000000043e .LLST34
+C:\msys64\tmp\ccSZ8Oca.s:887    .text:00000000000002ac .LVL99
+C:\msys64\tmp\ccSZ8Oca.s:853    .text:0000000000000268 .LVL95
+C:\msys64\tmp\ccSZ8Oca.s:878    .text:00000000000002a0 .LVL97
+C:\msys64\tmp\ccSZ8Oca.s:1059   .text:000000000000040c .LVL128
+C:\msys64\tmp\ccSZ8Oca.s:4137   .debug_loc:000000000000049a .LLST35
+C:\msys64\tmp\ccSZ8Oca.s:910    .text:00000000000002d0 .LVL103
+C:\msys64\tmp\ccSZ8Oca.s:937    .text:00000000000002f8 .LBB45
+C:\msys64\tmp\ccSZ8Oca.s:958    .text:0000000000000320 .LBE45
+C:\msys64\tmp\ccSZ8Oca.s:4144   .debug_loc:00000000000004bd .LLST36
+C:\msys64\tmp\ccSZ8Oca.s:4151   .debug_loc:00000000000004e0 .LLST19
+C:\msys64\tmp\ccSZ8Oca.s:4182   .debug_loc:000000000000052a .LLST21
+C:\msys64\tmp\ccSZ8Oca.s:772    .text:00000000000001c8 .LBB34
+C:\msys64\tmp\ccSZ8Oca.s:784    .text:00000000000001e0 .LBE34
+C:\msys64\tmp\ccSZ8Oca.s:4213   .debug_loc:0000000000000574 .LLST28
+C:\msys64\tmp\ccSZ8Oca.s:4240   .debug_loc:00000000000005c9 .LLST29
+C:\msys64\tmp\ccSZ8Oca.s:776    .text:00000000000001d0 .LVL85
+C:\msys64\tmp\ccSZ8Oca.s:810    .text:0000000000000210 .LBB36
+C:\msys64\tmp\ccSZ8Oca.s:821    .text:0000000000000228 .LBE36
+C:\msys64\tmp\ccSZ8Oca.s:4255   .debug_loc:0000000000000612 .LLST30
+C:\msys64\tmp\ccSZ8Oca.s:4266   .debug_loc:0000000000000648 .LLST31
+C:\msys64\tmp\ccSZ8Oca.s:814    .text:0000000000000218 .LVL90
+C:\msys64\tmp\ccSZ8Oca.s:612    .text:0000000000000048 .LVL57
+C:\msys64\tmp\ccSZ8Oca.s:618    .text:0000000000000058 .LVL58
+C:\msys64\tmp\ccSZ8Oca.s:623    .text:0000000000000064 .LVL59
+C:\msys64\tmp\ccSZ8Oca.s:630    .text:0000000000000078 .LVL61
+C:\msys64\tmp\ccSZ8Oca.s:636    .text:0000000000000088 .LVL62
+C:\msys64\tmp\ccSZ8Oca.s:641    .text:0000000000000094 .LVL63
+C:\msys64\tmp\ccSZ8Oca.s:648    .text:00000000000000a8 .LVL65
+C:\msys64\tmp\ccSZ8Oca.s:655    .text:00000000000000bc .LVL66
+C:\msys64\tmp\ccSZ8Oca.s:660    .text:00000000000000cc .LVL67
+C:\msys64\tmp\ccSZ8Oca.s:667    .text:00000000000000e0 .LVL68
+C:\msys64\tmp\ccSZ8Oca.s:672    .text:00000000000000f0 .LVL69
+C:\msys64\tmp\ccSZ8Oca.s:681    .text:0000000000000104 .LVL70
+C:\msys64\tmp\ccSZ8Oca.s:687    .text:0000000000000114 .LVL71
+C:\msys64\tmp\ccSZ8Oca.s:696    .text:0000000000000128 .LVL72
+C:\msys64\tmp\ccSZ8Oca.s:704    .text:000000000000013c .LVL73
+C:\msys64\tmp\ccSZ8Oca.s:715    .text:0000000000000150 .LVL75
+C:\msys64\tmp\ccSZ8Oca.s:721    .text:0000000000000160 .LVL76
+C:\msys64\tmp\ccSZ8Oca.s:767    .text:00000000000001c4 .LVL83
+C:\msys64\tmp\ccSZ8Oca.s:790    .text:00000000000001ec .LVL87
+C:\msys64\tmp\ccSZ8Oca.s:805    .text:000000000000020c .LVL88
+C:\msys64\tmp\ccSZ8Oca.s:829    .text:0000000000000238 .LVL92
+C:\msys64\tmp\ccSZ8Oca.s:899    .text:00000000000002b8 .LVL101
+C:\msys64\tmp\ccSZ8Oca.s:966    .text:0000000000000334 .LVL110
+C:\msys64\tmp\ccSZ8Oca.s:973    .text:0000000000000344 .LVL111
+C:\msys64\tmp\ccSZ8Oca.s:976    .text:0000000000000350 .LVL112
+C:\msys64\tmp\ccSZ8Oca.s:1019   .text:000000000000039c .LVL117
+C:\msys64\tmp\ccSZ8Oca.s:1022   .text:00000000000003a8 .LVL118
+C:\msys64\tmp\ccSZ8Oca.s:1029   .text:00000000000003b8 .LVL120
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 40
+
+
+C:\msys64\tmp\ccSZ8Oca.s:1032   .text:00000000000003c4 .LVL121
+C:\msys64\tmp\ccSZ8Oca.s:1039   .text:00000000000003d4 .LVL123
+C:\msys64\tmp\ccSZ8Oca.s:1042   .text:00000000000003e0 .LVL124
+C:\msys64\tmp\ccSZ8Oca.s:1048   .text:00000000000003f0 .LVL125
+C:\msys64\tmp\ccSZ8Oca.s:1051   .text:00000000000003fc .LVL126
+C:\msys64\tmp\ccSZ8Oca.s:1062   .text:0000000000000418 .LVL129
+C:\msys64\tmp\ccSZ8Oca.s:267    .text._ZN8Consumer3runEv:0000000000000000 .LFB13
+C:\msys64\tmp\ccSZ8Oca.s:380    .text._ZN8Consumer3runEv:00000000000000cc .LFE13
+C:\msys64\tmp\ccSZ8Oca.s:4277   .debug_loc:000000000000067e .LLST9
+C:\msys64\tmp\ccSZ8Oca.s:4295   .debug_loc:00000000000006ca .LLST10
+C:\msys64\tmp\ccSZ8Oca.s:296    .text._ZN8Consumer3runEv:0000000000000030 .LBB32
+C:\msys64\tmp\ccSZ8Oca.s:329    .text._ZN8Consumer3runEv:0000000000000070 .LBE32
+C:\msys64\tmp\ccSZ8Oca.s:4315   .debug_loc:0000000000000727 .LLST11
+C:\msys64\tmp\ccSZ8Oca.s:303    .text._ZN8Consumer3runEv:0000000000000040 .LVL24
+C:\msys64\tmp\ccSZ8Oca.s:314    .text._ZN8Consumer3runEv:0000000000000054 .LVL27
+C:\msys64\tmp\ccSZ8Oca.s:326    .text._ZN8Consumer3runEv:000000000000006c .LVL29
+C:\msys64\tmp\ccSZ8Oca.s:330    .text._ZN8Consumer3runEv:0000000000000070 .LBB33
+C:\msys64\tmp\ccSZ8Oca.s:345    .text._ZN8Consumer3runEv:000000000000008c .LBE33
+C:\msys64\tmp\ccSZ8Oca.s:4322   .debug_loc:000000000000074a .LLST12
+C:\msys64\tmp\ccSZ8Oca.s:337    .text._ZN8Consumer3runEv:0000000000000080 .LVL30
+C:\msys64\tmp\ccSZ8Oca.s:343    .text._ZN8Consumer3runEv:000000000000008c .LVL32
+C:\msys64\tmp\ccSZ8Oca.s:353    .text._ZN8Consumer3runEv:000000000000009c .LVL33
+C:\msys64\tmp\ccSZ8Oca.s:361    .text._ZN8Consumer3runEv:00000000000000b0 .LVL34
+C:\msys64\tmp\ccSZ8Oca.s:4689   .debug_str:0000000000000757 .LASF77
+C:\msys64\tmp\ccSZ8Oca.s:466    .text._ZN8Producer3runEv:0000000000000000 .LFB9
+C:\msys64\tmp\ccSZ8Oca.s:543    .text._ZN8Producer3runEv:0000000000000094 .LFE9
+C:\msys64\tmp\ccSZ8Oca.s:4329   .debug_loc:000000000000076d .LLST16
+C:\msys64\tmp\ccSZ8Oca.s:4347   .debug_loc:00000000000007b9 .LLST17
+C:\msys64\tmp\ccSZ8Oca.s:498    .text._ZN8Producer3runEv:000000000000003c .LVL51
+C:\msys64\tmp\ccSZ8Oca.s:515    .text._ZN8Producer3runEv:0000000000000060 .LVL53
+C:\msys64\tmp\ccSZ8Oca.s:526    .text._ZN8Producer3runEv:000000000000007c .LVL54
+C:\msys64\tmp\ccSZ8Oca.s:4657   .debug_str:000000000000064a .LASF78
+C:\msys64\tmp\ccSZ8Oca.s:387    .text._ZN16ProducerKeyborad3runEv:0000000000000000 .LFB5
+C:\msys64\tmp\ccSZ8Oca.s:459    .text._ZN16ProducerKeyborad3runEv:0000000000000084 .LFE5
+C:\msys64\tmp\ccSZ8Oca.s:4367   .debug_loc:0000000000000816 .LLST13
+C:\msys64\tmp\ccSZ8Oca.s:4385   .debug_loc:0000000000000862 .LLST14
+C:\msys64\tmp\ccSZ8Oca.s:4400   .debug_loc:00000000000008ab .LLST15
+C:\msys64\tmp\ccSZ8Oca.s:413    .text._ZN16ProducerKeyborad3runEv:000000000000002c .LVL40
+C:\msys64\tmp\ccSZ8Oca.s:420    .text._ZN16ProducerKeyborad3runEv:0000000000000034 .LVL41
+C:\msys64\tmp\ccSZ8Oca.s:439    .text._ZN16ProducerKeyborad3runEv:0000000000000060 .LVL45
+C:\msys64\tmp\ccSZ8Oca.s:445    .text._ZN16ProducerKeyborad3runEv:0000000000000070 .LVL46
+C:\msys64\tmp\ccSZ8Oca.s:4599   .debug_str:0000000000000484 .LASF79
+C:\msys64\tmp\ccSZ8Oca.s:4691   .debug_str:0000000000000775 .LASF80
+C:\msys64\tmp\ccSZ8Oca.s:4537   .debug_str:0000000000000266 .LASF82
+C:\msys64\tmp\ccSZ8Oca.s:4585   .debug_str:000000000000042d .LASF81
+C:\msys64\tmp\ccSZ8Oca.s:4679   .debug_str:000000000000070a .LASF83
+C:\msys64\tmp\ccSZ8Oca.s:4685   .debug_str:0000000000000734 .LASF84
+C:\msys64\tmp\ccSZ8Oca.s:4489   .debug_str:0000000000000020 .LASF85
+C:\msys64\tmp\ccSZ8Oca.s:4687   .debug_str:0000000000000747 .LASF86
+C:\msys64\tmp\ccSZ8Oca.s:4533   .debug_str:000000000000023f .LASF87
+C:\msys64\tmp\ccSZ8Oca.s:4621   .debug_str:000000000000053b .LASF88
+C:\msys64\tmp\ccSZ8Oca.s:4569   .debug_str:00000000000003ac .LASF89
+C:\msys64\tmp\ccSZ8Oca.s:4603   .debug_str:00000000000004bd .LASF90
+C:\msys64\tmp\ccSZ8Oca.s:4515   .debug_str:00000000000000d3 .LASF91
+C:\msys64\tmp\ccSZ8Oca.s:4563   .debug_str:0000000000000359 .LASF92
+C:\msys64\tmp\ccSZ8Oca.s:4673   .debug_str:00000000000006cd .LASF93
+C:\msys64\tmp\ccSZ8Oca.s:4495   .debug_str:000000000000003c .LASF94
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 41
+
+
+C:\msys64\tmp\ccSZ8Oca.s:139    .text._ZN16ProducerKeyboradD0Ev:0000000000000000 .LVL9
+C:\msys64\tmp\ccSZ8Oca.s:171    .text._ZN16ProducerKeyboradD0Ev:0000000000000044 .LVL13
+C:\msys64\tmp\ccSZ8Oca.s:151    .text._ZN16ProducerKeyboradD0Ev:0000000000000018 .LVL10
+C:\msys64\tmp\ccSZ8Oca.s:102    .text._ZN16ProducerKeyboradD2Ev:0000000000000000 .LVL7
+C:\msys64\tmp\ccSZ8Oca.s:223    .text._ZN8ProducerD0Ev:0000000000000000 .LVL16
+C:\msys64\tmp\ccSZ8Oca.s:255    .text._ZN8ProducerD0Ev:0000000000000044 .LVL20
+C:\msys64\tmp\ccSZ8Oca.s:235    .text._ZN8ProducerD0Ev:0000000000000018 .LVL17
+C:\msys64\tmp\ccSZ8Oca.s:186    .text._ZN8ProducerD2Ev:0000000000000000 .LVL14
+C:\msys64\tmp\ccSZ8Oca.s:55     .text._ZN8ConsumerD0Ev:0000000000000000 .LVL2
+C:\msys64\tmp\ccSZ8Oca.s:87     .text._ZN8ConsumerD0Ev:0000000000000044 .LVL6
+C:\msys64\tmp\ccSZ8Oca.s:67     .text._ZN8ConsumerD0Ev:0000000000000018 .LVL3
+C:\msys64\tmp\ccSZ8Oca.s:18     .text._ZN8ConsumerD2Ev:0000000000000000 .LVL0
+C:\msys64\tmp\ccSZ8Oca.s:643    .text:0000000000000098 .LVL64
+C:\msys64\tmp\ccSZ8Oca.s:751    .text:00000000000001a0 .LVL82
+C:\msys64\tmp\ccSZ8Oca.s:1011   .text:000000000000038c .LVL115
+C:\msys64\tmp\ccSZ8Oca.s:1016   .text:0000000000000390 .LVL116
+C:\msys64\tmp\ccSZ8Oca.s:1026   .text:00000000000003ac .LVL119
+C:\msys64\tmp\ccSZ8Oca.s:625    .text:0000000000000068 .LVL60
+C:\msys64\tmp\ccSZ8Oca.s:995    .text:000000000000036c .LVL114
+C:\msys64\tmp\ccSZ8Oca.s:710    .text:0000000000000144 .LVL74
+C:\msys64\tmp\ccSZ8Oca.s:979    .text:0000000000000354 .LVL113
+C:\msys64\tmp\ccSZ8Oca.s:733    .text:000000000000017c .LVL78
+C:\msys64\tmp\ccSZ8Oca.s:745    .text:0000000000000198 .LVL80
+C:\msys64\tmp\ccSZ8Oca.s:747    .text:000000000000019c .LVL81
+C:\msys64\tmp\ccSZ8Oca.s:782    .text:00000000000001e0 .LVL86
+C:\msys64\tmp\ccSZ8Oca.s:834    .text:0000000000000240 .LVL93
+C:\msys64\tmp\ccSZ8Oca.s:842    .text:0000000000000250 .LVL94
+C:\msys64\tmp\ccSZ8Oca.s:881    .text:00000000000002a4 .LVL98
+C:\msys64\tmp\ccSZ8Oca.s:890    .text:00000000000002b0 .LVL100
+C:\msys64\tmp\ccSZ8Oca.s:1056   .text:0000000000000400 .LVL127
+C:\msys64\tmp\ccSZ8Oca.s:904    .text:00000000000002c0 .LVL102
+C:\msys64\tmp\ccSZ8Oca.s:932    .text:00000000000002f4 .LVL106
+C:\msys64\tmp\ccSZ8Oca.s:934    .text:00000000000002f8 .LVL107
+C:\msys64\tmp\ccSZ8Oca.s:726    .text:0000000000000168 .LVL77
+C:\msys64\tmp\ccSZ8Oca.s:737    .text:0000000000000180 .LVL79
+C:\msys64\tmp\ccSZ8Oca.s:770    .text:00000000000001c8 .LVL84
+C:\msys64\tmp\ccSZ8Oca.s:1036   .text:00000000000003c8 .LVL122
+C:\msys64\tmp\ccSZ8Oca.s:808    .text:0000000000000210 .LVL89
+C:\msys64\tmp\ccSZ8Oca.s:819    .text:0000000000000228 .LVL91
+C:\msys64\tmp\ccSZ8Oca.s:270    .text._ZN8Consumer3runEv:0000000000000000 .LVL21
+C:\msys64\tmp\ccSZ8Oca.s:290    .text._ZN8Consumer3runEv:0000000000000024 .LVL23
+C:\msys64\tmp\ccSZ8Oca.s:372    .text._ZN8Consumer3runEv:00000000000000c0 .LVL35
+C:\msys64\tmp\ccSZ8Oca.s:287    .text._ZN8Consumer3runEv:0000000000000020 .LVL22
+C:\msys64\tmp\ccSZ8Oca.s:308    .text._ZN8Consumer3runEv:0000000000000048 .LVL25
+C:\msys64\tmp\ccSZ8Oca.s:319    .text._ZN8Consumer3runEv:000000000000005c .LVL28
+C:\msys64\tmp\ccSZ8Oca.s:375    .text._ZN8Consumer3runEv:00000000000000c4 .LVL36
+C:\msys64\tmp\ccSZ8Oca.s:312    .text._ZN8Consumer3runEv:000000000000004c .LVL26
+C:\msys64\tmp\ccSZ8Oca.s:341    .text._ZN8Consumer3runEv:0000000000000084 .LVL31
+C:\msys64\tmp\ccSZ8Oca.s:469    .text._ZN8Producer3runEv:0000000000000000 .LVL48
+C:\msys64\tmp\ccSZ8Oca.s:488    .text._ZN8Producer3runEv:0000000000000024 .LVL50
+C:\msys64\tmp\ccSZ8Oca.s:535    .text._ZN8Producer3runEv:0000000000000088 .LVL55
+C:\msys64\tmp\ccSZ8Oca.s:484    .text._ZN8Producer3runEv:000000000000001c .LVL49
+C:\msys64\tmp\ccSZ8Oca.s:503    .text._ZN8Producer3runEv:0000000000000044 .LVL52
+C:\msys64\tmp\ccSZ8Oca.s:538    .text._ZN8Producer3runEv:000000000000008c .LVL56
+C:\msys64\tmp\ccSZ8Oca.s:390    .text._ZN16ProducerKeyborad3runEv:0000000000000000 .LVL37
+C:\msys64\tmp\ccSZ8Oca.s:406    .text._ZN16ProducerKeyborad3runEv:000000000000001c .LVL39
+C:\msys64\tmp\ccSZ8Oca.s:454    .text._ZN16ProducerKeyborad3runEv:000000000000007c .LVL47
+GAS LISTING C:\msys64\tmp\ccSZ8Oca.s 			page 42
+
+
+C:\msys64\tmp\ccSZ8Oca.s:423    .text._ZN16ProducerKeyborad3runEv:0000000000000038 .LVL42
+C:\msys64\tmp\ccSZ8Oca.s:435    .text._ZN16ProducerKeyborad3runEv:0000000000000054 .LVL43
+C:\msys64\tmp\ccSZ8Oca.s:437    .text._ZN16ProducerKeyborad3runEv:0000000000000058 .LVL44
+C:\msys64\tmp\ccSZ8Oca.s:404    .text._ZN16ProducerKeyborad3runEv:0000000000000018 .LVL38
+C:\msys64\tmp\ccSZ8Oca.s:1172   .debug_info:0000000000000000 .Ldebug_info0
+C:\msys64\tmp\ccSZ8Oca.s:8      .text:0000000000000000 .Ltext0
+C:\msys64\tmp\ccSZ8Oca.s:1165   .text:0000000000000418 .Letext0
+C:\msys64\tmp\ccSZ8Oca.s:830    .text:0000000000000238 .LBB38
+C:\msys64\tmp\ccSZ8Oca.s:894    .text:00000000000002b0 .LBE38
+C:\msys64\tmp\ccSZ8Oca.s:1053   .text:00000000000003fc .LBB46
+C:\msys64\tmp\ccSZ8Oca.s:1064   .text:0000000000000418 .LBE46
+C:\msys64\tmp\ccSZ8Oca.s:844    .text:0000000000000250 .LBE39
+C:\msys64\tmp\ccSZ8Oca.s:883    .text:00000000000002a4 .LBB42
+C:\msys64\tmp\ccSZ8Oca.s:893    .text:00000000000002b0 .LBE42
+C:\msys64\tmp\ccSZ8Oca.s:900    .text:00000000000002b8 .LBB43
+C:\msys64\tmp\ccSZ8Oca.s:917    .text:00000000000002d8 .LBE43
+C:\msys64\tmp\ccSZ8Oca.s:929    .text:00000000000002f0 .LBB44
+C:\msys64\tmp\ccSZ8Oca.s:936    .text:00000000000002f8 .LBE44
+C:\msys64\tmp\ccSZ8Oca.s:1069   .gcc_except_table:0000000000000000 .LLSDA14
+                           .group:0000000000000000 _ZN8ConsumerD5Ev
+                           .group:0000000000000000 _ZN16ProducerKeyboradD5Ev
+                           .group:0000000000000000 _ZN8ProducerD5Ev
+
+UNDEFINED SYMBOLS
+_ZN6ThreadD2Ev
+_ZdlPv
+_ZN9BufferCPP3getEv
+_ZN7Console4putcEc
+_ZN9BufferCPP6getCntEv
+_ZN9Semaphore6signalEv
+_ZN9BufferCPP3putEi
+_Z4getcv
+_ZN6Thread5sleepEm
+_Z11printStringPKc
+_Z9getStringPci
+_Z11stringToIntPKc
+_Z8printIntiii
+_Znwm
+_ZN9BufferCPPC1Ei
+_ZN9SemaphoreC1Ei
+_ZN6ThreadC2Ev
+_ZN6Thread5startEv
+_ZN6Thread8dispatchEv
+_ZN9Semaphore4waitEv
+_ZN9BufferCPPD1Ev
+_Unwind_Resume
+__gxx_personality_v0

@@ -1,0 +1,1429 @@
+GAS LISTING C:\msys64\tmp\cc9cxNYb.s 			page 1
+
+
+   1              		.file	"syscall_cpp.cpp"
+   2              		.option nopic
+   3              		.option norelax
+   4              		.attribute arch, "rv64i2p0_m2p0_a2p0"
+   5              		.attribute unaligned_access, 0
+   6              		.attribute stack_align, 16
+   7              		.text
+   8              	.Ltext0:
+   9              		.section	.text._ZN6Thread3runEv,"axG",@progbits,_ZN6Thread3runEv,comdat
+  10              		.align	2
+  11              		.weak	_ZN6Thread3runEv
+  13              	_ZN6Thread3runEv:
+  14              	.LFB0:
+  15              		.file 1 "src/../h/syscall_cpp.hpp"
+   1:src/../h/syscall_cpp.hpp **** #ifndef _syscall_cpp_hpp_
+   2:src/../h/syscall_cpp.hpp **** #define _syscall_cpp_hpp_
+   3:src/../h/syscall_cpp.hpp **** 
+   4:src/../h/syscall_cpp.hpp **** #include "../lib/hw.h"
+   5:src/../h/syscall_cpp.hpp **** #include "syscall_c.hpp"
+   6:src/../h/syscall_cpp.hpp **** 
+   7:src/../h/syscall_cpp.hpp **** class Thread{
+   8:src/../h/syscall_cpp.hpp ****     private:
+   9:src/../h/syscall_cpp.hpp ****         thread_t handle;
+  10:src/../h/syscall_cpp.hpp ****         void (*body)(void*);
+  11:src/../h/syscall_cpp.hpp ****         void* arg;
+  12:src/../h/syscall_cpp.hpp ****     protected:
+  13:src/../h/syscall_cpp.hpp ****         Thread();
+  14:src/../h/syscall_cpp.hpp ****         virtual void run(){};
+  16              		.loc 1 14 22
+  17              		.cfi_startproc
+  18              	.LVL0:
+  19 0000 130101FF 		addi	sp,sp,-16
+  20              		.cfi_def_cfa_offset 16
+  21 0004 23348100 		sd	s0,8(sp)
+  22              		.cfi_offset 8, -8
+  23 0008 13040101 		addi	s0,sp,16
+  24              		.cfi_def_cfa 8, 0
+  25              		.loc 1 14 28 is_stmt 0
+  26 000c 03348100 		ld	s0,8(sp)
+  27              		.cfi_restore 8
+  28              		.cfi_def_cfa 2, 16
+  29 0010 13010101 		addi	sp,sp,16
+  30              		.cfi_def_cfa_offset 0
+  31 0014 67800000 		jr	ra
+  32              		.cfi_endproc
+  33              	.LFE0:
+  35              		.text
+  36              		.align	2
+  37              		.globl	_ZN6ThreadD2Ev
+  39              	_ZN6ThreadD2Ev:
+  40              	.LFB13:
+  41              		.file 2 "src/syscall_cpp.cpp"
+   1:src/syscall_cpp.cpp **** #include "../h/syscall_c.hpp"
+   2:src/syscall_cpp.cpp **** #include "../h/syscall_cpp.hpp"
+   3:src/syscall_cpp.cpp **** 
+   4:src/syscall_cpp.cpp **** 
+   5:src/syscall_cpp.cpp **** void* operator new(size_t size)
+GAS LISTING C:\msys64\tmp\cc9cxNYb.s 			page 2
+
+
+   6:src/syscall_cpp.cpp **** {
+   7:src/syscall_cpp.cpp ****     return mem_alloc(size);
+   8:src/syscall_cpp.cpp **** }
+   9:src/syscall_cpp.cpp **** 
+  10:src/syscall_cpp.cpp **** void* operator new[](size_t size)
+  11:src/syscall_cpp.cpp **** {
+  12:src/syscall_cpp.cpp ****     return mem_alloc(size);
+  13:src/syscall_cpp.cpp **** }
+  14:src/syscall_cpp.cpp **** 
+  15:src/syscall_cpp.cpp **** void operator delete(void* ptr)
+  16:src/syscall_cpp.cpp **** {
+  17:src/syscall_cpp.cpp ****     mem_free(ptr);
+  18:src/syscall_cpp.cpp **** }
+  19:src/syscall_cpp.cpp **** 
+  20:src/syscall_cpp.cpp **** void operator delete[](void* ptr){
+  21:src/syscall_cpp.cpp ****     mem_free(ptr);
+  22:src/syscall_cpp.cpp **** }
+  23:src/syscall_cpp.cpp **** 
+  24:src/syscall_cpp.cpp **** Thread::Thread(void (*body)(void*), void* arg): handle(nullptr), body(body), arg(arg) {}
+  25:src/syscall_cpp.cpp **** 
+  26:src/syscall_cpp.cpp **** Thread::Thread(): handle(nullptr), body(wrapper), arg(this) {}
+  27:src/syscall_cpp.cpp **** 
+  28:src/syscall_cpp.cpp **** Thread::~Thread() {}
+  42              		.loc 2 28 1 is_stmt 1
+  43              		.cfi_startproc
+  44              	.LVL1:
+  45 0000 130101FF 		addi	sp,sp,-16
+  46              		.cfi_def_cfa_offset 16
+  47 0004 23348100 		sd	s0,8(sp)
+  48              		.cfi_offset 8, -8
+  49 0008 13040101 		addi	s0,sp,16
+  50              		.cfi_def_cfa 8, 0
+  51              	.LBB2:
+  52              		.loc 2 28 17 is_stmt 0
+  53 000c 97070000 		lla	a5,_ZTV6Thread+16
+  53      93870700 
+  54 0014 2330F500 		sd	a5,0(a0)
+  55              	.LBE2:
+  56              		.loc 2 28 20
+  57 0018 03348100 		ld	s0,8(sp)
+  58              		.cfi_restore 8
+  59              		.cfi_def_cfa 2, 16
+  60 001c 13010101 		addi	sp,sp,16
+  61              		.cfi_def_cfa_offset 0
+  62 0020 67800000 		jr	ra
+  63              		.cfi_endproc
+  64              	.LFE13:
+  66              		.globl	_ZN6ThreadD1Ev
+  67              		.set	_ZN6ThreadD1Ev,_ZN6ThreadD2Ev
+  68              		.align	2
+  69              		.globl	_ZN6Thread7wrapperEPv
+  71              	_ZN6Thread7wrapperEPv:
+  72              	.LFB17:
+  29:src/syscall_cpp.cpp **** 
+  30:src/syscall_cpp.cpp **** int Thread::start(){
+  31:src/syscall_cpp.cpp ****     return thread_create(&handle, body, arg);
+  32:src/syscall_cpp.cpp **** }
+GAS LISTING C:\msys64\tmp\cc9cxNYb.s 			page 3
+
+
+  33:src/syscall_cpp.cpp **** 
+  34:src/syscall_cpp.cpp **** void Thread::wrapper(void* arg){
+  73              		.loc 2 34 32 is_stmt 1
+  74              		.cfi_startproc
+  75              	.LVL2:
+  76 0024 130101FF 		addi	sp,sp,-16
+  77              		.cfi_def_cfa_offset 16
+  78 0028 23341100 		sd	ra,8(sp)
+  79 002c 23308100 		sd	s0,0(sp)
+  80              		.cfi_offset 1, -8
+  81              		.cfi_offset 8, -16
+  82 0030 13040101 		addi	s0,sp,16
+  83              		.cfi_def_cfa 8, 0
+  35:src/syscall_cpp.cpp ****     Thread* thread = (Thread*)arg;
+  84              		.loc 2 35 5
+  85              	.LVL3:
+  36:src/syscall_cpp.cpp ****     thread->run();
+  86              		.loc 2 36 5
+  87              		.loc 2 36 17 is_stmt 0
+  88 0034 83370500 		ld	a5,0(a0)
+  89 0038 83B70700 		ld	a5,0(a5)
+  90              		.loc 2 36 16
+  91 003c E7800700 		jalr	a5
+  92              	.LVL4:
+  37:src/syscall_cpp.cpp **** }
+  93              		.loc 2 37 1
+  94 0040 83308100 		ld	ra,8(sp)
+  95              		.cfi_restore 1
+  96 0044 03340100 		ld	s0,0(sp)
+  97              		.cfi_restore 8
+  98              		.cfi_def_cfa 2, 16
+  99 0048 13010101 		addi	sp,sp,16
+ 100              		.cfi_def_cfa_offset 0
+ 101 004c 67800000 		jr	ra
+ 102              		.cfi_endproc
+ 103              	.LFE17:
+ 105              		.align	2
+ 106              		.globl	_ZN9SemaphoreD2Ev
+ 108              	_ZN9SemaphoreD2Ev:
+ 109              	.LFB24:
+  38:src/syscall_cpp.cpp **** 
+  39:src/syscall_cpp.cpp **** void Thread::dispatch(){
+  40:src/syscall_cpp.cpp ****     thread_dispatch();
+  41:src/syscall_cpp.cpp **** }
+  42:src/syscall_cpp.cpp **** 
+  43:src/syscall_cpp.cpp **** int Thread::sleep(time_t time){
+  44:src/syscall_cpp.cpp ****     // Not implemented
+  45:src/syscall_cpp.cpp ****     return 0;
+  46:src/syscall_cpp.cpp **** }
+  47:src/syscall_cpp.cpp **** 
+  48:src/syscall_cpp.cpp **** Semaphore::Semaphore(int value){
+  49:src/syscall_cpp.cpp ****     sem_open(&handle, value);
+  50:src/syscall_cpp.cpp **** }
+  51:src/syscall_cpp.cpp **** 
+  52:src/syscall_cpp.cpp **** Semaphore::~Semaphore(){
+ 110              		.loc 2 52 1 is_stmt 1
+ 111              		.cfi_startproc
+GAS LISTING C:\msys64\tmp\cc9cxNYb.s 			page 4
+
+
+ 112              		.cfi_personality 0x9b,DW.ref.__gxx_personality_v0
+ 113              		.cfi_lsda 0x1b,.LLSDA24
+ 114              	.LVL5:
+ 115 0050 130101FF 		addi	sp,sp,-16
+ 116              		.cfi_def_cfa_offset 16
+ 117 0054 23341100 		sd	ra,8(sp)
+ 118 0058 23308100 		sd	s0,0(sp)
+ 119              		.cfi_offset 1, -8
+ 120              		.cfi_offset 8, -16
+ 121 005c 13040101 		addi	s0,sp,16
+ 122              		.cfi_def_cfa 8, 0
+ 123              	.LBB3:
+ 124              		.loc 2 52 23 is_stmt 0
+ 125 0060 97070000 		lla	a5,_ZTV9Semaphore+16
+ 125      93870700 
+ 126 0068 2330F500 		sd	a5,0(a0)
+  53:src/syscall_cpp.cpp ****     sem_close(handle);
+ 127              		.loc 2 53 5 is_stmt 1
+ 128              		.loc 2 53 14 is_stmt 0
+ 129 006c 03358500 		ld	a0,8(a0)
+ 130              	.LVL6:
+ 131 0070 97000000 		call	_Z9sem_closeP4_sem
+ 131      E7800000 
+ 132              	.LVL7:
+ 133              	.LBE3:
+  54:src/syscall_cpp.cpp **** }
+ 134              		.loc 2 54 1
+ 135 0078 83308100 		ld	ra,8(sp)
+ 136              		.cfi_restore 1
+ 137 007c 03340100 		ld	s0,0(sp)
+ 138              		.cfi_restore 8
+ 139              		.cfi_def_cfa 2, 16
+ 140 0080 13010101 		addi	sp,sp,16
+ 141              		.cfi_def_cfa_offset 0
+ 142 0084 67800000 		jr	ra
+ 143              		.cfi_endproc
+ 144              	.LFE24:
+ 145              		.globl	__gxx_personality_v0
+ 146              		.section	.gcc_except_table,"aw",@progbits
+ 147              	.LLSDA24:
+ 148 0000 FF       		.byte	0xff
+ 149 0001 FF       		.byte	0xff
+ 150 0002 03       		.byte	0x3
+ 151 0003 00       		.byte	0
+ 152              		.text
+ 154              		.globl	_ZN9SemaphoreD1Ev
+ 155              		.set	_ZN9SemaphoreD1Ev,_ZN9SemaphoreD2Ev
+ 156              		.align	2
+ 157              		.globl	_Znwm
+ 159              	_Znwm:
+ 160              	.LFB2:
+   6:src/syscall_cpp.cpp ****     return mem_alloc(size);
+ 161              		.loc 2 6 1 is_stmt 1
+ 162              		.cfi_startproc
+ 163              	.LVL8:
+ 164 0088 130101FF 		addi	sp,sp,-16
+ 165              		.cfi_def_cfa_offset 16
+GAS LISTING C:\msys64\tmp\cc9cxNYb.s 			page 5
+
+
+ 166 008c 23341100 		sd	ra,8(sp)
+ 167 0090 23308100 		sd	s0,0(sp)
+ 168              		.cfi_offset 1, -8
+ 169              		.cfi_offset 8, -16
+ 170 0094 13040101 		addi	s0,sp,16
+ 171              		.cfi_def_cfa 8, 0
+   7:src/syscall_cpp.cpp **** }
+ 172              		.loc 2 7 5
+   7:src/syscall_cpp.cpp **** }
+ 173              		.loc 2 7 21 is_stmt 0
+ 174 0098 97000000 		call	_Z9mem_allocm
+ 174      E7800000 
+ 175              	.LVL9:
+   8:src/syscall_cpp.cpp **** 
+ 176              		.loc 2 8 1
+ 177 00a0 83308100 		ld	ra,8(sp)
+ 178              		.cfi_restore 1
+ 179 00a4 03340100 		ld	s0,0(sp)
+ 180              		.cfi_restore 8
+ 181              		.cfi_def_cfa 2, 16
+ 182 00a8 13010101 		addi	sp,sp,16
+ 183              		.cfi_def_cfa_offset 0
+ 184 00ac 67800000 		jr	ra
+ 185              		.cfi_endproc
+ 186              	.LFE2:
+ 188              		.align	2
+ 189              		.globl	_Znam
+ 191              	_Znam:
+ 192              	.LFB3:
+  11:src/syscall_cpp.cpp ****     return mem_alloc(size);
+ 193              		.loc 2 11 1 is_stmt 1
+ 194              		.cfi_startproc
+ 195              	.LVL10:
+ 196 00b0 130101FF 		addi	sp,sp,-16
+ 197              		.cfi_def_cfa_offset 16
+ 198 00b4 23341100 		sd	ra,8(sp)
+ 199 00b8 23308100 		sd	s0,0(sp)
+ 200              		.cfi_offset 1, -8
+ 201              		.cfi_offset 8, -16
+ 202 00bc 13040101 		addi	s0,sp,16
+ 203              		.cfi_def_cfa 8, 0
+  12:src/syscall_cpp.cpp **** }
+ 204              		.loc 2 12 5
+  12:src/syscall_cpp.cpp **** }
+ 205              		.loc 2 12 21 is_stmt 0
+ 206 00c0 97000000 		call	_Z9mem_allocm
+ 206      E7800000 
+ 207              	.LVL11:
+  13:src/syscall_cpp.cpp **** 
+ 208              		.loc 2 13 1
+ 209 00c8 83308100 		ld	ra,8(sp)
+ 210              		.cfi_restore 1
+ 211 00cc 03340100 		ld	s0,0(sp)
+ 212              		.cfi_restore 8
+ 213              		.cfi_def_cfa 2, 16
+ 214 00d0 13010101 		addi	sp,sp,16
+ 215              		.cfi_def_cfa_offset 0
+GAS LISTING C:\msys64\tmp\cc9cxNYb.s 			page 6
+
+
+ 216 00d4 67800000 		jr	ra
+ 217              		.cfi_endproc
+ 218              	.LFE3:
+ 220              		.align	2
+ 221              		.globl	_ZdlPv
+ 223              	_ZdlPv:
+ 224              	.LFB4:
+  16:src/syscall_cpp.cpp ****     mem_free(ptr);
+ 225              		.loc 2 16 1 is_stmt 1
+ 226              		.cfi_startproc
+ 227              	.LVL12:
+ 228 00d8 130101FF 		addi	sp,sp,-16
+ 229              		.cfi_def_cfa_offset 16
+ 230 00dc 23341100 		sd	ra,8(sp)
+ 231 00e0 23308100 		sd	s0,0(sp)
+ 232              		.cfi_offset 1, -8
+ 233              		.cfi_offset 8, -16
+ 234 00e4 13040101 		addi	s0,sp,16
+ 235              		.cfi_def_cfa 8, 0
+  17:src/syscall_cpp.cpp **** }
+ 236              		.loc 2 17 5
+  17:src/syscall_cpp.cpp **** }
+ 237              		.loc 2 17 13 is_stmt 0
+ 238 00e8 97000000 		call	_Z8mem_freePv
+ 238      E7800000 
+ 239              	.LVL13:
+  18:src/syscall_cpp.cpp **** 
+ 240              		.loc 2 18 1
+ 241 00f0 83308100 		ld	ra,8(sp)
+ 242              		.cfi_restore 1
+ 243 00f4 03340100 		ld	s0,0(sp)
+ 244              		.cfi_restore 8
+ 245              		.cfi_def_cfa 2, 16
+ 246 00f8 13010101 		addi	sp,sp,16
+ 247              		.cfi_def_cfa_offset 0
+ 248 00fc 67800000 		jr	ra
+ 249              		.cfi_endproc
+ 250              	.LFE4:
+ 252              		.align	2
+ 253              		.globl	_ZN6ThreadD0Ev
+ 255              	_ZN6ThreadD0Ev:
+ 256              	.LFB15:
+  28:src/syscall_cpp.cpp **** 
+ 257              		.loc 2 28 1 is_stmt 1
+ 258              		.cfi_startproc
+ 259              	.LVL14:
+ 260 0100 130101FE 		addi	sp,sp,-32
+ 261              		.cfi_def_cfa_offset 32
+ 262 0104 233C1100 		sd	ra,24(sp)
+ 263 0108 23388100 		sd	s0,16(sp)
+ 264 010c 23349100 		sd	s1,8(sp)
+ 265              		.cfi_offset 1, -8
+ 266              		.cfi_offset 8, -16
+ 267              		.cfi_offset 9, -24
+ 268 0110 13040102 		addi	s0,sp,32
+ 269              		.cfi_def_cfa 8, 0
+ 270 0114 93040500 		mv	s1,a0
+GAS LISTING C:\msys64\tmp\cc9cxNYb.s 			page 7
+
+
+  28:src/syscall_cpp.cpp **** 
+ 271              		.loc 2 28 20 is_stmt 0
+ 272 0118 97000000 		call	_ZN6ThreadD1Ev
+ 272      E7800000 
+ 273              	.LVL15:
+ 274 0120 13850400 		mv	a0,s1
+ 275 0124 97000000 		call	_ZdlPv
+ 275      E7800000 
+ 276              	.LVL16:
+ 277 012c 83308101 		ld	ra,24(sp)
+ 278              		.cfi_restore 1
+ 279 0130 03340101 		ld	s0,16(sp)
+ 280              		.cfi_restore 8
+ 281              		.cfi_def_cfa 2, 32
+ 282 0134 83348100 		ld	s1,8(sp)
+ 283              		.cfi_restore 9
+ 284              	.LVL17:
+ 285 0138 13010102 		addi	sp,sp,32
+ 286              		.cfi_def_cfa_offset 0
+ 287 013c 67800000 		jr	ra
+ 288              		.cfi_endproc
+ 289              	.LFE15:
+ 291              		.align	2
+ 292              		.globl	_ZN9SemaphoreD0Ev
+ 294              	_ZN9SemaphoreD0Ev:
+ 295              	.LFB26:
+  52:src/syscall_cpp.cpp ****     sem_close(handle);
+ 296              		.loc 2 52 1 is_stmt 1
+ 297              		.cfi_startproc
+ 298              	.LVL18:
+ 299 0140 130101FE 		addi	sp,sp,-32
+ 300              		.cfi_def_cfa_offset 32
+ 301 0144 233C1100 		sd	ra,24(sp)
+ 302 0148 23388100 		sd	s0,16(sp)
+ 303 014c 23349100 		sd	s1,8(sp)
+ 304              		.cfi_offset 1, -8
+ 305              		.cfi_offset 8, -16
+ 306              		.cfi_offset 9, -24
+ 307 0150 13040102 		addi	s0,sp,32
+ 308              		.cfi_def_cfa 8, 0
+ 309 0154 93040500 		mv	s1,a0
+ 310              		.loc 2 54 1 is_stmt 0
+ 311 0158 97000000 		call	_ZN9SemaphoreD1Ev
+ 311      E7800000 
+ 312              	.LVL19:
+ 313 0160 13850400 		mv	a0,s1
+ 314 0164 97000000 		call	_ZdlPv
+ 314      E7800000 
+ 315              	.LVL20:
+ 316 016c 83308101 		ld	ra,24(sp)
+ 317              		.cfi_restore 1
+ 318 0170 03340101 		ld	s0,16(sp)
+ 319              		.cfi_restore 8
+ 320              		.cfi_def_cfa 2, 32
+ 321 0174 83348100 		ld	s1,8(sp)
+ 322              		.cfi_restore 9
+ 323              	.LVL21:
+GAS LISTING C:\msys64\tmp\cc9cxNYb.s 			page 8
+
+
+ 324 0178 13010102 		addi	sp,sp,32
+ 325              		.cfi_def_cfa_offset 0
+ 326 017c 67800000 		jr	ra
+ 327              		.cfi_endproc
+ 328              	.LFE26:
+ 330              		.align	2
+ 331              		.globl	_ZdaPv
+ 333              	_ZdaPv:
+ 334              	.LFB5:
+  20:src/syscall_cpp.cpp ****     mem_free(ptr);
+ 335              		.loc 2 20 34 is_stmt 1
+ 336              		.cfi_startproc
+ 337              	.LVL22:
+ 338 0180 130101FF 		addi	sp,sp,-16
+ 339              		.cfi_def_cfa_offset 16
+ 340 0184 23341100 		sd	ra,8(sp)
+ 341 0188 23308100 		sd	s0,0(sp)
+ 342              		.cfi_offset 1, -8
+ 343              		.cfi_offset 8, -16
+ 344 018c 13040101 		addi	s0,sp,16
+ 345              		.cfi_def_cfa 8, 0
+  21:src/syscall_cpp.cpp **** }
+ 346              		.loc 2 21 5
+  21:src/syscall_cpp.cpp **** }
+ 347              		.loc 2 21 13 is_stmt 0
+ 348 0190 97000000 		call	_Z8mem_freePv
+ 348      E7800000 
+ 349              	.LVL23:
+  22:src/syscall_cpp.cpp **** 
+ 350              		.loc 2 22 1
+ 351 0198 83308100 		ld	ra,8(sp)
+ 352              		.cfi_restore 1
+ 353 019c 03340100 		ld	s0,0(sp)
+ 354              		.cfi_restore 8
+ 355              		.cfi_def_cfa 2, 16
+ 356 01a0 13010101 		addi	sp,sp,16
+ 357              		.cfi_def_cfa_offset 0
+ 358 01a4 67800000 		jr	ra
+ 359              		.cfi_endproc
+ 360              	.LFE5:
+ 362              		.align	2
+ 363              		.globl	_ZN6ThreadC2EPFvPvES0_
+ 365              	_ZN6ThreadC2EPFvPvES0_:
+ 366              	.LFB7:
+  24:src/syscall_cpp.cpp **** 
+ 367              		.loc 2 24 1 is_stmt 1
+ 368              		.cfi_startproc
+ 369              	.LVL24:
+ 370 01a8 130101FF 		addi	sp,sp,-16
+ 371              		.cfi_def_cfa_offset 16
+ 372 01ac 23348100 		sd	s0,8(sp)
+ 373              		.cfi_offset 8, -8
+ 374 01b0 13040101 		addi	s0,sp,16
+ 375              		.cfi_def_cfa 8, 0
+ 376              	.LBB4:
+  24:src/syscall_cpp.cpp **** 
+ 377              		.loc 2 24 85 is_stmt 0
+GAS LISTING C:\msys64\tmp\cc9cxNYb.s 			page 9
+
+
+ 378 01b4 97070000 		lla	a5,_ZTV6Thread+16
+ 378      93870700 
+ 379 01bc 2330F500 		sd	a5,0(a0)
+ 380 01c0 23340500 		sd	zero,8(a0)
+ 381 01c4 2338B500 		sd	a1,16(a0)
+ 382 01c8 233CC500 		sd	a2,24(a0)
+ 383              	.LBE4:
+  24:src/syscall_cpp.cpp **** 
+ 384              		.loc 2 24 88
+ 385 01cc 03348100 		ld	s0,8(sp)
+ 386              		.cfi_restore 8
+ 387              		.cfi_def_cfa 2, 16
+ 388 01d0 13010101 		addi	sp,sp,16
+ 389              		.cfi_def_cfa_offset 0
+ 390 01d4 67800000 		jr	ra
+ 391              		.cfi_endproc
+ 392              	.LFE7:
+ 394              		.globl	_ZN6ThreadC1EPFvPvES0_
+ 395              		.set	_ZN6ThreadC1EPFvPvES0_,_ZN6ThreadC2EPFvPvES0_
+ 396              		.align	2
+ 397              		.globl	_ZN6ThreadC2Ev
+ 399              	_ZN6ThreadC2Ev:
+ 400              	.LFB10:
+  26:src/syscall_cpp.cpp **** 
+ 401              		.loc 2 26 1 is_stmt 1
+ 402              		.cfi_startproc
+ 403              	.LVL25:
+ 404 01d8 130101FF 		addi	sp,sp,-16
+ 405              		.cfi_def_cfa_offset 16
+ 406 01dc 23348100 		sd	s0,8(sp)
+ 407              		.cfi_offset 8, -8
+ 408 01e0 13040101 		addi	s0,sp,16
+ 409              		.cfi_def_cfa 8, 0
+ 410              	.LBB5:
+  26:src/syscall_cpp.cpp **** 
+ 411              		.loc 2 26 59 is_stmt 0
+ 412 01e4 97070000 		lla	a5,_ZTV6Thread+16
+ 412      93870700 
+ 413 01ec 2330F500 		sd	a5,0(a0)
+ 414 01f0 23340500 		sd	zero,8(a0)
+ 415 01f4 97070000 		lla	a5,_ZN6Thread7wrapperEPv
+ 415      93870700 
+ 416 01fc 2338F500 		sd	a5,16(a0)
+ 417 0200 233CA500 		sd	a0,24(a0)
+ 418              	.LBE5:
+  26:src/syscall_cpp.cpp **** 
+ 419              		.loc 2 26 62
+ 420 0204 03348100 		ld	s0,8(sp)
+ 421              		.cfi_restore 8
+ 422              		.cfi_def_cfa 2, 16
+ 423 0208 13010101 		addi	sp,sp,16
+ 424              		.cfi_def_cfa_offset 0
+ 425 020c 67800000 		jr	ra
+ 426              		.cfi_endproc
+ 427              	.LFE10:
+ 429              		.globl	_ZN6ThreadC1Ev
+ 430              		.set	_ZN6ThreadC1Ev,_ZN6ThreadC2Ev
+GAS LISTING C:\msys64\tmp\cc9cxNYb.s 			page 10
+
+
+ 431              		.align	2
+ 432              		.globl	_ZN6Thread5startEv
+ 434              	_ZN6Thread5startEv:
+ 435              	.LFB16:
+  30:src/syscall_cpp.cpp ****     return thread_create(&handle, body, arg);
+ 436              		.loc 2 30 20 is_stmt 1
+ 437              		.cfi_startproc
+ 438              	.LVL26:
+ 439 0210 130101FF 		addi	sp,sp,-16
+ 440              		.cfi_def_cfa_offset 16
+ 441 0214 23341100 		sd	ra,8(sp)
+ 442 0218 23308100 		sd	s0,0(sp)
+ 443              		.cfi_offset 1, -8
+ 444              		.cfi_offset 8, -16
+ 445 021c 13040101 		addi	s0,sp,16
+ 446              		.cfi_def_cfa 8, 0
+  31:src/syscall_cpp.cpp **** }
+ 447              		.loc 2 31 5
+  31:src/syscall_cpp.cpp **** }
+ 448              		.loc 2 31 25 is_stmt 0
+ 449 0220 03368501 		ld	a2,24(a0)
+ 450 0224 83350501 		ld	a1,16(a0)
+ 451 0228 13058500 		addi	a0,a0,8
+ 452              	.LVL27:
+ 453 022c 97000000 		call	_Z13thread_createPP7_threadPFvPvES2_
+ 453      E7800000 
+ 454              	.LVL28:
+  32:src/syscall_cpp.cpp **** 
+ 455              		.loc 2 32 1
+ 456 0234 83308100 		ld	ra,8(sp)
+ 457              		.cfi_restore 1
+ 458 0238 03340100 		ld	s0,0(sp)
+ 459              		.cfi_restore 8
+ 460              		.cfi_def_cfa 2, 16
+ 461 023c 13010101 		addi	sp,sp,16
+ 462              		.cfi_def_cfa_offset 0
+ 463 0240 67800000 		jr	ra
+ 464              		.cfi_endproc
+ 465              	.LFE16:
+ 467              		.align	2
+ 468              		.globl	_ZN6Thread8dispatchEv
+ 470              	_ZN6Thread8dispatchEv:
+ 471              	.LFB18:
+  39:src/syscall_cpp.cpp ****     thread_dispatch();
+ 472              		.loc 2 39 24 is_stmt 1
+ 473              		.cfi_startproc
+ 474 0244 130101FF 		addi	sp,sp,-16
+ 475              		.cfi_def_cfa_offset 16
+ 476 0248 23341100 		sd	ra,8(sp)
+ 477 024c 23308100 		sd	s0,0(sp)
+ 478              		.cfi_offset 1, -8
+ 479              		.cfi_offset 8, -16
+ 480 0250 13040101 		addi	s0,sp,16
+ 481              		.cfi_def_cfa 8, 0
+  40:src/syscall_cpp.cpp **** }
+ 482              		.loc 2 40 5
+  40:src/syscall_cpp.cpp **** }
+GAS LISTING C:\msys64\tmp\cc9cxNYb.s 			page 11
+
+
+ 483              		.loc 2 40 20 is_stmt 0
+ 484 0254 97000000 		call	_Z15thread_dispatchv
+ 484      E7800000 
+ 485              	.LVL29:
+  41:src/syscall_cpp.cpp **** 
+ 486              		.loc 2 41 1
+ 487 025c 83308100 		ld	ra,8(sp)
+ 488              		.cfi_restore 1
+ 489 0260 03340100 		ld	s0,0(sp)
+ 490              		.cfi_restore 8
+ 491              		.cfi_def_cfa 2, 16
+ 492 0264 13010101 		addi	sp,sp,16
+ 493              		.cfi_def_cfa_offset 0
+ 494 0268 67800000 		jr	ra
+ 495              		.cfi_endproc
+ 496              	.LFE18:
+ 498              		.align	2
+ 499              		.globl	_ZN6Thread5sleepEm
+ 501              	_ZN6Thread5sleepEm:
+ 502              	.LFB19:
+  43:src/syscall_cpp.cpp ****     // Not implemented
+ 503              		.loc 2 43 31 is_stmt 1
+ 504              		.cfi_startproc
+ 505              	.LVL30:
+ 506 026c 130101FF 		addi	sp,sp,-16
+ 507              		.cfi_def_cfa_offset 16
+ 508 0270 23348100 		sd	s0,8(sp)
+ 509              		.cfi_offset 8, -8
+ 510 0274 13040101 		addi	s0,sp,16
+ 511              		.cfi_def_cfa 8, 0
+  45:src/syscall_cpp.cpp **** }
+ 512              		.loc 2 45 5
+  46:src/syscall_cpp.cpp **** 
+ 513              		.loc 2 46 1 is_stmt 0
+ 514 0278 13050000 		li	a0,0
+ 515              	.LVL31:
+ 516 027c 03348100 		ld	s0,8(sp)
+ 517              		.cfi_restore 8
+ 518              		.cfi_def_cfa 2, 16
+ 519 0280 13010101 		addi	sp,sp,16
+ 520              		.cfi_def_cfa_offset 0
+ 521 0284 67800000 		jr	ra
+ 522              		.cfi_endproc
+ 523              	.LFE19:
+ 525              		.align	2
+ 526              		.globl	_ZN9SemaphoreC2Ei
+ 528              	_ZN9SemaphoreC2Ei:
+ 529              	.LFB21:
+  48:src/syscall_cpp.cpp ****     sem_open(&handle, value);
+ 530              		.loc 2 48 1 is_stmt 1
+ 531              		.cfi_startproc
+ 532              	.LVL32:
+ 533 0288 130101FF 		addi	sp,sp,-16
+ 534              		.cfi_def_cfa_offset 16
+ 535 028c 23341100 		sd	ra,8(sp)
+ 536 0290 23308100 		sd	s0,0(sp)
+ 537              		.cfi_offset 1, -8
+GAS LISTING C:\msys64\tmp\cc9cxNYb.s 			page 12
+
+
+ 538              		.cfi_offset 8, -16
+ 539 0294 13040101 		addi	s0,sp,16
+ 540              		.cfi_def_cfa 8, 0
+ 541              	.LBB6:
+  48:src/syscall_cpp.cpp ****     sem_open(&handle, value);
+ 542              		.loc 2 48 31 is_stmt 0
+ 543 0298 97070000 		lla	a5,_ZTV9Semaphore+16
+ 543      93870700 
+ 544 02a0 2330F500 		sd	a5,0(a0)
+  49:src/syscall_cpp.cpp **** }
+ 545              		.loc 2 49 5 is_stmt 1
+  49:src/syscall_cpp.cpp **** }
+ 546              		.loc 2 49 13 is_stmt 0
+ 547 02a4 13058500 		addi	a0,a0,8
+ 548              	.LVL33:
+ 549 02a8 97000000 		call	_Z8sem_openPP4_semj
+ 549      E7800000 
+ 550              	.LVL34:
+ 551              	.LBE6:
+  50:src/syscall_cpp.cpp **** 
+ 552              		.loc 2 50 1
+ 553 02b0 83308100 		ld	ra,8(sp)
+ 554              		.cfi_restore 1
+ 555 02b4 03340100 		ld	s0,0(sp)
+ 556              		.cfi_restore 8
+ 557              		.cfi_def_cfa 2, 16
+ 558 02b8 13010101 		addi	sp,sp,16
+ 559              		.cfi_def_cfa_offset 0
+ 560 02bc 67800000 		jr	ra
+ 561              		.cfi_endproc
+ 562              	.LFE21:
+ 564              		.globl	_ZN9SemaphoreC1Ei
+ 565              		.set	_ZN9SemaphoreC1Ei,_ZN9SemaphoreC2Ei
+ 566              		.align	2
+ 567              		.globl	_ZN9Semaphore4waitEv
+ 569              	_ZN9Semaphore4waitEv:
+ 570              	.LFB27:
+  55:src/syscall_cpp.cpp **** 
+  56:src/syscall_cpp.cpp **** int Semaphore::wait(){
+ 571              		.loc 2 56 22 is_stmt 1
+ 572              		.cfi_startproc
+ 573              	.LVL35:
+ 574 02c0 130101FF 		addi	sp,sp,-16
+ 575              		.cfi_def_cfa_offset 16
+ 576 02c4 23341100 		sd	ra,8(sp)
+ 577 02c8 23308100 		sd	s0,0(sp)
+ 578              		.cfi_offset 1, -8
+ 579              		.cfi_offset 8, -16
+ 580 02cc 13040101 		addi	s0,sp,16
+ 581              		.cfi_def_cfa 8, 0
+  57:src/syscall_cpp.cpp ****     return sem_wait(handle);
+ 582              		.loc 2 57 5
+ 583              		.loc 2 57 20 is_stmt 0
+ 584 02d0 03358500 		ld	a0,8(a0)
+ 585              	.LVL36:
+ 586 02d4 97000000 		call	_Z8sem_waitP4_sem
+ 586      E7800000 
+GAS LISTING C:\msys64\tmp\cc9cxNYb.s 			page 13
+
+
+ 587              	.LVL37:
+  58:src/syscall_cpp.cpp **** }
+ 588              		.loc 2 58 1
+ 589 02dc 83308100 		ld	ra,8(sp)
+ 590              		.cfi_restore 1
+ 591 02e0 03340100 		ld	s0,0(sp)
+ 592              		.cfi_restore 8
+ 593              		.cfi_def_cfa 2, 16
+ 594 02e4 13010101 		addi	sp,sp,16
+ 595              		.cfi_def_cfa_offset 0
+ 596 02e8 67800000 		jr	ra
+ 597              		.cfi_endproc
+ 598              	.LFE27:
+ 600              		.align	2
+ 601              		.globl	_ZN9Semaphore6signalEv
+ 603              	_ZN9Semaphore6signalEv:
+ 604              	.LFB28:
+  59:src/syscall_cpp.cpp **** 
+  60:src/syscall_cpp.cpp **** int Semaphore::signal(){
+ 605              		.loc 2 60 24 is_stmt 1
+ 606              		.cfi_startproc
+ 607              	.LVL38:
+ 608 02ec 130101FF 		addi	sp,sp,-16
+ 609              		.cfi_def_cfa_offset 16
+ 610 02f0 23341100 		sd	ra,8(sp)
+ 611 02f4 23308100 		sd	s0,0(sp)
+ 612              		.cfi_offset 1, -8
+ 613              		.cfi_offset 8, -16
+ 614 02f8 13040101 		addi	s0,sp,16
+ 615              		.cfi_def_cfa 8, 0
+  61:src/syscall_cpp.cpp ****     return sem_signal(handle);
+ 616              		.loc 2 61 5
+ 617              		.loc 2 61 22 is_stmt 0
+ 618 02fc 03358500 		ld	a0,8(a0)
+ 619              	.LVL39:
+ 620 0300 97000000 		call	_Z10sem_signalP4_sem
+ 620      E7800000 
+ 621              	.LVL40:
+  62:src/syscall_cpp.cpp **** }
+ 622              		.loc 2 62 1
+ 623 0308 83308100 		ld	ra,8(sp)
+ 624              		.cfi_restore 1
+ 625 030c 03340100 		ld	s0,0(sp)
+ 626              		.cfi_restore 8
+ 627              		.cfi_def_cfa 2, 16
+ 628 0310 13010101 		addi	sp,sp,16
+ 629              		.cfi_def_cfa_offset 0
+ 630 0314 67800000 		jr	ra
+ 631              		.cfi_endproc
+ 632              	.LFE28:
+ 634              		.align	2
+ 635              		.globl	_ZN7Console4getcEv
+ 637              	_ZN7Console4getcEv:
+ 638              	.LFB29:
+  63:src/syscall_cpp.cpp **** 
+  64:src/syscall_cpp.cpp **** char Console::getc() {
+ 639              		.loc 2 64 22 is_stmt 1
+GAS LISTING C:\msys64\tmp\cc9cxNYb.s 			page 14
+
+
+ 640              		.cfi_startproc
+ 641 0318 130101FF 		addi	sp,sp,-16
+ 642              		.cfi_def_cfa_offset 16
+ 643 031c 23341100 		sd	ra,8(sp)
+ 644 0320 23308100 		sd	s0,0(sp)
+ 645              		.cfi_offset 1, -8
+ 646              		.cfi_offset 8, -16
+ 647 0324 13040101 		addi	s0,sp,16
+ 648              		.cfi_def_cfa 8, 0
+  65:src/syscall_cpp.cpp ****     return ::getc();  
+ 649              		.loc 2 65 5
+ 650              		.loc 2 65 18 is_stmt 0
+ 651 0328 97000000 		call	_Z4getcv
+ 651      E7800000 
+ 652              	.LVL41:
+  66:src/syscall_cpp.cpp **** }
+ 653              		.loc 2 66 1
+ 654 0330 83308100 		ld	ra,8(sp)
+ 655              		.cfi_restore 1
+ 656 0334 03340100 		ld	s0,0(sp)
+ 657              		.cfi_restore 8
+ 658              		.cfi_def_cfa 2, 16
+ 659 0338 13010101 		addi	sp,sp,16
+ 660              		.cfi_def_cfa_offset 0
+ 661 033c 67800000 		jr	ra
+ 662              		.cfi_endproc
+ 663              	.LFE29:
+ 665              		.align	2
+ 666              		.globl	_ZN7Console4putcEc
+ 668              	_ZN7Console4putcEc:
+ 669              	.LFB30:
+  67:src/syscall_cpp.cpp **** 
+  68:src/syscall_cpp.cpp **** void Console::putc(char c) {
+ 670              		.loc 2 68 28 is_stmt 1
+ 671              		.cfi_startproc
+ 672              	.LVL42:
+ 673 0340 130101FF 		addi	sp,sp,-16
+ 674              		.cfi_def_cfa_offset 16
+ 675 0344 23341100 		sd	ra,8(sp)
+ 676 0348 23308100 		sd	s0,0(sp)
+ 677              		.cfi_offset 1, -8
+ 678              		.cfi_offset 8, -16
+ 679 034c 13040101 		addi	s0,sp,16
+ 680              		.cfi_def_cfa 8, 0
+  69:src/syscall_cpp.cpp ****     ::putc(c);        
+ 681              		.loc 2 69 5
+ 682              		.loc 2 69 11 is_stmt 0
+ 683 0350 97000000 		call	_Z4putcc
+ 683      E7800000 
+ 684              	.LVL43:
+  70:src/syscall_cpp.cpp **** }...
+ 685              		.loc 2 70 1
+ 686 0358 83308100 		ld	ra,8(sp)
+ 687              		.cfi_restore 1
+ 688 035c 03340100 		ld	s0,0(sp)
+ 689              		.cfi_restore 8
+ 690              		.cfi_def_cfa 2, 16
+GAS LISTING C:\msys64\tmp\cc9cxNYb.s 			page 15
+
+
+ 691 0360 13010101 		addi	sp,sp,16
+ 692              		.cfi_def_cfa_offset 0
+ 693 0364 67800000 		jr	ra
+ 694              		.cfi_endproc
+ 695              	.LFE30:
+ 697              		.weak	_ZTV6Thread
+ 698              		.section	.rodata._ZTV6Thread,"aG",@progbits,_ZTV6Thread,comdat
+ 699              		.align	3
+ 702              	_ZTV6Thread:
+ 703 0000 00000000 		.dword	0
+ 703      00000000 
+ 704 0008 00000000 		.dword	0
+ 704      00000000 
+ 705 0010 00000000 		.dword	_ZN6Thread3runEv
+ 705      00000000 
+ 706 0018 00000000 		.dword	_ZN6ThreadD1Ev
+ 706      00000000 
+ 707 0020 00000000 		.dword	_ZN6ThreadD0Ev
+ 707      00000000 
+ 708              		.weak	_ZTV9Semaphore
+ 709              		.section	.rodata._ZTV9Semaphore,"aG",@progbits,_ZTV9Semaphore,comdat
+ 710              		.align	3
+ 713              	_ZTV9Semaphore:
+ 714 0000 00000000 		.dword	0
+ 714      00000000 
+ 715 0008 00000000 		.dword	0
+ 715      00000000 
+ 716 0010 00000000 		.dword	_ZN9SemaphoreD1Ev
+ 716      00000000 
+ 717 0018 00000000 		.dword	_ZN9SemaphoreD0Ev
+ 717      00000000 
+ 718              		.text
+ 719              	.Letext0:
+ 720              		.file 3 "src/../h/../lib/hw.h"
+ 721              		.file 4 "src/../h/syscall_c.hpp"
+ 3099              		.align	3
+ 3102              	DW.ref.__gxx_personality_v0:
+ 3103 0000 00000000 		.dword	__gxx_personality_v0
+ 3103      00000000 
+ 3104              		.ident	"GCC: (GNU) 10.1.0"
+GAS LISTING C:\msys64\tmp\cc9cxNYb.s 			page 16
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 syscall_cpp.cpp
+C:\msys64\tmp\cc9cxNYb.s:13     .text._ZN6Thread3runEv:0000000000000000 _ZN6Thread3runEv
+C:\msys64\tmp\cc9cxNYb.s:17     .text._ZN6Thread3runEv:0000000000000000 .L0 
+C:\msys64\tmp\cc9cxNYb.s:19     .text._ZN6Thread3runEv:0000000000000000 .L0 
+C:\msys64\tmp\cc9cxNYb.s:20     .text._ZN6Thread3runEv:0000000000000004 .L0 
+C:\msys64\tmp\cc9cxNYb.s:22     .text._ZN6Thread3runEv:0000000000000008 .L0 
+C:\msys64\tmp\cc9cxNYb.s:24     .text._ZN6Thread3runEv:000000000000000c .L0 
+C:\msys64\tmp\cc9cxNYb.s:26     .text._ZN6Thread3runEv:000000000000000c .L0 
+C:\msys64\tmp\cc9cxNYb.s:27     .text._ZN6Thread3runEv:0000000000000010 .L0 
+C:\msys64\tmp\cc9cxNYb.s:28     .text._ZN6Thread3runEv:0000000000000010 .L0 
+C:\msys64\tmp\cc9cxNYb.s:30     .text._ZN6Thread3runEv:0000000000000014 .L0 
+C:\msys64\tmp\cc9cxNYb.s:32     .text._ZN6Thread3runEv:0000000000000018 .L0 
+C:\msys64\tmp\cc9cxNYb.s:39     .text:0000000000000000 _ZN6ThreadD2Ev
+C:\msys64\tmp\cc9cxNYb.s:43     .text:0000000000000000 .L0 
+C:\msys64\tmp\cc9cxNYb.s:45     .text:0000000000000000 .L0 
+C:\msys64\tmp\cc9cxNYb.s:46     .text:0000000000000004 .L0 
+C:\msys64\tmp\cc9cxNYb.s:48     .text:0000000000000008 .L0 
+C:\msys64\tmp\cc9cxNYb.s:50     .text:000000000000000c .L0 
+C:\msys64\tmp\cc9cxNYb.s:702    .rodata._ZTV6Thread:0000000000000000 _ZTV6Thread
+C:\msys64\tmp\cc9cxNYb.s:53     .text:000000000000000c .L0 
+C:\msys64\tmp\cc9cxNYb.s:57     .text:0000000000000018 .L0 
+C:\msys64\tmp\cc9cxNYb.s:58     .text:000000000000001c .L0 
+C:\msys64\tmp\cc9cxNYb.s:59     .text:000000000000001c .L0 
+C:\msys64\tmp\cc9cxNYb.s:61     .text:0000000000000020 .L0 
+C:\msys64\tmp\cc9cxNYb.s:63     .text:0000000000000024 .L0 
+C:\msys64\tmp\cc9cxNYb.s:39     .text:0000000000000000 _ZN6ThreadD1Ev
+C:\msys64\tmp\cc9cxNYb.s:71     .text:0000000000000024 _ZN6Thread7wrapperEPv
+C:\msys64\tmp\cc9cxNYb.s:74     .text:0000000000000024 .L0 
+C:\msys64\tmp\cc9cxNYb.s:76     .text:0000000000000024 .L0 
+C:\msys64\tmp\cc9cxNYb.s:77     .text:0000000000000028 .L0 
+C:\msys64\tmp\cc9cxNYb.s:80     .text:0000000000000030 .L0 
+C:\msys64\tmp\cc9cxNYb.s:81     .text:0000000000000030 .L0 
+C:\msys64\tmp\cc9cxNYb.s:83     .text:0000000000000034 .L0 
+C:\msys64\tmp\cc9cxNYb.s:86     .text:0000000000000034 .L0 
+C:\msys64\tmp\cc9cxNYb.s:87     .text:0000000000000034 .L0 
+C:\msys64\tmp\cc9cxNYb.s:88     .text:0000000000000034 .L0 
+C:\msys64\tmp\cc9cxNYb.s:91     .text:000000000000003c .L0 
+C:\msys64\tmp\cc9cxNYb.s:94     .text:0000000000000040 .L0 
+C:\msys64\tmp\cc9cxNYb.s:95     .text:0000000000000044 .L0 
+C:\msys64\tmp\cc9cxNYb.s:97     .text:0000000000000048 .L0 
+C:\msys64\tmp\cc9cxNYb.s:98     .text:0000000000000048 .L0 
+C:\msys64\tmp\cc9cxNYb.s:100    .text:000000000000004c .L0 
+C:\msys64\tmp\cc9cxNYb.s:102    .text:0000000000000050 .L0 
+C:\msys64\tmp\cc9cxNYb.s:108    .text:0000000000000050 _ZN9SemaphoreD2Ev
+C:\msys64\tmp\cc9cxNYb.s:111    .text:0000000000000050 .L0 
+C:\msys64\tmp\cc9cxNYb.s:3102   .sdata.DW.ref.__gxx_personality_v0:0000000000000000 DW.ref.__gxx_personality_v0
+C:\msys64\tmp\cc9cxNYb.s:115    .text:0000000000000050 .L0 
+C:\msys64\tmp\cc9cxNYb.s:116    .text:0000000000000054 .L0 
+C:\msys64\tmp\cc9cxNYb.s:119    .text:000000000000005c .L0 
+C:\msys64\tmp\cc9cxNYb.s:120    .text:000000000000005c .L0 
+C:\msys64\tmp\cc9cxNYb.s:122    .text:0000000000000060 .L0 
+C:\msys64\tmp\cc9cxNYb.s:713    .rodata._ZTV9Semaphore:0000000000000000 _ZTV9Semaphore
+C:\msys64\tmp\cc9cxNYb.s:125    .text:0000000000000060 .L0 
+C:\msys64\tmp\cc9cxNYb.s:128    .text:000000000000006c .L0 
+C:\msys64\tmp\cc9cxNYb.s:129    .text:000000000000006c .L0 
+C:\msys64\tmp\cc9cxNYb.s:135    .text:0000000000000078 .L0 
+GAS LISTING C:\msys64\tmp\cc9cxNYb.s 			page 17
+
+
+C:\msys64\tmp\cc9cxNYb.s:136    .text:000000000000007c .L0 
+C:\msys64\tmp\cc9cxNYb.s:138    .text:0000000000000080 .L0 
+C:\msys64\tmp\cc9cxNYb.s:139    .text:0000000000000080 .L0 
+C:\msys64\tmp\cc9cxNYb.s:141    .text:0000000000000084 .L0 
+C:\msys64\tmp\cc9cxNYb.s:143    .text:0000000000000088 .L0 
+C:\msys64\tmp\cc9cxNYb.s:108    .text:0000000000000050 _ZN9SemaphoreD1Ev
+C:\msys64\tmp\cc9cxNYb.s:159    .text:0000000000000088 _Znwm
+C:\msys64\tmp\cc9cxNYb.s:162    .text:0000000000000088 .L0 
+C:\msys64\tmp\cc9cxNYb.s:164    .text:0000000000000088 .L0 
+C:\msys64\tmp\cc9cxNYb.s:165    .text:000000000000008c .L0 
+C:\msys64\tmp\cc9cxNYb.s:168    .text:0000000000000094 .L0 
+C:\msys64\tmp\cc9cxNYb.s:169    .text:0000000000000094 .L0 
+C:\msys64\tmp\cc9cxNYb.s:171    .text:0000000000000098 .L0 
+C:\msys64\tmp\cc9cxNYb.s:173    .text:0000000000000098 .L0 
+C:\msys64\tmp\cc9cxNYb.s:174    .text:0000000000000098 .L0 
+C:\msys64\tmp\cc9cxNYb.s:177    .text:00000000000000a0 .L0 
+C:\msys64\tmp\cc9cxNYb.s:178    .text:00000000000000a4 .L0 
+C:\msys64\tmp\cc9cxNYb.s:180    .text:00000000000000a8 .L0 
+C:\msys64\tmp\cc9cxNYb.s:181    .text:00000000000000a8 .L0 
+C:\msys64\tmp\cc9cxNYb.s:183    .text:00000000000000ac .L0 
+C:\msys64\tmp\cc9cxNYb.s:185    .text:00000000000000b0 .L0 
+C:\msys64\tmp\cc9cxNYb.s:191    .text:00000000000000b0 _Znam
+C:\msys64\tmp\cc9cxNYb.s:194    .text:00000000000000b0 .L0 
+C:\msys64\tmp\cc9cxNYb.s:196    .text:00000000000000b0 .L0 
+C:\msys64\tmp\cc9cxNYb.s:197    .text:00000000000000b4 .L0 
+C:\msys64\tmp\cc9cxNYb.s:200    .text:00000000000000bc .L0 
+C:\msys64\tmp\cc9cxNYb.s:201    .text:00000000000000bc .L0 
+C:\msys64\tmp\cc9cxNYb.s:203    .text:00000000000000c0 .L0 
+C:\msys64\tmp\cc9cxNYb.s:205    .text:00000000000000c0 .L0 
+C:\msys64\tmp\cc9cxNYb.s:206    .text:00000000000000c0 .L0 
+C:\msys64\tmp\cc9cxNYb.s:209    .text:00000000000000c8 .L0 
+C:\msys64\tmp\cc9cxNYb.s:210    .text:00000000000000cc .L0 
+C:\msys64\tmp\cc9cxNYb.s:212    .text:00000000000000d0 .L0 
+C:\msys64\tmp\cc9cxNYb.s:213    .text:00000000000000d0 .L0 
+C:\msys64\tmp\cc9cxNYb.s:215    .text:00000000000000d4 .L0 
+C:\msys64\tmp\cc9cxNYb.s:217    .text:00000000000000d8 .L0 
+C:\msys64\tmp\cc9cxNYb.s:223    .text:00000000000000d8 _ZdlPv
+C:\msys64\tmp\cc9cxNYb.s:226    .text:00000000000000d8 .L0 
+C:\msys64\tmp\cc9cxNYb.s:228    .text:00000000000000d8 .L0 
+C:\msys64\tmp\cc9cxNYb.s:229    .text:00000000000000dc .L0 
+C:\msys64\tmp\cc9cxNYb.s:232    .text:00000000000000e4 .L0 
+C:\msys64\tmp\cc9cxNYb.s:233    .text:00000000000000e4 .L0 
+C:\msys64\tmp\cc9cxNYb.s:235    .text:00000000000000e8 .L0 
+C:\msys64\tmp\cc9cxNYb.s:237    .text:00000000000000e8 .L0 
+C:\msys64\tmp\cc9cxNYb.s:238    .text:00000000000000e8 .L0 
+C:\msys64\tmp\cc9cxNYb.s:241    .text:00000000000000f0 .L0 
+C:\msys64\tmp\cc9cxNYb.s:242    .text:00000000000000f4 .L0 
+C:\msys64\tmp\cc9cxNYb.s:244    .text:00000000000000f8 .L0 
+C:\msys64\tmp\cc9cxNYb.s:245    .text:00000000000000f8 .L0 
+C:\msys64\tmp\cc9cxNYb.s:247    .text:00000000000000fc .L0 
+C:\msys64\tmp\cc9cxNYb.s:249    .text:0000000000000100 .L0 
+C:\msys64\tmp\cc9cxNYb.s:255    .text:0000000000000100 _ZN6ThreadD0Ev
+C:\msys64\tmp\cc9cxNYb.s:258    .text:0000000000000100 .L0 
+C:\msys64\tmp\cc9cxNYb.s:260    .text:0000000000000100 .L0 
+C:\msys64\tmp\cc9cxNYb.s:261    .text:0000000000000104 .L0 
+C:\msys64\tmp\cc9cxNYb.s:265    .text:0000000000000110 .L0 
+C:\msys64\tmp\cc9cxNYb.s:266    .text:0000000000000110 .L0 
+GAS LISTING C:\msys64\tmp\cc9cxNYb.s 			page 18
+
+
+C:\msys64\tmp\cc9cxNYb.s:267    .text:0000000000000110 .L0 
+C:\msys64\tmp\cc9cxNYb.s:269    .text:0000000000000114 .L0 
+C:\msys64\tmp\cc9cxNYb.s:272    .text:0000000000000118 .L0 
+C:\msys64\tmp\cc9cxNYb.s:278    .text:0000000000000130 .L0 
+C:\msys64\tmp\cc9cxNYb.s:280    .text:0000000000000134 .L0 
+C:\msys64\tmp\cc9cxNYb.s:281    .text:0000000000000134 .L0 
+C:\msys64\tmp\cc9cxNYb.s:283    .text:0000000000000138 .L0 
+C:\msys64\tmp\cc9cxNYb.s:286    .text:000000000000013c .L0 
+C:\msys64\tmp\cc9cxNYb.s:288    .text:0000000000000140 .L0 
+C:\msys64\tmp\cc9cxNYb.s:294    .text:0000000000000140 _ZN9SemaphoreD0Ev
+C:\msys64\tmp\cc9cxNYb.s:297    .text:0000000000000140 .L0 
+C:\msys64\tmp\cc9cxNYb.s:299    .text:0000000000000140 .L0 
+C:\msys64\tmp\cc9cxNYb.s:300    .text:0000000000000144 .L0 
+C:\msys64\tmp\cc9cxNYb.s:304    .text:0000000000000150 .L0 
+C:\msys64\tmp\cc9cxNYb.s:305    .text:0000000000000150 .L0 
+C:\msys64\tmp\cc9cxNYb.s:306    .text:0000000000000150 .L0 
+C:\msys64\tmp\cc9cxNYb.s:308    .text:0000000000000154 .L0 
+C:\msys64\tmp\cc9cxNYb.s:311    .text:0000000000000158 .L0 
+C:\msys64\tmp\cc9cxNYb.s:317    .text:0000000000000170 .L0 
+C:\msys64\tmp\cc9cxNYb.s:319    .text:0000000000000174 .L0 
+C:\msys64\tmp\cc9cxNYb.s:320    .text:0000000000000174 .L0 
+C:\msys64\tmp\cc9cxNYb.s:322    .text:0000000000000178 .L0 
+C:\msys64\tmp\cc9cxNYb.s:325    .text:000000000000017c .L0 
+C:\msys64\tmp\cc9cxNYb.s:327    .text:0000000000000180 .L0 
+C:\msys64\tmp\cc9cxNYb.s:333    .text:0000000000000180 _ZdaPv
+C:\msys64\tmp\cc9cxNYb.s:336    .text:0000000000000180 .L0 
+C:\msys64\tmp\cc9cxNYb.s:338    .text:0000000000000180 .L0 
+C:\msys64\tmp\cc9cxNYb.s:339    .text:0000000000000184 .L0 
+C:\msys64\tmp\cc9cxNYb.s:342    .text:000000000000018c .L0 
+C:\msys64\tmp\cc9cxNYb.s:343    .text:000000000000018c .L0 
+C:\msys64\tmp\cc9cxNYb.s:345    .text:0000000000000190 .L0 
+C:\msys64\tmp\cc9cxNYb.s:347    .text:0000000000000190 .L0 
+C:\msys64\tmp\cc9cxNYb.s:348    .text:0000000000000190 .L0 
+C:\msys64\tmp\cc9cxNYb.s:351    .text:0000000000000198 .L0 
+C:\msys64\tmp\cc9cxNYb.s:352    .text:000000000000019c .L0 
+C:\msys64\tmp\cc9cxNYb.s:354    .text:00000000000001a0 .L0 
+C:\msys64\tmp\cc9cxNYb.s:355    .text:00000000000001a0 .L0 
+C:\msys64\tmp\cc9cxNYb.s:357    .text:00000000000001a4 .L0 
+C:\msys64\tmp\cc9cxNYb.s:359    .text:00000000000001a8 .L0 
+C:\msys64\tmp\cc9cxNYb.s:365    .text:00000000000001a8 _ZN6ThreadC2EPFvPvES0_
+C:\msys64\tmp\cc9cxNYb.s:368    .text:00000000000001a8 .L0 
+C:\msys64\tmp\cc9cxNYb.s:370    .text:00000000000001a8 .L0 
+C:\msys64\tmp\cc9cxNYb.s:371    .text:00000000000001ac .L0 
+C:\msys64\tmp\cc9cxNYb.s:373    .text:00000000000001b0 .L0 
+C:\msys64\tmp\cc9cxNYb.s:375    .text:00000000000001b4 .L0 
+C:\msys64\tmp\cc9cxNYb.s:378    .text:00000000000001b4 .L0 
+C:\msys64\tmp\cc9cxNYb.s:385    .text:00000000000001cc .L0 
+C:\msys64\tmp\cc9cxNYb.s:386    .text:00000000000001d0 .L0 
+C:\msys64\tmp\cc9cxNYb.s:387    .text:00000000000001d0 .L0 
+C:\msys64\tmp\cc9cxNYb.s:389    .text:00000000000001d4 .L0 
+C:\msys64\tmp\cc9cxNYb.s:391    .text:00000000000001d8 .L0 
+C:\msys64\tmp\cc9cxNYb.s:365    .text:00000000000001a8 _ZN6ThreadC1EPFvPvES0_
+C:\msys64\tmp\cc9cxNYb.s:399    .text:00000000000001d8 _ZN6ThreadC2Ev
+C:\msys64\tmp\cc9cxNYb.s:402    .text:00000000000001d8 .L0 
+C:\msys64\tmp\cc9cxNYb.s:404    .text:00000000000001d8 .L0 
+C:\msys64\tmp\cc9cxNYb.s:405    .text:00000000000001dc .L0 
+C:\msys64\tmp\cc9cxNYb.s:407    .text:00000000000001e0 .L0 
+GAS LISTING C:\msys64\tmp\cc9cxNYb.s 			page 19
+
+
+C:\msys64\tmp\cc9cxNYb.s:409    .text:00000000000001e4 .L0 
+C:\msys64\tmp\cc9cxNYb.s:412    .text:00000000000001e4 .L0 
+C:\msys64\tmp\cc9cxNYb.s:420    .text:0000000000000204 .L0 
+C:\msys64\tmp\cc9cxNYb.s:421    .text:0000000000000208 .L0 
+C:\msys64\tmp\cc9cxNYb.s:422    .text:0000000000000208 .L0 
+C:\msys64\tmp\cc9cxNYb.s:424    .text:000000000000020c .L0 
+C:\msys64\tmp\cc9cxNYb.s:426    .text:0000000000000210 .L0 
+C:\msys64\tmp\cc9cxNYb.s:399    .text:00000000000001d8 _ZN6ThreadC1Ev
+C:\msys64\tmp\cc9cxNYb.s:434    .text:0000000000000210 _ZN6Thread5startEv
+C:\msys64\tmp\cc9cxNYb.s:437    .text:0000000000000210 .L0 
+C:\msys64\tmp\cc9cxNYb.s:439    .text:0000000000000210 .L0 
+C:\msys64\tmp\cc9cxNYb.s:440    .text:0000000000000214 .L0 
+C:\msys64\tmp\cc9cxNYb.s:443    .text:000000000000021c .L0 
+C:\msys64\tmp\cc9cxNYb.s:444    .text:000000000000021c .L0 
+C:\msys64\tmp\cc9cxNYb.s:446    .text:0000000000000220 .L0 
+C:\msys64\tmp\cc9cxNYb.s:448    .text:0000000000000220 .L0 
+C:\msys64\tmp\cc9cxNYb.s:449    .text:0000000000000220 .L0 
+C:\msys64\tmp\cc9cxNYb.s:456    .text:0000000000000234 .L0 
+C:\msys64\tmp\cc9cxNYb.s:457    .text:0000000000000238 .L0 
+C:\msys64\tmp\cc9cxNYb.s:459    .text:000000000000023c .L0 
+C:\msys64\tmp\cc9cxNYb.s:460    .text:000000000000023c .L0 
+C:\msys64\tmp\cc9cxNYb.s:462    .text:0000000000000240 .L0 
+C:\msys64\tmp\cc9cxNYb.s:464    .text:0000000000000244 .L0 
+C:\msys64\tmp\cc9cxNYb.s:470    .text:0000000000000244 _ZN6Thread8dispatchEv
+C:\msys64\tmp\cc9cxNYb.s:473    .text:0000000000000244 .L0 
+C:\msys64\tmp\cc9cxNYb.s:474    .text:0000000000000244 .L0 
+C:\msys64\tmp\cc9cxNYb.s:475    .text:0000000000000248 .L0 
+C:\msys64\tmp\cc9cxNYb.s:478    .text:0000000000000250 .L0 
+C:\msys64\tmp\cc9cxNYb.s:479    .text:0000000000000250 .L0 
+C:\msys64\tmp\cc9cxNYb.s:481    .text:0000000000000254 .L0 
+C:\msys64\tmp\cc9cxNYb.s:483    .text:0000000000000254 .L0 
+C:\msys64\tmp\cc9cxNYb.s:484    .text:0000000000000254 .L0 
+C:\msys64\tmp\cc9cxNYb.s:487    .text:000000000000025c .L0 
+C:\msys64\tmp\cc9cxNYb.s:488    .text:0000000000000260 .L0 
+C:\msys64\tmp\cc9cxNYb.s:490    .text:0000000000000264 .L0 
+C:\msys64\tmp\cc9cxNYb.s:491    .text:0000000000000264 .L0 
+C:\msys64\tmp\cc9cxNYb.s:493    .text:0000000000000268 .L0 
+C:\msys64\tmp\cc9cxNYb.s:495    .text:000000000000026c .L0 
+C:\msys64\tmp\cc9cxNYb.s:501    .text:000000000000026c _ZN6Thread5sleepEm
+C:\msys64\tmp\cc9cxNYb.s:504    .text:000000000000026c .L0 
+C:\msys64\tmp\cc9cxNYb.s:506    .text:000000000000026c .L0 
+C:\msys64\tmp\cc9cxNYb.s:507    .text:0000000000000270 .L0 
+C:\msys64\tmp\cc9cxNYb.s:509    .text:0000000000000274 .L0 
+C:\msys64\tmp\cc9cxNYb.s:511    .text:0000000000000278 .L0 
+C:\msys64\tmp\cc9cxNYb.s:513    .text:0000000000000278 .L0 
+C:\msys64\tmp\cc9cxNYb.s:514    .text:0000000000000278 .L0 
+C:\msys64\tmp\cc9cxNYb.s:517    .text:0000000000000280 .L0 
+C:\msys64\tmp\cc9cxNYb.s:518    .text:0000000000000280 .L0 
+C:\msys64\tmp\cc9cxNYb.s:520    .text:0000000000000284 .L0 
+C:\msys64\tmp\cc9cxNYb.s:522    .text:0000000000000288 .L0 
+C:\msys64\tmp\cc9cxNYb.s:528    .text:0000000000000288 _ZN9SemaphoreC2Ei
+C:\msys64\tmp\cc9cxNYb.s:531    .text:0000000000000288 .L0 
+C:\msys64\tmp\cc9cxNYb.s:533    .text:0000000000000288 .L0 
+C:\msys64\tmp\cc9cxNYb.s:534    .text:000000000000028c .L0 
+C:\msys64\tmp\cc9cxNYb.s:537    .text:0000000000000294 .L0 
+C:\msys64\tmp\cc9cxNYb.s:538    .text:0000000000000294 .L0 
+C:\msys64\tmp\cc9cxNYb.s:540    .text:0000000000000298 .L0 
+GAS LISTING C:\msys64\tmp\cc9cxNYb.s 			page 20
+
+
+C:\msys64\tmp\cc9cxNYb.s:543    .text:0000000000000298 .L0 
+C:\msys64\tmp\cc9cxNYb.s:546    .text:00000000000002a4 .L0 
+C:\msys64\tmp\cc9cxNYb.s:547    .text:00000000000002a4 .L0 
+C:\msys64\tmp\cc9cxNYb.s:553    .text:00000000000002b0 .L0 
+C:\msys64\tmp\cc9cxNYb.s:554    .text:00000000000002b4 .L0 
+C:\msys64\tmp\cc9cxNYb.s:556    .text:00000000000002b8 .L0 
+C:\msys64\tmp\cc9cxNYb.s:557    .text:00000000000002b8 .L0 
+C:\msys64\tmp\cc9cxNYb.s:559    .text:00000000000002bc .L0 
+C:\msys64\tmp\cc9cxNYb.s:561    .text:00000000000002c0 .L0 
+C:\msys64\tmp\cc9cxNYb.s:528    .text:0000000000000288 _ZN9SemaphoreC1Ei
+C:\msys64\tmp\cc9cxNYb.s:569    .text:00000000000002c0 _ZN9Semaphore4waitEv
+C:\msys64\tmp\cc9cxNYb.s:572    .text:00000000000002c0 .L0 
+C:\msys64\tmp\cc9cxNYb.s:574    .text:00000000000002c0 .L0 
+C:\msys64\tmp\cc9cxNYb.s:575    .text:00000000000002c4 .L0 
+C:\msys64\tmp\cc9cxNYb.s:578    .text:00000000000002cc .L0 
+C:\msys64\tmp\cc9cxNYb.s:579    .text:00000000000002cc .L0 
+C:\msys64\tmp\cc9cxNYb.s:581    .text:00000000000002d0 .L0 
+C:\msys64\tmp\cc9cxNYb.s:583    .text:00000000000002d0 .L0 
+C:\msys64\tmp\cc9cxNYb.s:584    .text:00000000000002d0 .L0 
+C:\msys64\tmp\cc9cxNYb.s:589    .text:00000000000002dc .L0 
+C:\msys64\tmp\cc9cxNYb.s:590    .text:00000000000002e0 .L0 
+C:\msys64\tmp\cc9cxNYb.s:592    .text:00000000000002e4 .L0 
+C:\msys64\tmp\cc9cxNYb.s:593    .text:00000000000002e4 .L0 
+C:\msys64\tmp\cc9cxNYb.s:595    .text:00000000000002e8 .L0 
+C:\msys64\tmp\cc9cxNYb.s:597    .text:00000000000002ec .L0 
+C:\msys64\tmp\cc9cxNYb.s:603    .text:00000000000002ec _ZN9Semaphore6signalEv
+C:\msys64\tmp\cc9cxNYb.s:606    .text:00000000000002ec .L0 
+C:\msys64\tmp\cc9cxNYb.s:608    .text:00000000000002ec .L0 
+C:\msys64\tmp\cc9cxNYb.s:609    .text:00000000000002f0 .L0 
+C:\msys64\tmp\cc9cxNYb.s:612    .text:00000000000002f8 .L0 
+C:\msys64\tmp\cc9cxNYb.s:613    .text:00000000000002f8 .L0 
+C:\msys64\tmp\cc9cxNYb.s:615    .text:00000000000002fc .L0 
+C:\msys64\tmp\cc9cxNYb.s:617    .text:00000000000002fc .L0 
+C:\msys64\tmp\cc9cxNYb.s:618    .text:00000000000002fc .L0 
+C:\msys64\tmp\cc9cxNYb.s:623    .text:0000000000000308 .L0 
+C:\msys64\tmp\cc9cxNYb.s:624    .text:000000000000030c .L0 
+C:\msys64\tmp\cc9cxNYb.s:626    .text:0000000000000310 .L0 
+C:\msys64\tmp\cc9cxNYb.s:627    .text:0000000000000310 .L0 
+C:\msys64\tmp\cc9cxNYb.s:629    .text:0000000000000314 .L0 
+C:\msys64\tmp\cc9cxNYb.s:631    .text:0000000000000318 .L0 
+C:\msys64\tmp\cc9cxNYb.s:637    .text:0000000000000318 _ZN7Console4getcEv
+C:\msys64\tmp\cc9cxNYb.s:640    .text:0000000000000318 .L0 
+C:\msys64\tmp\cc9cxNYb.s:641    .text:0000000000000318 .L0 
+C:\msys64\tmp\cc9cxNYb.s:642    .text:000000000000031c .L0 
+C:\msys64\tmp\cc9cxNYb.s:645    .text:0000000000000324 .L0 
+C:\msys64\tmp\cc9cxNYb.s:646    .text:0000000000000324 .L0 
+C:\msys64\tmp\cc9cxNYb.s:648    .text:0000000000000328 .L0 
+C:\msys64\tmp\cc9cxNYb.s:650    .text:0000000000000328 .L0 
+C:\msys64\tmp\cc9cxNYb.s:651    .text:0000000000000328 .L0 
+C:\msys64\tmp\cc9cxNYb.s:654    .text:0000000000000330 .L0 
+C:\msys64\tmp\cc9cxNYb.s:655    .text:0000000000000334 .L0 
+C:\msys64\tmp\cc9cxNYb.s:657    .text:0000000000000338 .L0 
+C:\msys64\tmp\cc9cxNYb.s:658    .text:0000000000000338 .L0 
+C:\msys64\tmp\cc9cxNYb.s:660    .text:000000000000033c .L0 
+C:\msys64\tmp\cc9cxNYb.s:662    .text:0000000000000340 .L0 
+C:\msys64\tmp\cc9cxNYb.s:668    .text:0000000000000340 _ZN7Console4putcEc
+C:\msys64\tmp\cc9cxNYb.s:671    .text:0000000000000340 .L0 
+GAS LISTING C:\msys64\tmp\cc9cxNYb.s 			page 21
+
+
+C:\msys64\tmp\cc9cxNYb.s:673    .text:0000000000000340 .L0 
+C:\msys64\tmp\cc9cxNYb.s:674    .text:0000000000000344 .L0 
+C:\msys64\tmp\cc9cxNYb.s:677    .text:000000000000034c .L0 
+C:\msys64\tmp\cc9cxNYb.s:678    .text:000000000000034c .L0 
+C:\msys64\tmp\cc9cxNYb.s:680    .text:0000000000000350 .L0 
+C:\msys64\tmp\cc9cxNYb.s:682    .text:0000000000000350 .L0 
+C:\msys64\tmp\cc9cxNYb.s:683    .text:0000000000000350 .L0 
+C:\msys64\tmp\cc9cxNYb.s:686    .text:0000000000000358 .L0 
+C:\msys64\tmp\cc9cxNYb.s:687    .text:000000000000035c .L0 
+C:\msys64\tmp\cc9cxNYb.s:689    .text:0000000000000360 .L0 
+C:\msys64\tmp\cc9cxNYb.s:690    .text:0000000000000360 .L0 
+C:\msys64\tmp\cc9cxNYb.s:692    .text:0000000000000364 .L0 
+C:\msys64\tmp\cc9cxNYb.s:694    .text:0000000000000368 .L0 
+C:\msys64\tmp\cc9cxNYb.s:35     .text._ZN6Thread3runEv:0000000000000018 .L0 
+C:\msys64\tmp\cc9cxNYb.s:722    .text:0000000000000368 .L0 
+C:\msys64\tmp\cc9cxNYb.s:53     .text:000000000000000c .L0 
+C:\msys64\tmp\cc9cxNYb.s:125    .text:0000000000000060 .L0 
+C:\msys64\tmp\cc9cxNYb.s:378    .text:00000000000001b4 .L0 
+C:\msys64\tmp\cc9cxNYb.s:412    .text:00000000000001e4 .L0 
+C:\msys64\tmp\cc9cxNYb.s:415    .text:00000000000001f4 .L0 
+C:\msys64\tmp\cc9cxNYb.s:543    .text:0000000000000298 .L0 
+C:\msys64\tmp\cc9cxNYb.s:1738   .debug_abbrev:0000000000000000 .Ldebug_abbrev0
+C:\msys64\tmp\cc9cxNYb.s:2938   .debug_str:00000000000000bd .LASF84
+C:\msys64\tmp\cc9cxNYb.s:3056   .debug_str:00000000000004cc .LASF85
+C:\msys64\tmp\cc9cxNYb.s:2958   .debug_str:00000000000001fb .LASF86
+C:\msys64\tmp\cc9cxNYb.s:2898   .debug_ranges:0000000000000000 .Ldebug_ranges0
+C:\msys64\tmp\cc9cxNYb.s:2906   .debug_line:0000000000000000 .Ldebug_line0
+C:\msys64\tmp\cc9cxNYb.s:3016   .debug_str:00000000000003a3 .LASF0
+C:\msys64\tmp\cc9cxNYb.s:3026   .debug_str:00000000000003d5 .LASF1
+C:\msys64\tmp\cc9cxNYb.s:3006   .debug_str:0000000000000356 .LASF2
+C:\msys64\tmp\cc9cxNYb.s:2988   .debug_str:00000000000002ed .LASF4
+C:\msys64\tmp\cc9cxNYb.s:3062   .debug_str:00000000000004fd .LASF3
+C:\msys64\tmp\cc9cxNYb.s:2922   .debug_str:000000000000004a .LASF5
+C:\msys64\tmp\cc9cxNYb.s:2952   .debug_str:00000000000001dd .LASF6
+C:\msys64\tmp\cc9cxNYb.s:3030   .debug_str:00000000000003fb .LASF7
+C:\msys64\tmp\cc9cxNYb.s:3014   .debug_str:0000000000000390 .LASF8
+C:\msys64\tmp\cc9cxNYb.s:3038   .debug_str:000000000000042d .LASF9
+C:\msys64\tmp\cc9cxNYb.s:2936   .debug_str:00000000000000b1 .LASF10
+C:\msys64\tmp\cc9cxNYb.s:3058   .debug_str:00000000000004e0 .LASF11
+C:\msys64\tmp\cc9cxNYb.s:2944   .debug_str:00000000000001a7 .LASF12
+C:\msys64\tmp\cc9cxNYb.s:2908   .debug_str:0000000000000000 .LASF13
+C:\msys64\tmp\cc9cxNYb.s:2984   .debug_str:00000000000002e0 .LASF15
+C:\msys64\tmp\cc9cxNYb.s:2924   .debug_str:0000000000000051 .LASF14
+C:\msys64\tmp\cc9cxNYb.s:2986   .debug_str:00000000000002e8 .LASF16
+C:\msys64\tmp\cc9cxNYb.s:2982   .debug_str:00000000000002d8 .LASF87
+C:\msys64\tmp\cc9cxNYb.s:2912   .debug_str:0000000000000013 .LASF67
+C:\msys64\tmp\cc9cxNYb.s:2932   .debug_str:000000000000008c .LASF88
+C:\msys64\tmp\cc9cxNYb.s:3008   .debug_str:0000000000000364 .LASF18
+C:\msys64\tmp\cc9cxNYb.s:3028   .debug_str:00000000000003e8 .LASF89
+C:\msys64\tmp\cc9cxNYb.s:3032   .debug_str:000000000000040e .LASF17
+C:\msys64\tmp\cc9cxNYb.s:2910   .debug_str:0000000000000009 .LASF19
+C:\msys64\tmp\cc9cxNYb.s:2998   .debug_str:000000000000031e .LASF24
+C:\msys64\tmp\cc9cxNYb.s:2920   .debug_str:000000000000003a .LASF26
+C:\msys64\tmp\cc9cxNYb.s:3070   .debug_str:0000000000000531 .LASF28
+C:\msys64\tmp\cc9cxNYb.s:3076   .debug_str:000000000000054c .LASF21
+C:\msys64\tmp\cc9cxNYb.s:3054   .debug_str:00000000000004c1 .LASF32
+C:\msys64\tmp\cc9cxNYb.s:2934   .debug_str:000000000000009f .LASF34
+GAS LISTING C:\msys64\tmp\cc9cxNYb.s 			page 22
+
+
+C:\msys64\tmp\cc9cxNYb.s:2962   .debug_str:000000000000023b .LASF36
+C:\msys64\tmp\cc9cxNYb.s:3050   .debug_str:0000000000000495 .LASF38
+C:\msys64\tmp\cc9cxNYb.s:3034   .debug_str:0000000000000413 .LASF20
+C:\msys64\tmp\cc9cxNYb.s:3052   .debug_str:00000000000004aa .LASF22
+C:\msys64\tmp\cc9cxNYb.s:3082   .debug_str:0000000000000574 .LASF90
+C:\msys64\tmp\cc9cxNYb.s:3078   .debug_str:000000000000055e .LASF23
+C:\msys64\tmp\cc9cxNYb.s:3010   .debug_str:0000000000000369 .LASF25
+C:\msys64\tmp\cc9cxNYb.s:3004   .debug_str:0000000000000349 .LASF27
+C:\msys64\tmp\cc9cxNYb.s:2992   .debug_str:0000000000000307 .LASF29
+C:\msys64\tmp\cc9cxNYb.s:3080   .debug_str:0000000000000565 .LASF30
+C:\msys64\tmp\cc9cxNYb.s:2926   .debug_str:0000000000000057 .LASF91
+C:\msys64\tmp\cc9cxNYb.s:3042   .debug_str:0000000000000452 .LASF31
+C:\msys64\tmp\cc9cxNYb.s:2996   .debug_str:0000000000000316 .LASF33
+C:\msys64\tmp\cc9cxNYb.s:3022   .debug_str:00000000000003c0 .LASF35
+C:\msys64\tmp\cc9cxNYb.s:3068   .debug_str:0000000000000529 .LASF40
+C:\msys64\tmp\cc9cxNYb.s:3040   .debug_str:000000000000043c .LASF42
+C:\msys64\tmp\cc9cxNYb.s:3024   .debug_str:00000000000003cf .LASF37
+C:\msys64\tmp\cc9cxNYb.s:2974   .debug_str:0000000000000287 .LASF39
+C:\msys64\tmp\cc9cxNYb.s:3018   .debug_str:00000000000003b0 .LASF92
+C:\msys64\tmp\cc9cxNYb.s:2970   .debug_str:0000000000000261 .LASF93
+C:\msys64\tmp\cc9cxNYb.s:3092   .debug_str:00000000000005c9 .LASF41
+C:\msys64\tmp\cc9cxNYb.s:2978   .debug_str:00000000000002ae .LASF43
+C:\msys64\tmp\cc9cxNYb.s:669    .text:0000000000000340 .LFB30
+C:\msys64\tmp\cc9cxNYb.s:695    .text:0000000000000368 .LFE30
+C:\msys64\tmp\cc9cxNYb.s:2639   .debug_loc:0000000000000000 .LLST15
+C:\msys64\tmp\cc9cxNYb.s:684    .text:0000000000000358 .LVL43
+C:\msys64\tmp\cc9cxNYb.s:638    .text:0000000000000318 .LFB29
+C:\msys64\tmp\cc9cxNYb.s:663    .text:0000000000000340 .LFE29
+C:\msys64\tmp\cc9cxNYb.s:652    .text:0000000000000330 .LVL41
+C:\msys64\tmp\cc9cxNYb.s:604    .text:00000000000002ec .LFB28
+C:\msys64\tmp\cc9cxNYb.s:632    .text:0000000000000318 .LFE28
+C:\msys64\tmp\cc9cxNYb.s:3046   .debug_str:000000000000047e .LASF44
+C:\msys64\tmp\cc9cxNYb.s:2653   .debug_loc:0000000000000039 .LLST14
+C:\msys64\tmp\cc9cxNYb.s:621    .text:0000000000000308 .LVL40
+C:\msys64\tmp\cc9cxNYb.s:570    .text:00000000000002c0 .LFB27
+C:\msys64\tmp\cc9cxNYb.s:598    .text:00000000000002ec .LFE27
+C:\msys64\tmp\cc9cxNYb.s:2667   .debug_loc:0000000000000072 .LLST13
+C:\msys64\tmp\cc9cxNYb.s:587    .text:00000000000002dc .LVL37
+C:\msys64\tmp\cc9cxNYb.s:2916   .debug_str:0000000000000027 .LASF45
+C:\msys64\tmp\cc9cxNYb.s:2968   .debug_str:000000000000024f .LASF46
+C:\msys64\tmp\cc9cxNYb.s:295    .text:0000000000000140 .LFB26
+C:\msys64\tmp\cc9cxNYb.s:328    .text:0000000000000180 .LFE26
+C:\msys64\tmp\cc9cxNYb.s:2681   .debug_loc:00000000000000ab .LLST7
+C:\msys64\tmp\cc9cxNYb.s:312    .text:0000000000000160 .LVL19
+C:\msys64\tmp\cc9cxNYb.s:315    .text:000000000000016c .LVL20
+C:\msys64\tmp\cc9cxNYb.s:2928   .debug_str:0000000000000068 .LASF47
+C:\msys64\tmp\cc9cxNYb.s:109    .text:0000000000000050 .LFB24
+C:\msys64\tmp\cc9cxNYb.s:144    .text:0000000000000088 .LFE24
+C:\msys64\tmp\cc9cxNYb.s:2699   .debug_loc:00000000000000f7 .LLST2
+C:\msys64\tmp\cc9cxNYb.s:132    .text:0000000000000078 .LVL7
+C:\msys64\tmp\cc9cxNYb.s:2946   .debug_str:00000000000001bd .LASF54
+C:\msys64\tmp\cc9cxNYb.s:3048   .debug_str:0000000000000483 .LASF48
+C:\msys64\tmp\cc9cxNYb.s:529    .text:0000000000000288 .LFB21
+C:\msys64\tmp\cc9cxNYb.s:562    .text:00000000000002c0 .LFE21
+C:\msys64\tmp\cc9cxNYb.s:2713   .debug_loc:0000000000000130 .LLST11
+C:\msys64\tmp\cc9cxNYb.s:2733   .debug_loc:000000000000017e .LLST12
+C:\msys64\tmp\cc9cxNYb.s:550    .text:00000000000002b0 .LVL34
+GAS LISTING C:\msys64\tmp\cc9cxNYb.s 			page 23
+
+
+C:\msys64\tmp\cc9cxNYb.s:502    .text:000000000000026c .LFB19
+C:\msys64\tmp\cc9cxNYb.s:523    .text:0000000000000288 .LFE19
+C:\msys64\tmp\cc9cxNYb.s:3084   .debug_str:0000000000000584 .LASF49
+C:\msys64\tmp\cc9cxNYb.s:2747   .debug_loc:00000000000001b7 .LLST10
+C:\msys64\tmp\cc9cxNYb.s:471    .text:0000000000000244 .LFB18
+C:\msys64\tmp\cc9cxNYb.s:496    .text:000000000000026c .LFE18
+C:\msys64\tmp\cc9cxNYb.s:485    .text:000000000000025c .LVL29
+C:\msys64\tmp\cc9cxNYb.s:72     .text:0000000000000024 .LFB17
+C:\msys64\tmp\cc9cxNYb.s:103    .text:0000000000000050 .LFE17
+C:\msys64\tmp\cc9cxNYb.s:2761   .debug_loc:00000000000001f0 .LLST0
+C:\msys64\tmp\cc9cxNYb.s:3020   .debug_str:00000000000003b9 .LASF50
+C:\msys64\tmp\cc9cxNYb.s:2775   .debug_loc:0000000000000229 .LLST1
+C:\msys64\tmp\cc9cxNYb.s:92     .text:0000000000000040 .LVL4
+C:\msys64\tmp\cc9cxNYb.s:435    .text:0000000000000210 .LFB16
+C:\msys64\tmp\cc9cxNYb.s:465    .text:0000000000000244 .LFE16
+C:\msys64\tmp\cc9cxNYb.s:2789   .debug_loc:0000000000000262 .LLST9
+C:\msys64\tmp\cc9cxNYb.s:454    .text:0000000000000234 .LVL28
+C:\msys64\tmp\cc9cxNYb.s:2914   .debug_str:0000000000000018 .LASF51
+C:\msys64\tmp\cc9cxNYb.s:256    .text:0000000000000100 .LFB15
+C:\msys64\tmp\cc9cxNYb.s:289    .text:0000000000000140 .LFE15
+C:\msys64\tmp\cc9cxNYb.s:2809   .debug_loc:00000000000002b0 .LLST6
+C:\msys64\tmp\cc9cxNYb.s:273    .text:0000000000000120 .LVL15
+C:\msys64\tmp\cc9cxNYb.s:276    .text:000000000000012c .LVL16
+C:\msys64\tmp\cc9cxNYb.s:3074   .debug_str:000000000000053d .LASF52
+C:\msys64\tmp\cc9cxNYb.s:40     .text:0000000000000000 .LFB13
+C:\msys64\tmp\cc9cxNYb.s:64     .text:0000000000000024 .LFE13
+C:\msys64\tmp\cc9cxNYb.s:2950   .debug_str:00000000000001ce .LASF53
+C:\msys64\tmp\cc9cxNYb.s:400    .text:00000000000001d8 .LFB10
+C:\msys64\tmp\cc9cxNYb.s:427    .text:0000000000000210 .LFE10
+C:\msys64\tmp\cc9cxNYb.s:2980   .debug_str:00000000000002c1 .LASF55
+C:\msys64\tmp\cc9cxNYb.s:366    .text:00000000000001a8 .LFB7
+C:\msys64\tmp\cc9cxNYb.s:392    .text:00000000000001d8 .LFE7
+C:\msys64\tmp\cc9cxNYb.s:2990   .debug_str:00000000000002f4 .LASF56
+C:\msys64\tmp\cc9cxNYb.s:3060   .debug_str:00000000000004f6 .LASF57
+C:\msys64\tmp\cc9cxNYb.s:334    .text:0000000000000180 .LFB5
+C:\msys64\tmp\cc9cxNYb.s:360    .text:00000000000001a8 .LFE5
+C:\msys64\tmp\cc9cxNYb.s:2827   .debug_loc:00000000000002fc .LLST8
+C:\msys64\tmp\cc9cxNYb.s:349    .text:0000000000000198 .LVL23
+C:\msys64\tmp\cc9cxNYb.s:3066   .debug_str:0000000000000519 .LASF58
+C:\msys64\tmp\cc9cxNYb.s:3094   .debug_str:00000000000005cf .LASF59
+C:\msys64\tmp\cc9cxNYb.s:224    .text:00000000000000d8 .LFB4
+C:\msys64\tmp\cc9cxNYb.s:250    .text:0000000000000100 .LFE4
+C:\msys64\tmp\cc9cxNYb.s:2841   .debug_loc:0000000000000335 .LLST5
+C:\msys64\tmp\cc9cxNYb.s:239    .text:00000000000000f0 .LVL13
+C:\msys64\tmp\cc9cxNYb.s:2972   .debug_str:0000000000000277 .LASF60
+C:\msys64\tmp\cc9cxNYb.s:2964   .debug_str:0000000000000240 .LASF61
+C:\msys64\tmp\cc9cxNYb.s:192    .text:00000000000000b0 .LFB3
+C:\msys64\tmp\cc9cxNYb.s:218    .text:00000000000000d8 .LFE3
+C:\msys64\tmp\cc9cxNYb.s:3072   .debug_str:0000000000000538 .LASF62
+C:\msys64\tmp\cc9cxNYb.s:2855   .debug_loc:000000000000036e .LLST4
+C:\msys64\tmp\cc9cxNYb.s:207    .text:00000000000000c8 .LVL11
+C:\msys64\tmp\cc9cxNYb.s:3086   .debug_str:0000000000000589 .LASF63
+C:\msys64\tmp\cc9cxNYb.s:3002   .debug_str:0000000000000343 .LASF64
+C:\msys64\tmp\cc9cxNYb.s:160    .text:0000000000000088 .LFB2
+C:\msys64\tmp\cc9cxNYb.s:186    .text:00000000000000b0 .LFE2
+C:\msys64\tmp\cc9cxNYb.s:2869   .debug_loc:00000000000003a7 .LLST3
+C:\msys64\tmp\cc9cxNYb.s:175    .text:00000000000000a0 .LVL9
+GAS LISTING C:\msys64\tmp\cc9cxNYb.s 			page 24
+
+
+C:\msys64\tmp\cc9cxNYb.s:14     .text._ZN6Thread3runEv:0000000000000000 .LFB0
+C:\msys64\tmp\cc9cxNYb.s:33     .text._ZN6Thread3runEv:0000000000000018 .LFE0
+C:\msys64\tmp\cc9cxNYb.s:2966   .debug_str:0000000000000246 .LASF65
+C:\msys64\tmp\cc9cxNYb.s:2918   .debug_str:0000000000000031 .LASF66
+C:\msys64\tmp\cc9cxNYb.s:3012   .debug_str:000000000000037b .LASF68
+C:\msys64\tmp\cc9cxNYb.s:2948   .debug_str:00000000000001c3 .LASF69
+C:\msys64\tmp\cc9cxNYb.s:2930   .debug_str:000000000000007a .LASF70
+C:\msys64\tmp\cc9cxNYb.s:2940   .debug_str:0000000000000190 .LASF71
+C:\msys64\tmp\cc9cxNYb.s:3036   .debug_str:000000000000041a .LASF72
+C:\msys64\tmp\cc9cxNYb.s:2994   .debug_str:000000000000030c .LASF73
+C:\msys64\tmp\cc9cxNYb.s:2976   .debug_str:000000000000029a .LASF74
+C:\msys64\tmp\cc9cxNYb.s:2960   .debug_str:0000000000000232 .LASF75
+C:\msys64\tmp\cc9cxNYb.s:3044   .debug_str:0000000000000469 .LASF76
+C:\msys64\tmp\cc9cxNYb.s:3000   .debug_str:0000000000000333 .LASF77
+C:\msys64\tmp\cc9cxNYb.s:3090   .debug_str:00000000000005a4 .LASF78
+C:\msys64\tmp\cc9cxNYb.s:2954   .debug_str:00000000000001e4 .LASF79
+C:\msys64\tmp\cc9cxNYb.s:3088   .debug_str:0000000000000596 .LASF80
+C:\msys64\tmp\cc9cxNYb.s:2956   .debug_str:00000000000001f2 .LASF81
+C:\msys64\tmp\cc9cxNYb.s:2942   .debug_str:0000000000000199 .LASF82
+C:\msys64\tmp\cc9cxNYb.s:3064   .debug_str:000000000000050f .LASF83
+C:\msys64\tmp\cc9cxNYb.s:672    .text:0000000000000340 .LVL42
+C:\msys64\tmp\cc9cxNYb.s:607    .text:00000000000002ec .LVL38
+C:\msys64\tmp\cc9cxNYb.s:619    .text:0000000000000300 .LVL39
+C:\msys64\tmp\cc9cxNYb.s:573    .text:00000000000002c0 .LVL35
+C:\msys64\tmp\cc9cxNYb.s:585    .text:00000000000002d4 .LVL36
+C:\msys64\tmp\cc9cxNYb.s:298    .text:0000000000000140 .LVL18
+C:\msys64\tmp\cc9cxNYb.s:323    .text:0000000000000178 .LVL21
+C:\msys64\tmp\cc9cxNYb.s:114    .text:0000000000000050 .LVL5
+C:\msys64\tmp\cc9cxNYb.s:130    .text:0000000000000070 .LVL6
+C:\msys64\tmp\cc9cxNYb.s:532    .text:0000000000000288 .LVL32
+C:\msys64\tmp\cc9cxNYb.s:548    .text:00000000000002a8 .LVL33
+C:\msys64\tmp\cc9cxNYb.s:505    .text:000000000000026c .LVL30
+C:\msys64\tmp\cc9cxNYb.s:515    .text:000000000000027c .LVL31
+C:\msys64\tmp\cc9cxNYb.s:75     .text:0000000000000024 .LVL2
+C:\msys64\tmp\cc9cxNYb.s:85     .text:0000000000000034 .LVL3
+C:\msys64\tmp\cc9cxNYb.s:438    .text:0000000000000210 .LVL26
+C:\msys64\tmp\cc9cxNYb.s:452    .text:000000000000022c .LVL27
+C:\msys64\tmp\cc9cxNYb.s:259    .text:0000000000000100 .LVL14
+C:\msys64\tmp\cc9cxNYb.s:284    .text:0000000000000138 .LVL17
+C:\msys64\tmp\cc9cxNYb.s:337    .text:0000000000000180 .LVL22
+C:\msys64\tmp\cc9cxNYb.s:227    .text:00000000000000d8 .LVL12
+C:\msys64\tmp\cc9cxNYb.s:195    .text:00000000000000b0 .LVL10
+C:\msys64\tmp\cc9cxNYb.s:163    .text:0000000000000088 .LVL8
+C:\msys64\tmp\cc9cxNYb.s:723    .debug_info:0000000000000000 .Ldebug_info0
+C:\msys64\tmp\cc9cxNYb.s:8      .text:0000000000000000 .Ltext0
+C:\msys64\tmp\cc9cxNYb.s:719    .text:0000000000000368 .Letext0
+C:\msys64\tmp\cc9cxNYb.s:147    .gcc_except_table:0000000000000000 .LLSDA24
+
+UNDEFINED SYMBOLS
+_Z9sem_closeP4_sem
+__gxx_personality_v0
+_Z9mem_allocm
+_Z8mem_freePv
+_Z13thread_createPP7_threadPFvPvES2_
+_Z15thread_dispatchv
+_Z8sem_openPP4_semj
+_Z8sem_waitP4_sem
+GAS LISTING C:\msys64\tmp\cc9cxNYb.s 			page 25
+
+
+_Z10sem_signalP4_sem
+_Z4getcv
+_Z4putcc
