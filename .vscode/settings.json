@@ -1,0 +1,12 @@
+{
+    "terminal.integrated.profiles.windows": {
+        "MSYS2 MinGW64 shell": {
+          "path": "C:/msys64/msys2_shell.cmd",
+          "args": ["-mingw64", "-defterm", "-here", "-no-start", "-use-full-path"]
+        }
+    },
+    "terminal.integrated.defaultProfile.windows": "MSYS2 MinGW64 shell",
+    "files.associations": {
+      "*.json": "cpp"
+    }
+}
