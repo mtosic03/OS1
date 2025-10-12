@@ -1,0 +1,14 @@
+#Build fajlovi (objektni, generisani)
+build/
+*.o
+*.d
+*.lst
+*.exe
+
+#IDE fajlovi (lokalne postavke)
+.vscode/
+.idea/
+
+#Javne testove ignoriši
+src/javniTestovi_*
+
