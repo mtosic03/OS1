@@ -39,7 +39,9 @@ void Thread::wrapper(void* arg){
 void Thread::dispatch(){
     thread_dispatch();
 }
-
+int Thread::getThreadID(){
+    return ::thread_getID();
+}
 int Thread::sleep(time_t time){
     // Not implemented
     return 0;
@@ -67,4 +69,8 @@ char Console::getc() {
 
 void Console::putc(char c) {
     ::putc(c);        
+}
+
+void Thread::SetMaximumThreads(int n) {
+    ::setMaxThreads(n);  
 }

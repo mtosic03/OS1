@@ -21,6 +21,10 @@ class Thread{
 
         static void dispatch();
         static int sleep(time_t time);
+
+        static int getThreadID();
+
+        static void SetMaximumThreads(int n);
 };  
 
 class Semaphore{
@@ -31,6 +35,8 @@ class Semaphore{
         virtual ~Semaphore();
         int wait();
         int signal();
+
+        void setMaxThreads(int n);
 };
 
 class PeriodicThread : public Thread{

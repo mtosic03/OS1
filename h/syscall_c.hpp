@@ -6,7 +6,7 @@
 enum CALLS
 {
     MEM_ALLOC = 0x1, MEM_FREE,MEM_GET_FREE_SPACE,MEM_GET_LARGEST_FREE_BLOCK,
-    THREAD_CREATE = 0x11, THREAD_EXIT, THREAD_DISPATCH,
+    THREAD_CREATE = 0x11, THREAD_EXIT, THREAD_DISPATCH,THREAD_GET_ID,SET_MAX_THREADS,
     SEM_OPEN = 0x21, SEM_CLOSE, SEM_WAIT, SEM_SIGNAL,
     TIME_SLEEP = 0x31,
     GETC = 0x41, PUTC
@@ -29,6 +29,9 @@ int thread_exit();
 
 void thread_dispatch();
 
+int thread_getID();
+
+void setMaxThreads(int n);
 
 class _sem;
 typedef _sem* sem_t;
@@ -50,4 +53,4 @@ char getc();
 
 void putc(char c);
 
-#endif //SYSCALL_C_HPP
+#endif 

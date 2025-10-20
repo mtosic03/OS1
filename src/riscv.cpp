@@ -9,6 +9,7 @@
 #include "../h/MemoryAlloc.hpp"
 #include "../h/print.hpp"
 #include "../h/Semaphore.hpp"
+#include "../h/scheduler.hpp"
 
 void Riscv::popSppSpie()
 {
@@ -74,6 +75,19 @@ void Riscv::handleSupervisorTrap()
             case THREAD_DISPATCH:
             {
                 TCB::dispatch();
+                break;
+            }
+            case THREAD_GET_ID:
+            {
+                int id=TCB::getThreadID();
+                Riscv::w_stack_reg(A0,id);
+                TCB::dispatch();
+                break;
+            }
+            case SET_MAX_THREADS:
+            {
+                int n=Riscv::r_stack_reg(A1);
+                Scheduler::setMaxThreads(n);
                 break;
             }
             case SEM_OPEN:

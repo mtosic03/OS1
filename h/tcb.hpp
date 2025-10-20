@@ -47,6 +47,9 @@ private:
     bool finished = false;
     bool blocked = false;
 
+    int id;
+    static int identifikator;
+
     friend class Riscv;
 
     friend class Scheduler;
@@ -56,6 +59,8 @@ private:
     static void contextSwitch(Context *oldContext, Context *runningContext);
 
     static uint64 timeSliceCounter;
+
+    static int getThreadID();
 };
 
 #endif //OS1_VEZBE07_RISCV_CONTEXT_SWITCH_2_INTERRUPT_TCB_HPP

@@ -127,3 +127,17 @@ void putc(char c) {
     asm volatile("mv a0, %0" :: "r"(PUTC));
     asm volatile("ecall");
 }
+
+int thread_getID(){
+    asm volatile("mv a0, %0" :: "r"(THREAD_GET_ID));
+    asm volatile("ecall");
+    int ret;
+    asm volatile("mv %[ret], a0" : [ret] "=r"(ret));
+    return ret;
+}
+
+void setMaxThreads(int n){
+    asm volatile("mv a1,%[n]"::[n]"r"(n));
+    asm volatile("mv a0, %0" :: "r"(SET_MAX_THREADS));
+    asm volatile("ecall");
+}

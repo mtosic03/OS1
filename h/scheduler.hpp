@@ -9,11 +9,20 @@ class Scheduler
 {
 private:
     static List<TCB> readyThreadQueue;
+    static List<TCB> blockedThreadQueue;
+    
 
 public:
     static TCB *get();
 
     static void put(TCB *tcb);
+
+    static void setMaxThreads(int n);
+
+    static void putBlocked(TCB* tcb);
+    static TCB* unblockOne();
+    static int maxThreads;
+    static int tmpThreads;
 
 };
 
