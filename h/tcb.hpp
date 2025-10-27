@@ -30,6 +30,8 @@ public:
 
     static void exit();
 
+    static void join(TCB* handle);
+
 private:
     TCB(Body body, void* arg, uint64* stack);
 

@@ -46,3 +46,9 @@ void TCB::exit()
         running->setFinished(true);
     dispatch();
 }
+
+void TCB::join(TCB* handle){
+    while(!handle->isFinished()){
+        dispatch();
+    }
+}

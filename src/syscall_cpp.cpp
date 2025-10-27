@@ -44,6 +44,9 @@ int Thread::sleep(time_t time){
     // Not implemented
     return 0;
 }
+void Thread::join(){
+    ::thread_join(handle);
+}
 
 Semaphore::Semaphore(int value){
     sem_open(&handle, value);
