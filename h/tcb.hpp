@@ -20,6 +20,8 @@ public:
 
     uint64 getTimeSlice() const { return timeSlice; }
 
+    int getIdentifikator(){return id;}
+
     using Body = void (*)(void*);
 
     static TCB *createThread(Body body, void* arg, uint64* stack);
@@ -46,6 +48,9 @@ private:
     uint64 timeSlice = 2;
     bool finished = false;
     bool blocked = false;
+
+    static int identifikator;
+    int id;
 
     friend class Riscv;
 

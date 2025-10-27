@@ -6,7 +6,7 @@
 enum CALLS
 {
     MEM_ALLOC = 0x1, MEM_FREE,MEM_GET_FREE_SPACE,MEM_GET_LARGEST_FREE_BLOCK,
-    THREAD_CREATE = 0x11, THREAD_EXIT, THREAD_DISPATCH,
+    THREAD_CREATE = 0x11, THREAD_EXIT, THREAD_DISPATCH,GET_THREAD_ID,
     SEM_OPEN = 0x21, SEM_CLOSE, SEM_WAIT, SEM_SIGNAL,
     TIME_SLEEP = 0x31,
     GETC = 0x41, PUTC
@@ -28,6 +28,8 @@ int thread_create(thread_t* handle, void(*start_routine)(void*), void* arg);
 int thread_exit();
 
 void thread_dispatch();
+
+int getThreadId();
 
 
 class _sem;

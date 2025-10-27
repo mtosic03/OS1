@@ -6,6 +6,7 @@
 TCB *TCB::running = nullptr;
 
 uint64 TCB::timeSliceCounter = 0;
+int TCB::identifikator=0;
 
 TCB::TCB(Body body, void* arg, uint64 *stack) :
             body(body),
@@ -14,7 +15,8 @@ TCB::TCB(Body body, void* arg, uint64 *stack) :
             context({
                 (uint64) &threadWrapper,
                 stack != nullptr ? (uint64)((char*)stack + DEFAULT_STACK_SIZE) : 0
-            })
+            }),
+            id(identifikator++)
     {
         if (body != nullptr) { Scheduler::put(this); }
     }

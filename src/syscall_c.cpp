@@ -127,3 +127,11 @@ void putc(char c) {
     asm volatile("mv a0, %0" :: "r"(PUTC));
     asm volatile("ecall");
 }
+
+int getThreadId(){
+    asm volatile("mv a0, %0" :: "r"(GET_THREAD_ID));
+    asm volatile("ecall");
+    int id;
+    asm volatile("mv %[id], a0" : [id] "=r"(id));
+    return id;
+}

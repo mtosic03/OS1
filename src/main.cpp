@@ -12,6 +12,10 @@ extern void userMain();
 
 void userMainWrapper(void* sem){
     userMain();
+    int id=getThreadId();
+    _printString("User main id:");
+    _printInteger(id,10);
+    _printString("\n");
     ((Semaphore*)sem)->signal();
 }
 
@@ -23,12 +27,14 @@ int main()
     // prva nit ustvari sluzi da mi obmota kontrolni tok ovog main-a
     TCB* mainThread = TCB::createThread(nullptr, nullptr, nullptr);
     TCB::running = mainThread;
-
+    int id=getThreadId();
+    _printString("Main id:");
+    _printInteger(id,10);
+    _printString("\n");
     // semafor kojim sinhronizujemo zavrsetak userMain-a
     Semaphore* userMainSem = new Semaphore(0);
     Thread userThread(userMainWrapper, userMainSem);
     userThread.start();
-
     userMainSem->wait();
 
     return 0;

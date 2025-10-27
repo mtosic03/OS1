@@ -76,6 +76,13 @@ void Riscv::handleSupervisorTrap()
                 TCB::dispatch();
                 break;
             }
+            case GET_THREAD_ID:
+            {
+                int id=TCB::running->getIdentifikator();
+                Riscv::w_stack_reg(A0,id);
+                break;
+
+            }
             case SEM_OPEN:
             {
                 _Semaphore** handle = (_Semaphore**)Riscv::r_stack_reg(A1);
