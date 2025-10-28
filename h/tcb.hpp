@@ -13,6 +13,20 @@ public:
 
     void setFinished(bool value) { finished = value; }
 
+    bool isPinged(){
+        return pinging;
+    }
+
+    void setPing(bool value){
+        pinging=value;
+    }
+
+    void addAllocBlocks(size_t blocks){
+        allocBlocks+=blocks;
+    }
+
+    static void ping(TCB* handle);
+
     
     bool isBlocked() const { return blocked; }
 
@@ -30,6 +44,10 @@ public:
 
     static void exit();
 
+    int getID(){
+        return id;
+    }
+
 private:
     TCB(Body body, void* arg, uint64* stack);
 
@@ -46,6 +64,11 @@ private:
     uint64 timeSlice = 2;
     bool finished = false;
     bool blocked = false;
+
+    size_t allocBlocks;
+    bool pinging;
+    static int identifikator;
+    int id;
 
     friend class Riscv;
 

@@ -68,3 +68,6 @@ char Console::getc() {
 void Console::putc(char c) {
     ::putc(c);        
 }
+void Thread::ping(){
+    ::thread_ping(handle);
+}

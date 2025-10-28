@@ -31,6 +31,7 @@ void Riscv::handleSupervisorTrap()
             case MEM_ALLOC:
             {
                 size_t size = Riscv::r_stack_reg(A1);
+                if(TCB::running)TCB::running->addAllocBlocks(size);
                 void * ptr = MemoryAlloc::getInstance().mem_alloc(size);
                 Riscv::w_stack_reg(A0, (uint64)ptr);
                 break;
@@ -74,6 +75,12 @@ void Riscv::handleSupervisorTrap()
             case THREAD_DISPATCH:
             {
                 TCB::dispatch();
+                break;
+            }
+            case THREAD_PING:
+            {
+                thread_t handle=(thread_t)Riscv::r_stack_reg(A1);
+                TCB::ping((TCB*)handle);
                 break;
             }
             case SEM_OPEN:

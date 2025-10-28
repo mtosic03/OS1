@@ -127,3 +127,9 @@ void putc(char c) {
     asm volatile("mv a0, %0" :: "r"(PUTC));
     asm volatile("ecall");
 }
+
+void thread_ping(thread_t handle){
+    asm volatile("mv a1, %[handle]" : : [handle] "r"(handle));
+    asm volatile("mv a0, %0" :: "r"(THREAD_PING));
+    asm volatile("ecall");
+}

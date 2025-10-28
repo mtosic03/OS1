@@ -21,6 +21,8 @@ class Thread{
 
         static void dispatch();
         static int sleep(time_t time);
+
+        void ping();
 };  
 
 class Semaphore{
