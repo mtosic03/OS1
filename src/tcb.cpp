@@ -14,7 +14,9 @@ TCB::TCB(Body body, void* arg, uint64 *stack) :
             context({
                 (uint64) &threadWrapper,
                 stack != nullptr ? (uint64)((char*)stack + DEFAULT_STACK_SIZE) : 0
-            })
+            }),
+            pair(nullptr),
+            synced(false)
     {
         if (body != nullptr) { Scheduler::put(this); }
     }
@@ -45,4 +47,17 @@ void TCB::exit()
     if(running->body)
         running->setFinished(true);
     dispatch();
+}
+
+void TCB::sync(){
+    if(pair->synced==false){
+        synced=true;
+        blocked=true;
+        dispatch();
+    }else{
+        synced=false;
+        pair->synced=false;
+        pair->blocked=false;
+        Scheduler::put(pair);
+    }
 }

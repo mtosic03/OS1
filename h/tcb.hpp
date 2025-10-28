@@ -16,6 +16,12 @@ public:
     
     bool isBlocked() const { return blocked; }
 
+    void setPair(TCB* t){
+        pair=t;
+    }
+
+    void sync();
+
     void setBlocked(bool value) { blocked = value; }
 
     uint64 getTimeSlice() const { return timeSlice; }
@@ -46,6 +52,9 @@ private:
     uint64 timeSlice = 2;
     bool finished = false;
     bool blocked = false;
+
+    TCB* pair;
+    bool synced;
 
     friend class Riscv;
 

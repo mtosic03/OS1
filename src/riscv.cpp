@@ -76,6 +76,19 @@ void Riscv::handleSupervisorTrap()
                 TCB::dispatch();
                 break;
             }
+            case THREAD_PAIR:
+            {
+                TCB *t2=(TCB *)Riscv::r_stack_reg(A2);
+                TCB *t1=(TCB *)Riscv::r_stack_reg(A1);
+                t1->setPair(t2);
+                t2->setPair(t1);
+                break;
+            }
+            case THREAD_SYNC:
+            {
+                TCB::running->sync();
+                break;
+            }
             case SEM_OPEN:
             {
                 _Semaphore** handle = (_Semaphore**)Riscv::r_stack_reg(A1);

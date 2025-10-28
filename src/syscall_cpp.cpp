@@ -68,3 +68,9 @@ char Console::getc() {
 void Console::putc(char c) {
     ::putc(c);        
 }
+void Thread::pair(Thread *t1,Thread *t2){
+    ::pair(t1->handle,t2->handle);
+}
+void Thread::sync(){
+    ::sync();
+}

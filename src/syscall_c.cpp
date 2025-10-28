@@ -127,3 +127,15 @@ void putc(char c) {
     asm volatile("mv a0, %0" :: "r"(PUTC));
     asm volatile("ecall");
 }
+
+void pair(thread_t t1,thread_t t2){
+    asm volatile("mv a2,%[t2]"::[t2]"r"(t2));
+    asm volatile("mv a1,%[t1]"::[t1]"r"(t1));
+    asm volatile("mv a0, %0" :: "r"(THREAD_PAIR));
+    asm volatile("ecall");
+}
+
+void sync(){
+    asm volatile("mv a0, %0" :: "r"(THREAD_SYNC));
+    asm volatile("ecall");
+}
