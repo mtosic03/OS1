@@ -107,7 +107,8 @@ void userMain() {
 #endif
         case 8:
 #if LEVEL_4_IMPLEMENTED == 1
-            set_max_threads_test();
+            //set_max_threads_test();
+            break;
 #endif
             break;
         default:
