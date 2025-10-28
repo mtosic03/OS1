@@ -18,7 +18,7 @@ class Thread{
         static void wrapper(void*);
 
         int start();
-
+        void join();
         static void dispatch();
         static int sleep(time_t time);
 };  

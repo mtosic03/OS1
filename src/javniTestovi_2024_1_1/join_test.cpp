@@ -1,67 +1,68 @@
-// #include "../../h/syscall_cpp.hpp"
-// #include "printing.hpp"
+#include "../../h/syscall_cpp.hpp"
+#include "printing.hpp"
 
-// Thread* threads[3];
+Thread* threads[3];
 
-// class A: public Thread {
-//     public:
-//         virtual void run () override {
-//             printString("Thread A started!\n");
-//             threads[2]->join();
-//             printString("Thread A continued!\n");
-//             for(int i = 0; i < 10000; i++){
-//                 for(int j = 0; j < 30000; j++){
+class A: public Thread {
+    public:
+        virtual void run () override {
+            printString("Thread A started!\n");
+            threads[2]->join();
+            printString("Thread A continued!\n");
+            for(int i = 0; i < 10000; i++){
+                for(int j = 0; j < 30000; j++){
 
-//                 }
-//                 thread_dispatch();
-//             }
-//             printString("Thread A ended!\n");
-//         }
-// };
+                }
+                thread_dispatch();
+            }
+            printString("Thread A ended!\n");
+        }
+};
 
 
-// class B: public Thread {
-//     public:
-//         virtual void run () override {
-//             printString("Thread B started!\n");
-//             threads[2]->join();
+class B: public Thread {
+    public:
+        virtual void run () override {
+            printString("Thread B started!\n");
+            threads[2]->join();
             
-//             for(int i = 0; i < 10000; i++){
-//                 for(int j = 0; j < 30000; j++){
+            for(int i = 0; i < 10000; i++){
+                for(int j = 0; j < 30000; j++){
 
-//                 }
-//                 thread_dispatch();
-//             }
-//             printString("Thread B ended!\n");
-//         }
-// };
+                }
+                thread_dispatch();
+            }
+            printString("Thread B ended!\n");
+        }
+};
 
 
-// class C: public Thread {
-//     public:
-//         virtual void run () override {
-//             printString("Thread C started!\n");
-//             for(int i = 0; i < 10000; i++){
-//                 for(int j = 0; j < 30000; j++){
+class C: public Thread {
+    public:
+        virtual void run () override {
+            printString("Thread C started!\n");
+            for(int i = 0; i < 10000; i++){
+                for(int j = 0; j < 30000; j++){
 
-//                 }
-//                 thread_dispatch();
-//             }
-//             printString("Thread C ended!\n");
-//         }
-// };
+                }
+                thread_dispatch();
+            }
+            printString("Thread C ended!\n");
+        }
+};
 
-// void thread_join_test(){
+void thread_join_test(){
 
-//     threads[0] = new A();
-//     threads[1] = new B();
-//     threads[2] = new C();
+    threads[0] = new A();
+    threads[1] = new B();
+    threads[2] = new C();
 
-//     for (int i = 0; i < 3; i++) threads[i]->start();
+    for (int i = 0; i < 3; i++) threads[i]->start();
 
-//     // C se završava prva, A i B je čekaju.
-//     // Kad se A završi, znači i C i B su već gotove.
-//     threads[0]->join();
+    // C se završava prva, A i B je čekaju.
+    // Kad se A završi, znači i C i B su već gotove.
+    threads[0]->join();
 
-//     printString("All threads finished!\n");
-// }
+
+    printString("All threads finished!\n");
+}

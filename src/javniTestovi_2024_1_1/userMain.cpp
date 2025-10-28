@@ -105,9 +105,11 @@ void userMain() {
             printString("Test se nije uspesno zavrsio\n");
             printString("TEST 7 (zadatak 2., testiranje da li se korisnicki kod izvrsava u korisnickom rezimu)\n");
 #endif
+            break;
         case 8:
 #if LEVEL_4_IMPLEMENTED == 1
             //set_max_threads_test();
+            thread_join_test();
             break;
 #endif
             break;

@@ -76,6 +76,12 @@ void Riscv::handleSupervisorTrap()
                 TCB::dispatch();
                 break;
             }
+            case THREAD_JOIN:
+            {
+                thread_t* handle = (thread_t*)Riscv::r_stack_reg(A1);
+                TCB::thread_join(*(TCB**)handle);
+                break;
+            }
             case SEM_OPEN:
             {
                 _Semaphore** handle = (_Semaphore**)Riscv::r_stack_reg(A1);
