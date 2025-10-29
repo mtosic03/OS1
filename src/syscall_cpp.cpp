@@ -68,3 +68,33 @@ char Console::getc() {
 void Console::putc(char c) {
     ::putc(c);        
 }
+
+Resource::Resource(int N):N(N){
+    sem=new Semaphore(0);
+    mutex=new Semaphore(1);
+}
+
+void Resource::take(int num_of_instances){
+    mutex->wait();
+    while(num_of_instances>N){
+        waiting++;
+        mutex->signal();
+        sem->wait();
+        mutex->wait();
+    }
+
+    this->N-=num_of_instances;
+    mutex->signal();
+}
+
+int Resource::give_back(int num_of_instances){
+    mutex->wait();
+    this->N+=num_of_instances;
+    while(waiting>0){
+        waiting--;
+        sem->signal();
+    }
+
+    mutex->signal();
+    return num_of_instances;
+}

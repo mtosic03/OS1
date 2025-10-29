@@ -49,4 +49,20 @@ class Console{
         static void putc(char c);
 };
 
+class Resource{
+    public:
+        Resource(int N);
+
+        void take(int num_of_instances);
+
+        int give_back(int num_of_instances);
+    private:
+
+        Semaphore *sem;
+        Semaphore *mutex;
+        int N;
+        int taken;
+        int waiting;
+
+};
 #endif //_syscall_cpp_hpp_

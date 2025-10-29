@@ -33,7 +33,8 @@
 #include "ThreadID_test.hpp"
 #include "join_test.hpp"
 #include "setMaxThread_test.hpp"
- 
+#include "matrixAdditionTest.hpp"
+#include "Resource_test.hpp"
 void userMain() {
 
 
@@ -108,6 +109,8 @@ void userMain() {
         case 8:
 #if LEVEL_4_IMPLEMENTED == 1
             //set_max_threads_test();
+            //MatrixAddition();
+            resource_test();
             break;
 #endif
             break;
