@@ -2,6 +2,8 @@
 #define OS1_VEZBE07_RISCV_CONTEXT_SWITCH_2_INTERRUPT_TCB_HPP
 
 #include "../lib/hw.h"
+#include "list.hpp"
+
 
 // Thread Control Block
 class TCB
@@ -30,6 +32,10 @@ public:
 
     static void exit();
 
+    static void join(TCB* handle);
+
+    int getID(){return id;}
+
 private:
     TCB(Body body, void* arg, uint64* stack);
 
@@ -46,6 +52,10 @@ private:
     uint64 timeSlice = 2;
     bool finished = false;
     bool blocked = false;
+
+    static int identifikator;
+    int id;
+    List<TCB> waitingForMe;
 
     friend class Riscv;
 

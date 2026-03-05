@@ -18,6 +18,8 @@ class Thread{
         static void wrapper(void*);
 
         int start();
+        int getThreadId();
+        void join();
 
         static void dispatch();
         static int sleep(time_t time);

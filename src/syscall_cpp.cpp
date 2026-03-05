@@ -68,3 +68,10 @@ char Console::getc() {
 void Console::putc(char c) {
     ::putc(c);        
 }
+
+int Thread::getThreadId(){
+    return ::getThreadId();
+}
+void Thread::join(){
+    ::join(handle);
+}

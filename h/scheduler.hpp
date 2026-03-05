@@ -8,7 +8,7 @@ class TCB;
 class Scheduler
 {
 private:
-    static List<TCB> readyThreadQueue;
+    static List<TCB> readyThreadQueue;  
 
 public:
     static TCB *get();
